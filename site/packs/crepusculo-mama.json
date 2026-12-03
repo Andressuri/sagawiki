@@ -1,0 +1,508 @@
+{
+ "saga": "Crepúsculo",
+ "personajes": [
+  {
+   "nombre": "Bella Swan",
+   "grupo": "Humanos",
+   "libro": 1,
+   "notas": "Cumple el 13/09.",
+   "imagen": "packs/img/bella.jpg"
+  },
+  {
+   "nombre": "Edward Cullen",
+   "grupo": "Los Cullen",
+   "libro": 1,
+   "imagen": "packs/img/edward.jpg",
+   "relaciones": [
+    {
+     "con": "Elizabeth Masen",
+     "tipo": "madre",
+     "libro": 1
+    },
+    {
+     "con": "Edward Masen (papá)",
+     "tipo": "padre",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Alice Cullen",
+   "grupo": "Los Cullen",
+   "libro": 1,
+   "imagen": "packs/img/alice.jpg"
+  },
+  {
+   "nombre": "Jasper Hale",
+   "grupo": "Los Cullen",
+   "libro": 1,
+   "imagen": "packs/img/jasper.jpg"
+  },
+  {
+   "nombre": "Rosalie Hale",
+   "grupo": "Los Cullen",
+   "libro": 1,
+   "imagen": "packs/img/rosalie.jpg"
+  },
+  {
+   "nombre": "Emmett Cullen",
+   "grupo": "Los Cullen",
+   "libro": 1,
+   "imagen": "packs/img/emmett.jpg"
+  },
+  {
+   "nombre": "Carlisle Cullen",
+   "grupo": "Los Cullen",
+   "libro": 1,
+   "imagen": "packs/img/carlisle.jpg"
+  },
+  {
+   "nombre": "Esme Cullen",
+   "grupo": "Los Cullen",
+   "libro": 1,
+   "imagen": "packs/img/esme.jpg"
+  },
+  {
+   "nombre": "Charlie Swan",
+   "grupo": "Humanos",
+   "libro": 1,
+   "imagen": "packs/img/charlie.jpg"
+  },
+  {
+   "nombre": "Renée",
+   "grupo": "Humanos",
+   "libro": 1,
+   "imagen": "packs/img/renee.jpg"
+  },
+  {
+   "nombre": "Billy Black",
+   "grupo": "Los Quileute",
+   "libro": 1,
+   "imagen": "packs/img/billy.jpg"
+  },
+  {
+   "nombre": "James",
+   "grupo": "Vampiros nómadas",
+   "libro": 1,
+   "imagen": "packs/img/james.jpg"
+  },
+  {
+   "nombre": "Victoria",
+   "grupo": "Vampiros nómadas",
+   "libro": 1,
+   "imagen": "packs/img/victoria.jpg"
+  },
+  {
+   "nombre": "Laurent",
+   "grupo": "Vampiros nómadas",
+   "libro": 1,
+   "imagen": "packs/img/laurent.jpg"
+  },
+  {
+   "nombre": "Jacob Black",
+   "grupo": "Los Quileute",
+   "libro": 1,
+   "notas": "Hombre lobo. Piel pardo rojizo. Musculoso pero delgado. 16 años en el libro 1.",
+   "imagen": "packs/img/jacob.jpg",
+   "relaciones": [
+    {
+     "con": "Ephraim Black",
+     "tipo": "bisabuelo",
+     "libro": 1
+    },
+    {
+     "con": "Quil Ateara",
+     "tipo": "amistad",
+     "libro": 1
+    },
+    {
+     "con": "Embry Call",
+     "tipo": "amistad",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Mike Newton",
+   "grupo": "Humanos",
+   "libro": 1,
+   "imagen": "packs/img/mike.jpg",
+   "relaciones": [
+    {
+     "con": "Sr. Newton",
+     "tipo": "padre e hijo",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Jessica Stanley",
+   "grupo": "Humanos",
+   "libro": 1,
+   "imagen": "packs/img/jessica.jpg",
+   "relaciones": [
+    {
+     "con": "Sra. Stanley",
+     "tipo": "madre e hija",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Angela Weber",
+   "grupo": "Humanos",
+   "libro": 1,
+   "imagen": "packs/img/angela.jpg",
+   "descripcion": "Compañera de clase tímida, dulce y observadora; la amiga más sincera de Bella. Al final del libro empieza a salir con Ben Cheney.",
+   "relaciones": [
+    {
+     "con": "Ben Cheney",
+     "tipo": "pareja",
+     "libro": 1
+    },
+    {
+     "con": "Sr. Weber",
+     "tipo": "padre e hija",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Eric Yorkie",
+   "grupo": "Humanos",
+   "libro": 1,
+   "imagen": "packs/img/eric.jpg",
+   "descripcion": "Compañero del instituto, del comité de bienvenida, que intenta invitar a salir a Bella."
+  },
+  {
+   "nombre": "Ben Cheney",
+   "grupo": "Humanos",
+   "libro": 1,
+   "descripcion": "Compañero de estatura baja del grupo de amigos de Bella. Va al baile con Angela."
+  },
+  {
+   "nombre": "Tyler Crowley",
+   "grupo": "Humanos",
+   "libro": 1,
+   "imagen": "packs/img/tyler.jpg",
+   "descripcion": "Compañero del instituto cuya furgoneta patina sobre el hielo y casi aplasta a Bella. Después intenta compensarla invitándola al baile."
+  },
+  {
+   "nombre": "Lauren Mallory",
+   "grupo": "Humanos",
+   "libro": 1,
+   "descripcion": "Compañera rubia del instituto que desprecia a Bella desde el primer día."
+  },
+  {
+   "nombre": "Phil Dwyer",
+   "grupo": "Humanos",
+   "libro": 1,
+   "imagen": "packs/img/phil.jpg",
+   "descripcion": "Nuevo esposo de Renée; joven y amable, jugador de béisbol de ligas menores. Sus viajes de trabajo son el motivo por el que Bella se muda con Charlie.",
+   "relaciones": [
+    {
+     "con": "Renée",
+     "tipo": "pareja",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Elizabeth Masen",
+   "grupo": "Humanos",
+   "libro": 1,
+   "notas": "Mamá de Edward. Ojos verdes, como los de Edward. Murió de gripe después de aceptar la inmortalidad de Edward.",
+   "muere": 1
+  },
+  {
+   "nombre": "Edward Masen (papá)",
+   "grupo": "Humanos",
+   "libro": 1,
+   "notas": "Papá de Edward. Murió apenas enfermó.",
+   "muere": 1
+  },
+  {
+   "nombre": "Sr. Berty",
+   "grupo": "Humanos",
+   "libro": 1,
+   "notas": "Profesor de lengua."
+  },
+  {
+   "nombre": "Sr. Varner",
+   "grupo": "Humanos",
+   "libro": 1,
+   "notas": "Profesor de matemáticas."
+  },
+  {
+   "nombre": "Dr. Gerandy",
+   "grupo": "Humanos",
+   "libro": 2,
+   "notas": "Pelo gris. Ayudó en el rescate de Bella. Trabajaba con el Dr. Cullen."
+  },
+  {
+   "nombre": "Sr. Newton",
+   "grupo": "Humanos",
+   "libro": 2,
+   "notas": "Papá de Mike. Estaba en el rescate."
+  },
+  {
+   "nombre": "Sr. Weber",
+   "grupo": "Humanos",
+   "libro": 2,
+   "notas": "Papá de Angela. Estaba en el rescate."
+  },
+  {
+   "nombre": "Billy (policía)",
+   "grupo": "Humanos",
+   "libro": 2,
+   "notas": "De la policía."
+  },
+  {
+   "nombre": "Sra. Stanley",
+   "grupo": "Humanos",
+   "libro": 2,
+   "notas": "Mamá de Jessica. Es la señora que le avisó del incendio en la reserva."
+  },
+  {
+   "nombre": "Familia Cheney",
+   "grupo": "Humanos",
+   "libro": 1,
+   "notas": "Vecinos de Forks."
+  },
+  {
+   "nombre": "Familia Marks",
+   "grupo": "Humanos",
+   "libro": 1,
+   "notas": "Vecinos de Forks."
+  },
+  {
+   "nombre": "Jonathan Dowling",
+   "grupo": "Humanos",
+   "libro": 1,
+   "notas": "Mecánico."
+  },
+  {
+   "nombre": "Steve",
+   "grupo": "Humanos",
+   "libro": 1,
+   "notas": "Ayudante de Charlie.",
+   "relaciones": [
+    {
+     "con": "Charlie Swan",
+     "tipo": "ayudante",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Katie Webber",
+   "grupo": "Humanos",
+   "libro": 1,
+   "notas": "Pelirroja, de la escuela. Vivía a la vuelta de la casa de Charlie."
+  },
+  {
+   "nombre": "Austin Marks",
+   "grupo": "Humanos",
+   "libro": 1,
+   "notas": "Hermano mayor del que le regaló las motos."
+  },
+  {
+   "nombre": "Dr. Snow",
+   "grupo": "Humanos",
+   "libro": 2,
+   "notas": "Médico."
+  },
+  {
+   "nombre": "Sam Uley",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "notas": "Hombre lobo. 20 años, moreno y alto. Ayudó en el rescate; conocía el bosque.",
+   "relaciones": [
+    {
+     "con": "Emily",
+     "tipo": "prometida",
+     "libro": 2
+    },
+    {
+     "con": "Jared",
+     "tipo": "alfa y miembro de manada",
+     "libro": 2
+    },
+    {
+     "con": "Paul",
+     "tipo": "alfa y miembro de manada",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Quil Ateara",
+   "grupo": "Los Quileute",
+   "libro": 1,
+   "notas": "Hombre lobo. Amigo de instituto de Jacob. Negro, bajo, musculoso."
+  },
+  {
+   "nombre": "Embry Call",
+   "grupo": "Los Quileute",
+   "libro": 1,
+   "notas": "Hombre lobo. Amigo de instituto de Jacob y tiene una moto vieja. Negro, alto, de pelo largo."
+  },
+  {
+   "nombre": "Jared",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "notas": "Hombre lobo. 16 años. Seguidor de Sam Uley; formaba la banda de Sam. Ayudó en el rescate."
+  },
+  {
+   "nombre": "Paul",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "notas": "Hombre lobo. Piel plateada oscura. 16 años. Seguidor de Sam Uley; formaba la banda de Sam. Ayudó en el rescate."
+  },
+  {
+   "nombre": "Emily",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "notas": "Prometida de Sam."
+  },
+  {
+   "nombre": "Ephraim Black",
+   "grupo": "Los Quileute",
+   "libro": 1,
+   "notas": "Bisabuelo de Jacob."
+  },
+  {
+   "nombre": "Harry Clearwater",
+   "grupo": "Los Quileute",
+   "libro": 1,
+   "notas": "Amigo de Charlie y Billy.",
+   "relaciones": [
+    {
+     "con": "Sue",
+     "tipo": "esposos",
+     "libro": 1
+    },
+    {
+     "con": "Leah",
+     "tipo": "padre e hija",
+     "libro": 1
+    },
+    {
+     "con": "Seth",
+     "tipo": "padre e hijo",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Sue",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "notas": "Esposa de Harry.",
+   "relaciones": [
+    {
+     "con": "Leah",
+     "tipo": "madre e hija",
+     "libro": 2
+    },
+    {
+     "con": "Seth",
+     "tipo": "madre e hijo",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Leah",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "notas": "19 años, cabello negro, pestañas largas. Hija de Harry."
+  },
+  {
+   "nombre": "Seth",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "notas": "14 años. Hijo de Harry."
+  },
+  {
+   "nombre": "Tanya",
+   "grupo": "Clan Denali",
+   "libro": 1,
+   "notas": "Hermana del clan Denali (en Alaska).",
+   "relaciones": [
+    {
+     "con": "Irina",
+     "tipo": "hermanas",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Irina",
+   "grupo": "Clan Denali",
+   "libro": 1,
+   "notas": "Hermana del clan Denali (en Alaska)."
+  }
+ ],
+ "clanes": [
+  {
+   "nombre": "Los Volturi",
+   "libro": 2,
+   "notas": "Aro, Cayo y Marco. Viven en Italia. Mecenas nocturnos de las artes."
+  },
+  {
+   "nombre": "Clan Denali",
+   "libro": 1,
+   "notas": "Tanya e Irina. Viven en Alaska. Clan amigo de los Cullen."
+  }
+ ],
+ "lugares": [
+  {
+   "nombre": "Forks",
+   "libro": 1,
+   "imagen": "packs/img/forks.jpg"
+  },
+  {
+   "nombre": "La Push",
+   "libro": 1,
+   "imagen": "packs/img/lapush.jpg"
+  },
+  {
+   "nombre": "El claro del bosque",
+   "libro": 1,
+   "imagen": "packs/img/prado.jpg"
+  },
+  {
+   "nombre": "Port Angeles",
+   "libro": 1,
+   "imagen": "packs/img/portangeles.jpg"
+  },
+  {
+   "nombre": "Phoenix",
+   "libro": 1,
+   "imagen": "packs/img/phoenix.jpg"
+  },
+  {
+   "nombre": "Alaska (Denali)",
+   "libro": 1,
+   "imagen": "packs/img/alaska.jpg",
+   "descripcion": "Lugar de donde llegaron los Cullen antes de instalarse en Forks. Allí vive el clan amigo de los Denali."
+  },
+  {
+   "nombre": "Reserva de Makah",
+   "libro": 1,
+   "notas": "Pertenece a La Push."
+  },
+  {
+   "nombre": "First Beach",
+   "libro": 1,
+   "notas": "Quedaba en La Push."
+  },
+  {
+   "nombre": "Islas St James",
+   "libro": 1,
+   "notas": "Islas frente a First Beach, en La Push."
+  }
+ ],
+ "origen": "usuario"
+}

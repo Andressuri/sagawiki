@@ -1,0 +1,1041 @@
+{
+ "saga": "Crepúsculo",
+ "personajes": [
+  {
+   "nombre": "Bella Swan",
+   "grupo": "Humanos",
+   "libro": 1,
+   "descripcion": "Adolescente de diecisiete años que se muda desde Phoenix a Forks para vivir con su padre Charlie. Descubre que la familia Cullen son vampiros, se enamora de Edward y sobrevive a la cacería del rastreador James.",
+   "relaciones": [
+    {
+     "con": "Charlie Swan",
+     "tipo": "padre e hija",
+     "libro": 1
+    },
+    {
+     "con": "Renée",
+     "tipo": "madre e hija",
+     "libro": 1
+    },
+    {
+     "con": "Edward Cullen",
+     "tipo": "pareja",
+     "libro": 1
+    },
+    {
+     "con": "Jacob Black",
+     "tipo": "amistad",
+     "libro": 1
+    },
+    {
+     "con": "Alice Cullen",
+     "tipo": "amistad",
+     "libro": 1
+    },
+    {
+     "con": "James",
+     "tipo": "enemigos",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Bella Swan",
+   "grupo": "Humanos",
+   "libro": 2,
+   "descripcion": "Cae en una profunda depresión tras el abandono de Edward y busca consuelo en Jacob Black, descubriendo su naturaleza de licántropo. Viaja a Volterra con Alice para evitar el suicidio de Edward y queda sentenciada por los Vulturi a ser transformada en vampiro.",
+   "relaciones": [
+    {
+     "con": "Edward Cullen",
+     "tipo": "pareja",
+     "libro": 2
+    },
+    {
+     "con": "Jacob Black",
+     "tipo": "amistad estrecha",
+     "libro": 2
+    },
+    {
+     "con": "Alice Cullen",
+     "tipo": "amistad",
+     "libro": 2
+    },
+    {
+     "con": "Charlie Swan",
+     "tipo": "padre e hija",
+     "libro": 2
+    },
+    {
+     "con": "Victoria",
+     "tipo": "enemigos",
+     "libro": 2
+    },
+    {
+     "con": "Aro",
+     "tipo": "enemigos / bajo amenaza",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Edward Cullen",
+   "grupo": "Los Cullen",
+   "libro": 1,
+   "descripcion": "Vampiro convertido por Carlisle en 1918 que posee el don de leer la mente de todos excepto de Bella. Lucha contra la intensa atracción que le provoca la sangre de Bella, se enamora de ella y la rescata del ataque mortal de James en Phoenix.",
+   "relaciones": [
+    {
+     "con": "Bella Swan",
+     "tipo": "pareja",
+     "libro": 1
+    },
+    {
+     "con": "Carlisle Cullen",
+     "tipo": "padre adoptivo e hijo",
+     "libro": 1
+    },
+    {
+     "con": "Esme Cullen",
+     "tipo": "madre adoptiva e hijo",
+     "libro": 1
+    },
+    {
+     "con": "Alice Cullen",
+     "tipo": "hermanos adoptivos",
+     "libro": 1
+    },
+    {
+     "con": "James",
+     "tipo": "enemigos",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Edward Cullen",
+   "grupo": "Los Cullen",
+   "libro": 2,
+   "descripcion": "Abandona Forks junto a su familia creyendo que así mantendrá a salvo a Bella tras el incidente en su cumpleaños. Al creer erróneamente que Bella murió, viaja a Volterra para pedir su muerte a los Vulturi, pero se reconcilia con ella tras ser salvado.",
+   "relaciones": [
+    {
+     "con": "Bella Swan",
+     "tipo": "pareja",
+     "libro": 2
+    },
+    {
+     "con": "Alice Cullen",
+     "tipo": "hermanos adoptivos",
+     "libro": 2
+    },
+    {
+     "con": "Rosalie Hale",
+     "tipo": "hermanos adoptivos",
+     "libro": 2
+    },
+    {
+     "con": "Jacob Black",
+     "tipo": "rivales",
+     "libro": 2
+    },
+    {
+     "con": "Aro",
+     "tipo": "conocidos / tensión",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Jacob Black",
+   "grupo": "Los Quileute",
+   "libro": 1,
+   "descripcion": "Joven miembro de la tribu Quileute en la reserva de La Push e hijo de Billy Black. Relata a Bella las antiguas leyendas de su pueblo sobre los fríos, revelándole indirectamente la naturaleza vampírica de los Cullen.",
+   "relaciones": [
+    {
+     "con": "Bella Swan",
+     "tipo": "amistad",
+     "libro": 1
+    },
+    {
+     "con": "Billy Black",
+     "tipo": "padre e hijo",
+     "libro": 1
+    },
+    {
+     "con": "Charlie Swan",
+     "tipo": "conocidos",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Jacob Black",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "descripcion": "Se convierte en el mejor apoyo emocional de Bella durante su depresión, pero sufre su primera transformación en lobo gigante al activarse el gen cambiaformas. Se une a la manada de Sam Uley para proteger a Bella de Victoria y desarrolla sentimientos románticos por ella.",
+   "relaciones": [
+    {
+     "con": "Bella Swan",
+     "tipo": "amistad / enamorado",
+     "libro": 2
+    },
+    {
+     "con": "Sam Uley",
+     "tipo": "alfa y miembro de manada",
+     "libro": 2
+    },
+    {
+     "con": "Billy Black",
+     "tipo": "padre e hijo",
+     "libro": 2
+    },
+    {
+     "con": "Edward Cullen",
+     "tipo": "rivales / enemigos naturales",
+     "libro": 2
+    },
+    {
+     "con": "Laurent",
+     "tipo": "enemigos",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Charlie Swan",
+   "grupo": "Humanos",
+   "libro": 1,
+   "descripcion": "Jefe de policía de Forks y padre de Bella, quien la recibe en su casa tras años de visitas solo en verano. Mantiene una vida tranquila aficionada a la pesca y acepta la relación de su hija con Edward Cullen.",
+   "relaciones": [
+    {
+     "con": "Bella Swan",
+     "tipo": "padre e hija",
+     "libro": 1
+    },
+    {
+     "con": "Renée",
+     "tipo": "exesposos",
+     "libro": 1
+    },
+    {
+     "con": "Billy Black",
+     "tipo": "amistad",
+     "libro": 1
+    },
+    {
+     "con": "Edward Cullen",
+     "tipo": "suegro y yerno",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Charlie Swan",
+   "grupo": "Humanos",
+   "libro": 2,
+   "descripcion": "Sufre profundamente al ver el estado depresivo de Bella tras la marcha de Edward y busca protegerla del supuesto oso que ronda los bosques. Se enfada y la castiga cuando ella viaja a Italia sin avisar.",
+   "relaciones": [
+    {
+     "con": "Bella Swan",
+     "tipo": "padre e hija",
+     "libro": 2
+    },
+    {
+     "con": "Billy Black",
+     "tipo": "amistad",
+     "libro": 2
+    },
+    {
+     "con": "Jacob Black",
+     "tipo": "amistad familiar",
+     "libro": 2
+    },
+    {
+     "con": "Edward Cullen",
+     "tipo": "desconfianza",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Renée",
+   "grupo": "Humanos",
+   "libro": 1,
+   "descripcion": "Madre excéntrica y cariñosa de Bella que vive en Phoenix y se casa con el jugador de béisbol Phil Dwyer. Visita a Bella en el hospital de Phoenix tras el ataque de James, creyendo que su hija sufrió una caída accidental.",
+   "relaciones": [
+    {
+     "con": "Bella Swan",
+     "tipo": "madre e hija",
+     "libro": 1
+    },
+    {
+     "con": "Charlie Swan",
+     "tipo": "exesposos",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Carlisle Cullen",
+   "grupo": "Los Cullen",
+   "libro": 1,
+   "descripcion": "Líder y patriarca del clan Cullen, nacido en Londres en 1640, que trabaja como médico en el hospital de Forks. Creó una filosofía de vida pacífica alimentándose únicamente de sangre animal y curó las heridas de Bella tras el ataque en Phoenix.",
+   "relaciones": [
+    {
+     "con": "Esme Cullen",
+     "tipo": "pareja",
+     "libro": 1
+    },
+    {
+     "con": "Edward Cullen",
+     "tipo": "padre adoptivo e hijo",
+     "libro": 1
+    },
+    {
+     "con": "Alice Cullen",
+     "tipo": "padre adoptivo e hija",
+     "libro": 1
+    },
+    {
+     "con": "Rosalie Hale",
+     "tipo": "padre adoptivo e hija",
+     "libro": 1
+    },
+    {
+     "con": "Emmett Cullen",
+     "tipo": "padre adoptivo e hijo",
+     "libro": 1
+    },
+    {
+     "con": "Jasper Hale",
+     "tipo": "padre adoptivo e hijo",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Carlisle Cullen",
+   "grupo": "Los Cullen",
+   "libro": 2,
+   "descripcion": "Sutura el brazo de Bella tras el accidente en su fiesta de cumpleaños sin sucumbir al olor de su sangre y traslada a su familia fuera de Forks. Al regresar, vota a favor de convertir a Bella en vampiro para evitar que Edward busque la muerte.",
+   "relaciones": [
+    {
+     "con": "Esme Cullen",
+     "tipo": "pareja",
+     "libro": 2
+    },
+    {
+     "con": "Edward Cullen",
+     "tipo": "padre adoptivo e hijo",
+     "libro": 2
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "aliados",
+     "libro": 2
+    },
+    {
+     "con": "Aro",
+     "tipo": "antiguos conocidos",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Esme Cullen",
+   "grupo": "Los Cullen",
+   "libro": 1,
+   "descripcion": "Matriarca cariñosa del clan Cullen y esposa de Carlisle, convertida en vampiro en 1921 tras intentar quitarse la vida. Recibe a Bella con afecto maternal cuando Edward la presenta oficialmente a su familia.",
+   "relaciones": [
+    {
+     "con": "Carlisle Cullen",
+     "tipo": "pareja",
+     "libro": 1
+    },
+    {
+     "con": "Edward Cullen",
+     "tipo": "madre adoptiva e hijo",
+     "libro": 1
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "afecto maternal",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Alice Cullen",
+   "grupo": "Los Cullen",
+   "libro": 1,
+   "descripcion": "Vampira optimista y pareja de Jasper Hale que posee el don de ver el futuro basado en las decisiones de las personas. Se convierte en amiga cercana de Bella y ayuda a protegerla durante la persecución de James hacia Phoenix.",
+   "relaciones": [
+    {
+     "con": "Jasper Hale",
+     "tipo": "pareja",
+     "libro": 1
+    },
+    {
+     "con": "Edward Cullen",
+     "tipo": "hermanos adoptivos",
+     "libro": 1
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "amistad",
+     "libro": 1
+    },
+    {
+     "con": "Carlisle Cullen",
+     "tipo": "padre adoptivo e hija",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Alice Cullen",
+   "grupo": "Los Cullen",
+   "libro": 2,
+   "descripcion": "Regresa a Forks al tener una visión de Bella saltando por un acantilado y descubre que los licántropos son invisibles a sus premoniciones. Viaja junto a Bella a Volterra para salvar a Edward y convence a Aro mostrando una visión de Bella convertida en vampiro.",
+   "relaciones": [
+    {
+     "con": "Bella Swan",
+     "tipo": "mejores amigas",
+     "libro": 2
+    },
+    {
+     "con": "Edward Cullen",
+     "tipo": "hermanos adoptivos",
+     "libro": 2
+    },
+    {
+     "con": "Jasper Hale",
+     "tipo": "pareja",
+     "libro": 2
+    },
+    {
+     "con": "Aro",
+     "tipo": "negociación / tensión",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Jasper Hale",
+   "grupo": "Los Cullen",
+   "libro": 1,
+   "descripcion": "Pareja de Alice Cullen con la capacidad de percibir y manipular las emociones de quienes lo rodean. Es el miembro más reciente de la familia en adoptar la dieta vegetariana, por lo que le cuesta controlar su sed cerca de humanos.",
+   "relaciones": [
+    {
+     "con": "Alice Cullen",
+     "tipo": "pareja",
+     "libro": 1
+    },
+    {
+     "con": "Rosalie Hale",
+     "tipo": "hermanos adoptivos",
+     "libro": 1
+    },
+    {
+     "con": "James",
+     "tipo": "enemigos",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Jasper Hale",
+   "grupo": "Los Cullen",
+   "libro": 2,
+   "descripcion": "Pierde el control y trata de atacar a Bella cuando esta se corta un dedo abriendo un regalo en su fiesta de cumpleaños. Este incidente detona la decisión de Edward de marcharse de Forks con toda la familia.",
+   "relaciones": [
+    {
+     "con": "Alice Cullen",
+     "tipo": "pareja",
+     "libro": 2
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "tensión / incidente",
+     "libro": 2
+    },
+    {
+     "con": "Emmett Cullen",
+     "tipo": "hermanos adoptivos",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Rosalie Hale",
+   "grupo": "Los Cullen",
+   "libro": 1,
+   "descripcion": "Vampira de extraordinaria belleza y esposa de Emmett Cullen que resiente su propia inmortalidad. Se muestra fría y hostil hacia Bella porque considera que una humana pone en peligro el secreto de su familia.",
+   "relaciones": [
+    {
+     "con": "Emmett Cullen",
+     "tipo": "pareja",
+     "libro": 1
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "hostilidad",
+     "libro": 1
+    },
+    {
+     "con": "Edward Cullen",
+     "tipo": "hermanos adoptivos",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Rosalie Hale",
+   "grupo": "Los Cullen",
+   "libro": 2,
+   "descripcion": "Tras hablar por teléfono con Jacob, cree que Bella murió y se lo dice a Edward, lo que lo lleva a viajar a Volterra. Más tarde se disculpa con Bella.",
+   "relaciones": [
+    {
+     "con": "Emmett Cullen",
+     "tipo": "pareja",
+     "libro": 2
+    },
+    {
+     "con": "Edward Cullen",
+     "tipo": "hermanos adoptivos",
+     "libro": 2
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "tregua",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Emmett Cullen",
+   "grupo": "Los Cullen",
+   "libro": 1,
+   "descripcion": "Vampiro de gran fuerza física y carácter jovial, esposo de Rosalie Hale. Participa activamente en la caza y destrucción del rastreador James junto a Jasper para salvar a Bella.",
+   "relaciones": [
+    {
+     "con": "Rosalie Hale",
+     "tipo": "pareja",
+     "libro": 1
+    },
+    {
+     "con": "Edward Cullen",
+     "tipo": "hermanos adoptivos",
+     "libro": 1
+    },
+    {
+     "con": "James",
+     "tipo": "enemigos",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "James",
+   "grupo": "Vampiros nómadas",
+   "libro": 1,
+   "descripcion": "Vampiro nómada y sádico con un talento sobrenatural para el rastreo, pareja de Victoria. Obsesionado con cazar a Bella tras ver cómo Edward la protege, la engaña en Phoenix y la muerde antes de ser destruido por los hermanos Cullen.",
+   "relaciones": [
+    {
+     "con": "Victoria",
+     "tipo": "pareja",
+     "libro": 1
+    },
+    {
+     "con": "Laurent",
+     "tipo": "compañeros de aquelarre",
+     "libro": 1
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "cazador y presa",
+     "libro": 1
+    },
+    {
+     "con": "Edward Cullen",
+     "tipo": "enemigos",
+     "libro": 1
+    }
+   ],
+   "muere": 1
+  },
+  {
+   "nombre": "Victoria",
+   "grupo": "Vampiros nómadas",
+   "libro": 1,
+   "descripcion": "Vampira pelirroja, pareja de James, dotada de un instinto sobrenatural para evadir el peligro. Ayuda a James a recopilar información sobre Bella en Forks y logra escapar con vida tras la muerte de su compañero.",
+   "relaciones": [
+    {
+     "con": "James",
+     "tipo": "pareja",
+     "libro": 1
+    },
+    {
+     "con": "Laurent",
+     "tipo": "compañeros de aquelarre",
+     "libro": 1
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "enemigos",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Victoria",
+   "grupo": "Vampiros nómadas",
+   "libro": 2,
+   "descripcion": "Regresa a los alrededores de Forks buscando vengar la muerte de James mediante el asesinato de Bella para que Edward sufra la misma pérdida. Acecha constantemente la frontera de La Push, siendo perseguida sin descanso por la manada de Sam Uley.",
+   "relaciones": [
+    {
+     "con": "Bella Swan",
+     "tipo": "enemigos",
+     "libro": 2
+    },
+    {
+     "con": "Edward Cullen",
+     "tipo": "enemigos",
+     "libro": 2
+    },
+    {
+     "con": "Laurent",
+     "tipo": "antiguos aliados",
+     "libro": 2
+    },
+    {
+     "con": "Sam Uley",
+     "tipo": "enemigos",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Laurent",
+   "grupo": "Vampiros nómadas",
+   "libro": 1,
+   "descripcion": "Vampiro nómada de trato cortés que viajaba junto a James y Victoria. Decide abandonar el grupo para no enfrentarse a los Cullen y advierte a estos sobre la letalidad de James antes de partir hacia Denali.",
+   "relaciones": [
+    {
+     "con": "James",
+     "tipo": "compañeros de aquelarre",
+     "libro": 1
+    },
+    {
+     "con": "Victoria",
+     "tipo": "compañeros de aquelarre",
+     "libro": 1
+    },
+    {
+     "con": "Carlisle Cullen",
+     "tipo": "tregua",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Laurent",
+   "grupo": "Vampiros nómadas",
+   "libro": 2,
+   "descripcion": "Vuelve a Forks por encargo de Victoria para averiguar si los Cullen siguen protegiendo a Bella. Al encontrar a Bella sola en el claro del bosque, intenta beber su sangre pero es interceptado y destruido por la manada de lobos Quileute.",
+   "relaciones": [
+    {
+     "con": "Victoria",
+     "tipo": "aliados",
+     "libro": 2
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "depredador y presa",
+     "libro": 2
+    },
+    {
+     "con": "Jacob Black",
+     "tipo": "enemigos",
+     "libro": 2
+    },
+    {
+     "con": "Sam Uley",
+     "tipo": "enemigos",
+     "libro": 2
+    }
+   ],
+   "muere": 2
+  },
+  {
+   "nombre": "Billy Black",
+   "grupo": "Los Quileute",
+   "libro": 1,
+   "descripcion": "Anciano de la tribu Quileute que usa silla de ruedas, padre de Jacob Black y mejor amigo de Charlie Swan. Conoce la verdadera naturaleza de los Cullen y advierte a Bella para que se mantenga alejada de Edward.",
+   "relaciones": [
+    {
+     "con": "Jacob Black",
+     "tipo": "padre e hijo",
+     "libro": 1
+    },
+    {
+     "con": "Charlie Swan",
+     "tipo": "amistad",
+     "libro": 1
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "conocidos",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Sam Uley",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "descripcion": "Líder alfa de los licántropos Quileute tras ser el primero de su generación en transformarse por la presencia de vampiros. Coordina la caza de Laurent y la vigilancia contra Victoria mientras mantiene el secreto de la tribu.",
+   "relaciones": [
+    {
+     "con": "Jacob Black",
+     "tipo": "alfa y miembro de manada",
+     "libro": 2
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "protector",
+     "libro": 2
+    },
+    {
+     "con": "Victoria",
+     "tipo": "enemigos",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Aro",
+   "grupo": "Los Volturi",
+   "libro": 2,
+   "descripcion": "Líder principal de los Vulturi en Volterra, capaz de leer todos los pensamientos que una persona ha tenido mediante el contacto físico. Queda fascinado al descubrir que Bella es inmune a sus poderes mentales y exige que sea convertida en vampiro.",
+   "relaciones": [
+    {
+     "con": "Cayo",
+     "tipo": "colíderes",
+     "libro": 2
+    },
+    {
+     "con": "Marco",
+     "tipo": "colíderes",
+     "libro": 2
+    },
+    {
+     "con": "Edward Cullen",
+     "tipo": "interés en su don",
+     "libro": 2
+    },
+    {
+     "con": "Alice Cullen",
+     "tipo": "interés en su don",
+     "libro": 2
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "interés y amenaza",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Cayo",
+   "grupo": "Los Volturi",
+   "libro": 2,
+   "descripcion": "Uno de los tres antiguos líderes de los Vulturi, de temperamento severo e implacable con el cumplimiento de las leyes vampíricas. Insiste en que Bella debe ser ejecutada por conocer la existencia de los vampiros.",
+   "relaciones": [
+    {
+     "con": "Aro",
+     "tipo": "colíderes",
+     "libro": 2
+    },
+    {
+     "con": "Marco",
+     "tipo": "colíderes",
+     "libro": 2
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "enemigos",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Marco",
+   "grupo": "Los Volturi",
+   "libro": 2,
+   "descripcion": "Colíder apático y distante de los Vulturi con la habilidad de percibir la intensidad de los lazos emocionales entre las personas. Observa con asombro la fuerza del vínculo amoroso entre Edward y Bella durante el juicio en Volterra.",
+   "relaciones": [
+    {
+     "con": "Aro",
+     "tipo": "colíderes",
+     "libro": 2
+    },
+    {
+     "con": "Cayo",
+     "tipo": "colíderes",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Jane",
+   "grupo": "Los Volturi",
+   "libro": 2,
+   "descripcion": "Miembro de alto rango de la guardia Vulturi de aspecto juvenil, capaz de generar una ilusión mental de dolor insoportable en sus víctimas. Intenta torturar a Bella en Volterra, pero fracasa debido al escudo mental natural de la joven.",
+   "relaciones": [
+    {
+     "con": "Aro",
+     "tipo": "maestro y guardia",
+     "libro": 2
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "frustración / adversarios",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Jessica Stanley",
+   "grupo": "Estudiantes de Forks High School",
+   "libro": 1,
+   "descripcion": "Compañera de instituto de Bella en Forks que la integra en su grupo de amigos desde el primer día. Aunque es algo superficial, acompaña a Bella de compras a Port Angeles antes de que Edward la rescate.",
+   "relaciones": [
+    {
+     "con": "Bella Swan",
+     "tipo": "amistad",
+     "libro": 1
+    },
+    {
+     "con": "Mike Newton",
+     "tipo": "interés romántico",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Mike Newton",
+   "grupo": "Estudiantes de Forks High School",
+   "libro": 1,
+   "descripcion": "Estudiante popular del instituto de Forks cuya familia es dueña de la tienda deportiva local. Muestra un evidente interés romántico por Bella desde su llegada al pueblo, aunque ella solo lo ve como un amigo.",
+   "relaciones": [
+    {
+     "con": "Bella Swan",
+     "tipo": "amistad",
+     "libro": 1
+    },
+    {
+     "con": "Jessica Stanley",
+     "tipo": "amistad",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Harry Clearwater",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "descripcion": "Anciano del consejo de la tribu Quileute y amigo íntimo de Charlie Swan y Billy Black. Muere de un ataque al corazón y su funeral marca la trama del libro.",
+   "relaciones": [
+    {
+     "con": "Charlie Swan",
+     "tipo": "amistad",
+     "libro": 2
+    },
+    {
+     "con": "Billy Black",
+     "tipo": "amistad",
+     "libro": 2
+    }
+   ],
+   "muere": 2
+  }
+ ],
+ "clanes": [
+  {
+   "nombre": "Los Cullen",
+   "libro": 1,
+   "descripcion": "Familia de siete vampiros liderada por Carlisle y Esme Cullen que reside en Forks y se abstiene de beber sangre humana, autodenominándose vegetarianos. Sus miembros desarrollan fuertes lazos familiares y respetan un antiguo tratado de paz con la tribu Quileute."
+  },
+  {
+   "nombre": "Vampiros nómadas",
+   "libro": 1,
+   "descripcion": "Pequeño grupo de tres vampiros nómadas formado por James, Victoria y Laurent que se alimenta de humanos sin restricciones. Se disuelve cuando James decide cazar a Bella por deporte y Laurent los abandona para evitar un enfrentamiento con los Cullen."
+  },
+  {
+   "nombre": "Los Quileute",
+   "libro": 2,
+   "descripcion": "Comunidad indígena de La Push cuyos jóvenes varones heredan el gen ancestral para transformarse en lobos gigantes cuando hay vampiros cerca. Liderados por Sam Uley, protegen a los humanos de la zona y patrullan el bosque para cazar a Victoria."
+  },
+  {
+   "nombre": "Los Volturi",
+   "libro": 2,
+   "descripcion": "El aquelarre más antiguo y poderoso del mundo vampírico, establecido en Volterra, Italia, bajo el mando de Aro, Cayo y Marco. Actúan como la realeza y autoridad suprema que hace cumplir la ley fundamental de mantener en secreto la existencia de los vampiros."
+  }
+ ],
+ "lugares": [
+  {
+   "nombre": "Forks",
+   "libro": 1,
+   "descripcion": "Pequeño y lluvioso pueblo ubicado en la península Olímpica donde Bella se muda a vivir con su padre Charlie. Su clima perpetuamente nublado permite a la familia Cullen salir de día sin revelar el brillo de su piel al sol."
+  },
+  {
+   "nombre": "Instituto de Forks",
+   "libro": 1,
+   "descripcion": "Pequeña escuela secundaria de menos de cuatrocientos alumnos donde asisten Bella y los jóvenes de la familia Cullen. En su clase de biología se produce el primer encuentro entre Bella y Edward, y en su estacionamiento Edward la salva de ser atropellada."
+  },
+  {
+   "nombre": "La Push",
+   "libro": 1,
+   "descripcion": "Reserva indígena de la tribu Quileute situada en la costa del Pacífico cerca de Forks y hogar de la familia Black. Es un territorio prohibido para los Cullen según el tratado histórico entre ambos grupos."
+  },
+  {
+   "nombre": "Port Angeles",
+   "libro": 1,
+   "descripcion": "Ciudad portuaria cercana a Forks adonde Bella viaja con sus amigas para comprar vestidos y es rescatada de unos agresores por Edward. En el libro 2, Bella regresa allí buscando emociones fuertes en motocicleta para alucinar con la voz de Edward."
+  },
+  {
+   "nombre": "Phoenix",
+   "libro": 1,
+   "descripcion": "Ciudad soleada donde Bella creció junto a su madre Renée antes de mudarse a Washington. Es el escenario del enfrentamiento final del primer libro, cuando James atrae a Bella a su antiguo estudio de ballet."
+  },
+  {
+   "nombre": "El claro del bosque",
+   "libro": 1,
+   "descripcion": "Paraje oculto y soleado en las montañas cercanas a Forks donde Edward muestra a Bella cómo brilla su piel bajo la luz directa del sol. En el segundo libro, Bella vuelve allí buscando recuerdos y es emboscada por Laurent."
+  },
+  {
+   "nombre": "Volterra",
+   "libro": 2,
+   "descripcion": "Antigua ciudad amurallada de la Toscana donde los Vulturi gobiernan desde una fortaleza subterránea. Durante la fiesta de San Marcos, Bella impide allí que Edward se exponga al sol ante la multitud humana."
+  }
+ ],
+ "terminos": [
+  {
+   "nombre": "Vegetarianos",
+   "libro": 1,
+   "descripcion": "Término irónico usado por los Cullen para describir su estilo de vida basado exclusivamente en consumir sangre de animales salvajes. Esta dieta atenúa su sed de sangre humana y cambia el color de sus ojos de rojo carmesí a dorado topacio."
+  },
+  {
+   "nombre": "Los fríos",
+   "libro": 1,
+   "descripcion": "Denominación tradicional con la que las leyendas de la tribu Quileute se refieren a los vampiros debido a la temperatura gélida de su piel pétrea. Según los relatos ancestrales, son los enemigos naturales de los licántropos de la tribu."
+  },
+  {
+   "nombre": "El tratado",
+   "libro": 1,
+   "descripcion": "Acuerdo de paz firmado décadas atrás entre el jefe Ephraim Black y Carlisle Cullen para evitar un conflicto armado. Establece que los licántropos no revelarán el secreto de los Cullen ni los atacarán siempre que estos no muerdan a ningún humano ni pisen tierras Quileute."
+  },
+  {
+   "nombre": "Rastreador",
+   "libro": 1,
+   "descripcion": "Vampiro que posee un instinto sensorial agudizado que le permite seguir el rastro de una presa a través de grandes distancias. James ejemplifica este talento obsesivo al perseguir a Bella desde Washington hasta Arizona."
+  },
+  {
+   "nombre": "Licántropos Quileute",
+   "libro": 2,
+   "descripcion": "Descendientes del jefe espíritu Taha Aki que se transforman en lobos de tamaño descomunal al alcanzar la madurez cuando hay vampiros en las cercanías. Comparten una conexión telepática en forma de lobo, poseen una temperatura corporal altísima y envejecen solo si dejan de transformarse."
+  },
+  {
+   "nombre": "Imprimación",
+   "libro": 2,
+   "descripcion": "Vínculo involuntario e irrevocable mediante el cual un licántropo Quileute encuentra a su alma gemela al verla por primera vez. El lobo queda devotamente ligado a esa persona para protegerla y ser lo que ella necesite, como ocurre entre Sam Uley y Emily Young."
+  },
+  {
+   "nombre": "La Ley de los Vulturi",
+   "libro": 2,
+   "descripcion": "Norma fundamental impuesta por los Vulturi que prohíbe a los vampiros revelar su existencia a los humanos. Su incumplimiento conlleva la ejecución inmediata tanto del infractor como de cualquier testigo humano que no sea transformado."
+  },
+  {
+   "nombre": "Escudo mental de Bella",
+   "libro": 2,
+   "descripcion": "Anomalía psíquica innata de Bella que bloquea por completo los dones mentales de otros vampiros sobre ella. Impide que Edward lea sus pensamientos, que Aro explore sus recuerdos por contacto y que Jane le inflija dolor ilusorio."
+  }
+ ],
+ "eventos": [
+  {
+   "libro": 1,
+   "texto": "Bella Swan se muda de Phoenix a Forks para vivir con su padre Charlie y conoce a la misteriosa familia Cullen en su primer día de instituto."
+  },
+  {
+   "libro": 1,
+   "texto": "Edward Cullen detiene con una sola mano la furgoneta descontrolada de Tyler Crowley antes de que aplaste a Bella en el estacionamiento escolar."
+  },
+  {
+   "libro": 1,
+   "texto": "Durante una excursión a la playa de La Push, Jacob Black relata a Bella las leyendas Quileute que señalan a los Cullen como vampiros."
+  },
+  {
+   "libro": 1,
+   "texto": "Tras rescatarla de unos acosadores en Port Angeles, Edward confirma a Bella que él y su familia son vampiros que solo beben sangre animal."
+  },
+  {
+   "libro": 1,
+   "texto": "Edward lleva a Bella a un claro soleado en el bosque, le muestra cómo su piel brilla como diamantes al sol y ambos confiesan su amor mutuo."
+  },
+  {
+   "libro": 1,
+   "texto": "Un partido de béisbol de los Cullen es interrumpido por tres vampiros nómadas, y el rastreador James inicia una cacería mortal contra Bella."
+  },
+  {
+   "libro": 1,
+   "texto": "James engaña a Bella haciéndole creer que tiene secuestrada a su madre, atrayéndola a un estudio de ballet en Phoenix donde la ataca y la muerde."
+  },
+  {
+   "libro": 1,
+   "texto": "Edward succiona el veneno de la mano de Bella para evitar su transformación mientras Emmett y Jasper destruyen a James."
+  },
+  {
+   "libro": 1,
+   "texto": "Recuperada de sus heridas, Bella asiste al baile de graduación con Edward y le pide convertirse en vampiro, pero él se niega."
+  },
+  {
+   "libro": 2,
+   "texto": "En la fiesta por el decimoctavo cumpleaños de Bella, ella se corta con papel de regalo y Jasper pierde el control intentando atacarla."
+  },
+  {
+   "libro": 2,
+   "texto": "Para proteger a Bella del peligro que representa su mundo, Edward termina su relación y abandona Forks junto con toda la familia Cullen."
+  },
+  {
+   "libro": 2,
+   "texto": "Tras meses de depresión profunda, Bella reanuda su amistad con Jacob Black y descubre que correr peligro le provoca alucinaciones auditivas de Edward."
+  },
+  {
+   "libro": 2,
+   "texto": "Laurent embosca a Bella en el claro del bosque por orden de Victoria, pero es perseguido y asesinado por una manada de lobos gigantes."
+  },
+  {
+   "libro": 2,
+   "texto": "Bella descubre que Jacob y los jóvenes de la banda de Sam Uley son licántropos Quileute que protegen la zona de los ataques de Victoria."
+  },
+  {
+   "libro": 2,
+   "texto": "Bella salta desde un acantilado en La Push buscando adrenalina y es rescatada de morir ahogada por Jacob, pero Alice tiene una visión incompleta y la cree muerta."
+  },
+  {
+   "libro": 2,
+   "texto": "Al recibir noticias erróneas sobre la muerte de Bella, Edward viaja a Volterra para pedir a los Vulturi que acaben con su existencia."
+  },
+  {
+   "libro": 2,
+   "texto": "Bella y Alice llegan a Volterra justo a tiempo para evitar que Edward se exponga al sol en plena plaza durante una festividad."
+  },
+  {
+   "libro": 2,
+   "texto": "Los Vulturi descubren que Bella es inmune a sus poderes mentales y la dejan ir con la condición de que sea transformada en vampiro pronto."
+  },
+  {
+   "libro": 2,
+   "texto": "De regreso en Forks, la familia Cullen vota mayoritariamente a favor de convertir a Bella, y Edward acepta hacerlo con la condición de que se case con él."
+  }
+ ]
+}

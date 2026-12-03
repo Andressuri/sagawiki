@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2d6a5a">
+<title>SagaWiki</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: app de una columna tipo celular. Bosque nublado de Forks: verde pino sobre gris niebla. Títulos Bricolage, texto Figtree. */
+:root{
+  --bg:#eef1ef; --surface:#ffffff; --ink:#18241f; --muted:#5d6b65; --line:#d5dcd8; --line-strong:#9db0a8;
+  --accent:#2d6a5a; --accent-ink:#ffffff; --accent-soft:#d7e8e2; --danger:#a33a3a;
+  --g0:#2d6a5a; --g1:#b5651d; --g2:#4a6fa5; --g3:#9b4f7a; --g4:#8a7a1f; --g5:#b04a4a; --g-none:#7d8a85;
+  --f-display:"Bricolage Grotesque",system-ui,sans-serif; --f-body:"Figtree",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121917; --surface:#1b2521; --ink:#e6eeea; --muted:#9baba4; --line:#2c3a35; --line-strong:#4d625a;
+    --accent:#6cc2aa; --accent-ink:#0d1a16; --accent-soft:#23403a; --danger:#e07a7a;
+    --g0:#6cc2aa; --g1:#e0a060; --g2:#86a9dc; --g3:#d68ab5; --g4:#cdbb55; --g5:#e08a8a; --g-none:#8a9a94; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121917; --surface:#1b2521; --ink:#e6eeea; --muted:#9baba4; --line:#2c3a35; --line-strong:#4d625a;
+  --accent:#6cc2aa; --accent-ink:#0d1a16; --accent-soft:#23403a; --danger:#e07a7a;
+  --g0:#6cc2aa; --g1:#e0a060; --g2:#86a9dc; --g3:#d68ab5; --g4:#cdbb55; --g5:#e08a8a; --g-none:#8a9a94; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:1rem/1.45 var(--f-body);-webkit-text-size-adjust:100%}
+h1,h2{font-family:var(--f-display);margin:0;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.shell{max-width:560px;min-height:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;position:relative}
+@media (min-width:600px){.shell{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar h1{font-size:1.3rem;flex:1;min-width:0;overflow-wrap:anywhere}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600;min-height:40px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+.btn.text{border-color:transparent;background:transparent;color:var(--accent);padding:8px 10px}
+.btn.sm{min-height:34px;padding:4px 12px;font-size:.9rem}
+.pad{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;width:100%;cursor:pointer}
+.card:hover{border-color:var(--accent)}
+.card h2{font-size:1.25rem}
+.muted{color:var(--muted);font-size:.9rem}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;min-width:0}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:500;min-height:36px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:600}
+label.lbl,.lbl{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin:0 0 4px;letter-spacing:.02em}
+.field{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea.field{min-height:120px;resize:vertical}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 16px;cursor:pointer}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--accent-soft)}
+.row b{display:block;font-weight:600}
+.row small{color:var(--muted)}
+.row .grow{flex:1;min-width:0}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+.empty{padding:20px 16px;color:var(--muted)}
+.fabwrap{position:sticky;bottom:0;display:flex;justify-content:flex-end;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom));pointer-events:none;z-index:4}
+.fab{pointer-events:auto;width:56px;height:56px;border-radius:18px;border:0;background:var(--accent);color:var(--accent-ink);font-size:1.8rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.note{font-size:.85rem;color:var(--muted);background:var(--accent-soft);border-radius:10px;padding:8px 12px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.dialog{background:var(--surface);border-radius:18px;padding:20px;width:100%;max-width:440px;max-height:92%;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.dialog h2{font-size:1.2rem}
+.dialog h3{font-size:.95rem;margin:8px 0 0;font-family:var(--f-display)}
+.actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.proto{font-size:.8rem;color:var(--muted);text-align:center;padding:8px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tabs{display:flex;background:var(--surface);border-bottom:1px solid var(--line)}
+.tab{flex:1;border:0;background:none;padding:12px 4px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;min-height:46px}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.head{padding:12px 16px 0;display:flex;flex-direction:column;gap:6px}
+.inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.field.small{width:96px;min-height:36px;padding:4px 10px}
+.mapwrap{flex:1;display:flex;flex-direction:column;min-height:0;padding:8px 16px 0;gap:8px}
+#mapbox{position:relative;flex:1;min-height:360px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#mapbox.dragging{cursor:grabbing}
+#mapsvg{width:100%;height:100%;display:block;position:absolute;inset:0}
+.elabel{font-size:11px;fill:var(--muted);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.nlabel{font-size:13px;fill:var(--ink);pointer-events:none;font-family:var(--f-body)}
+.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoom .btn{width:40px;padding:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:.92rem}
+.panel .actions{justify-content:flex-start}
+.banner{background:var(--accent-soft);border:1px solid var(--accent);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.photo{width:100%;max-height:320px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.sect{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.sect h2{font-size:1.05rem}
+.fact{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.fact:first-of-type{border-top:0;padding-top:0}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;background:var(--accent-soft);border-radius:999px;padding:1px 8px;margin-right:6px}
+.mention{border:0;background:none;color:var(--accent);font-weight:600;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.mention-missing{color:var(--muted);font-style:italic}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:40;max-width:90%;font-size:.9rem;text-align:center}
+.snap{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:6px;font-size:.88rem}
+.ev{display:flex;gap:10px;align-items:flex-start;padding:10px 16px;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;cursor:pointer}
+.ev:last-child{border-bottom:0}
+.ev:hover{background:var(--accent-soft)}
+.ev .when{flex:none;min-width:56px;color:var(--muted);font-size:.85rem;font-weight:600}
+.bookhead{font-family:var(--f-display);font-size:1.05rem;margin:8px 0 0}
+</style>
+
+<div class="shell" id="app"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   SagaWiki 0.3
+   - Guardado en IndexedDB (con respaldo en localStorage si no existe).
+   - Los datos tienen versión; cada actualización los convierte sin descartar nada.
+   - Copias automáticas (una al día) y copia manual por WhatsApp/Drive.
+   ===================================================================== */
+const SCHEMA = 3;
+const OLD_KEYS = ["sagawiki-v2", "sagawiki-v1"];
+const LS_FALLBACK = "sagawiki-v3";
+
+const TYPES = {
+  PERSONAJE: ["Personajes", "Personaje"],
+  CLAN: ["Clanes", "Clan"],
+  LUGAR: ["Lugares", "Lugar"],
+  TERMINO: ["Glosario", "Término"]
+};
+const KINDS = {
+  familia: ["Familia", "var(--accent)"],
+  romance: ["Romance", "var(--g3)"],
+  amistad: ["Amistad", "var(--g2)"],
+  enemigo: ["Enemigos", "var(--danger)"],
+  otro: ["Otro", "var(--line-strong)"]
+};
+
+const uid = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function guessKind(label) {
+  const l = String(label || "").toLowerCase();
+  if (/pareja|novi|espos|amor|casad|romanc/.test(l)) return "romance";
+  if (/padre|madre|hij|herman|famil|abuel|tío|tio|primo|convirti|creó|creo\b/.test(l)) return "familia";
+  if (/amig|aliad/.test(l)) return "amistad";
+  if (/enemig|persigue|caza|rival|amenaz/.test(l)) return "enemigo";
+  return "otro";
+}
+
+/* ---------- Datos de ejemplo: Crepúsculo (sin spoilers más allá del libro 2) ---------- */
+function seed() {
+  const sagaId = uid();
+  const saga = { id: sagaId, name: "Crepúsculo", books: ["Crepúsculo", "Luna nueva", "Eclipse", "Amanecer"], readUpTo: 2, readChapter: null, finished: [] };
+  const e = (type, name, group, info, book = 1) => ({
+    id: uid(), sagaId, type, name, group, description: "",
+    official: info ? [{ book, text: info, src: "", seed: true }] : [], firstBook: book, firstChapter: 0, imageId: null, origin: "paquete"
+  });
+  const entries = [
+    e("CLAN", "Los Cullen", "", "Familia de vampiros «vegetarianos» que se alimentan solo de sangre animal. Viven en Forks."),
+    e("CLAN", "Los Quileute", "", "Tribu de La Push con leyendas antiguas sobre «los fríos». Mantienen un tratado con los Cullen."),
+    e("CLAN", "Vampiros nómadas", "", "James, Victoria y Laurent. Cazan humanos y no tienen hogar fijo."),
+    e("CLAN", "Los Volturi", "", "Clan antiguo de vampiros con sede en Italia, liderado por Aro, Cayo y Marco.", 2),
+    e("PERSONAJE", "Bella Swan", "Humanos", "Protagonista. Se muda de Phoenix a Forks para vivir con su padre. Su mente es la única que Edward no puede leer."),
+    e("PERSONAJE", "Edward Cullen", "Los Cullen", "Vampiro de aspecto adolescente. Lee los pensamientos de los demás."),
+    e("PERSONAJE", "Alice Cullen", "Los Cullen", "Pareja de Jasper y mejor amiga de Bella. Ve visiones del futuro."),
+    e("PERSONAJE", "Jasper Hale", "Los Cullen", "Pareja de Alice. Siente y puede influir en las emociones de los demás."),
+    e("PERSONAJE", "Rosalie Hale", "Los Cullen", "Pareja de Emmett. Desconfía de Bella."),
+    e("PERSONAJE", "Emmett Cullen", "Los Cullen", "Pareja de Rosalie. El más fuerte de la familia."),
+    e("PERSONAJE", "Carlisle Cullen", "Los Cullen", "Médico y cabeza de la familia. Creó a casi todos los Cullen."),
+    e("PERSONAJE", "Esme Cullen", "Los Cullen", "Esposa de Carlisle. Figura maternal de la familia."),
+    e("PERSONAJE", "Charlie Swan", "Humanos", "Padre de Bella y jefe de policía de Forks."),
+    e("PERSONAJE", "Renée", "Humanos", "Madre de Bella. Vive en Phoenix."),
+    e("PERSONAJE", "Jacob Black", "Los Quileute", "Amigo de Bella desde la infancia. Hijo de Billy."),
+    e("PERSONAJE", "Billy Black", "Los Quileute", "Padre de Jacob y gran amigo de Charlie."),
+    e("PERSONAJE", "James", "Vampiros nómadas", "Rastreador obsesivo con un instinto infalible para cazar."),
+    e("PERSONAJE", "Victoria", "Vampiros nómadas", "Pareja de James."),
+    e("PERSONAJE", "Laurent", "Vampiros nómadas", "El más educado y menos agresivo del trío."),
+    e("PERSONAJE", "Aro", "Los Volturi", "Uno de los tres líderes de los Volturi.", 2),
+    e("LUGAR", "Forks", "", "Pueblo pequeño, nublado y lluvioso del estado de Washington."),
+    e("LUGAR", "La Push", "", "Reserva de los Quileute, cerca de Forks."),
+    e("LUGAR", "Port Angeles", "", "Ciudad costera cercana a Forks."),
+    e("LUGAR", "Phoenix", "", "Ciudad cálida de Arizona donde vivía Bella con su madre."),
+    e("TERMINO", "Vegetarianos", "", "Vampiros que se alimentan solo de sangre animal."),
+    e("TERMINO", "Cantante", "", "Humano cuya sangre es irresistible para un vampiro en particular."),
+    e("TERMINO", "Don", "", "Habilidad especial que algunos vampiros desarrollan al transformarse."),
+    e("TERMINO", "Los fríos", "", "Nombre que las leyendas quileute dan a los vampiros."),
+    e("TERMINO", "El tratado", "", "Pacto entre los Cullen y los Quileute: los Cullen no pisan La Push ni muerden humanos.")
+  ];
+  const by = n => entries.find(x => x.name === n).id;
+  const r = (a, b, label, kind, directed = false, book = 1) => ({ id: uid(), sagaId, a: by(a), b: by(b), label, kind, directed, firstBook: book, firstChapter: 0, origin: "paquete" });
+  const relations = [
+    r("Edward Cullen", "Bella Swan", "pareja", "romance"),
+    r("Alice Cullen", "Jasper Hale", "pareja", "romance"),
+    r("Rosalie Hale", "Emmett Cullen", "pareja", "romance"),
+    r("Carlisle Cullen", "Esme Cullen", "pareja", "romance"),
+    r("Carlisle Cullen", "Edward Cullen", "lo convirtió", "familia", true),
+    r("Alice Cullen", "Bella Swan", "mejor amiga", "amistad"),
+    r("Charlie Swan", "Bella Swan", "padre e hija", "familia"),
+    r("Renée", "Bella Swan", "madre e hija", "familia"),
+    r("Jacob Black", "Bella Swan", "amistad", "amistad"),
+    r("Billy Black", "Jacob Black", "padre e hijo", "familia"),
+    r("Billy Black", "Charlie Swan", "amistad", "amistad"),
+    r("James", "Victoria", "pareja", "romance"),
+    r("James", "Bella Swan", "la persigue", "enemigo", true)
+  ];
+  const events = [];
+  return { version: SCHEMA, sagas: [saga], entries, relations, events, summaries: [],
+    settings: { fontScale: 1, lastBackupTs: 0, lastAutoSnap: 0, createdTs: Date.now() } };
+}
+
+/* Convierte datos de cualquier versión anterior al formato actual, sin descartar nada. */
+function migrate(d) {
+  d.relations = Array.isArray(d.relations) ? d.relations : [];
+  d.events = Array.isArray(d.events) ? d.events : [];
+  d.summaries = Array.isArray(d.summaries) ? d.summaries : [];
+  d.settings = Object.assign({ fontScale: 1, lastBackupTs: 0, lastAutoSnap: 0, createdTs: Date.now() }, d.settings || {});
+  d.sagas.forEach(s => {
+    if (!Array.isArray(s.finished)) s.finished = [];
+    if (s.readChapter === undefined) s.readChapter = null;
+  });
+  d.entries.forEach(e => {
+    if (!Array.isArray(e.official)) e.official = [];
+    if (e.imageId === undefined) e.imageId = null;
+    if (e.firstChapter === undefined) e.firstChapter = 0;
+    if (e.death === undefined) e.death = null;
+    if (typeof e.description !== "string") e.description = "";
+    if (typeof e.group !== "string") e.group = "";
+  });
+  d.relations.forEach(r => {
+    if (!r.kind) r.kind = guessKind(r.label);
+    if (r.directed === undefined) r.directed = false;
+    if (r.firstChapter === undefined) r.firstChapter = 0;
+  });
+  d.version = SCHEMA;
+  return d;
+}
+
+/* ---------- Almacenamiento ---------- */
+let db = null;
+let idb = null;
+let storageMode = "idb";   // "idb" | "ls" | "mem"
+const imgUrls = new Map();
+const imgMem = new Map();
+
+function openDb() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) { reject(new Error("sin indexedDB")); return; }
+    let rq;
+    try { rq = indexedDB.open("sagawiki", 1); } catch (e) { reject(e); return; }
+    rq.onupgradeneeded = () => {
+      const d = rq.result;
+      d.createObjectStore("state");
+      d.createObjectStore("snapshots", { keyPath: "id", autoIncrement: true });
+      d.createObjectStore("images");
+    };
+    rq.onsuccess = () => resolve(rq.result);
+    rq.onerror = () => reject(rq.error);
+    rq.onblocked = () => reject(new Error("bloqueado"));
+  });
+}
+
+function idbDo(name, mode, fn) {
+  return new Promise((resolve, reject) => {
+    const tx = idb.transaction(name, mode);
+    let rq;
+    try { rq = fn(tx.objectStore(name)); } catch (e) { reject(e); return; }
+    tx.oncomplete = () => resolve(rq ? rq.result : undefined);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error("abortado"));
+  });
+}
+
+let saveTimer = 0;
+function save() { clearTimeout(saveTimer); saveTimer = setTimeout(persistNow, 250); }
+
+async function persistNow() {
+  clearTimeout(saveTimer); saveTimer = 0;
+  if (!db) return;
+  try {
+    if (idb) {
+      if (Date.now() - (db.settings.lastAutoSnap || 0) > 20 * 3600 * 1000) {
+        db.settings.lastAutoSnap = Date.now();
+        await takeSnapshot("automática");
+      }
+      await idbDo("state", "readwrite", s => s.put(db, "main"));
+    } else if (storageMode === "ls") {
+      localStorage.setItem(LS_FALLBACK, JSON.stringify(db));
+    }
+  } catch (e) { storageMode = storageMode === "idb" ? "ls" : "mem"; }
+}
+
+async function takeSnapshot(reason, data) {
+  if (!idb) return;
+  const json = JSON.stringify(data || db);
+  await idbDo("snapshots", "readwrite", s => s.add({ ts: Date.now(), reason, json }));
+  const keys = await idbDo("snapshots", "readonly", s => s.getAllKeys());
+  if (keys.length > 20) {
+    const old = keys.slice(0, keys.length - 20);
+    await idbDo("snapshots", "readwrite", s => { old.forEach(k => s.delete(k)); });
+  }
+}
+
+async function listSnapshots() {
+  if (!idb) return [];
+  try { return await idbDo("snapshots", "readonly", s => s.getAll()); } catch (e) { return []; }
+}
+
+async function putImage(id, blob) {
+  if (idb) { try { await idbDo("images", "readwrite", s => s.put(blob, id)); return; } catch (e) {} }
+  imgMem.set(id, blob);
+}
+
+async function loadImages() {
+  imgUrls.forEach(u => URL.revokeObjectURL(u));
+  imgUrls.clear();
+  if (!idb) return;
+  try {
+    const keys = await idbDo("images", "readonly", s => s.getAllKeys());
+    for (const k of keys) {
+      const blob = await idbDo("images", "readonly", s => s.get(k));
+      if (blob) imgUrls.set(k, URL.createObjectURL(blob));
+    }
+  } catch (e) {}
+}
+
+function readLegacy() {
+  for (const k of [LS_FALLBACK, ...OLD_KEYS]) {
+    try {
+      const raw = localStorage.getItem(k);
+      if (!raw) continue;
+      const d = JSON.parse(raw);
+      if (d && Array.isArray(d.sagas) && Array.isArray(d.entries)) return { key: k, data: d };
+    } catch (e) {}
+  }
+  return null;
+}
+
+async function boot() {
+  try { idb = await openDb(); storageMode = "idb"; } catch (e) { idb = null; storageMode = "ls"; }
+  let loaded = null, fresh = false;
+  if (idb) { try { loaded = await idbDo("state", "readonly", s => s.get("main")); } catch (e) { loaded = null; } }
+  if (loaded && Array.isArray(loaded.sagas) && Array.isArray(loaded.entries)) {
+    if ((loaded.version || 0) < SCHEMA) await takeSnapshot("antes de actualizar", loaded);
+    db = migrate(loaded);
+  } else {
+    const legacy = readLegacy();
+    if (legacy) {
+      await takeSnapshot("datos anteriores (" + legacy.key + ")", legacy.data);
+      db = migrate(legacy.data);
+    } else { db = seed(); fresh = true; }
+  }
+  const seenRel = new Set(), uniq = [];
+  db.relations.forEach(r => { const k = [r.sagaId, [r.a, r.b].sort().join("|"), String(r.label).trim().toLowerCase()].join("#"); if (!seenRel.has(k)) { seenRel.add(k); uniq.push(r); } });
+  if (uniq.length < db.relations.length) { await takeSnapshot("antes de quitar relaciones repetidas"); db.relations = uniq; }
+  await loadImages();
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  applyFont();
+  if (fresh) { try { await loadBundledPack(BUNDLED); } catch (e) {} }
+  await persistNow();
+  render();
+}
+
+window.addEventListener("pagehide", () => { persistNow(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") persistNow(); });
+
+function applyFont() { document.documentElement.style.fontSize = (16 * (db.settings.fontScale || 1)) + "px"; }
+
+/* ---------- Reglas de spoilers ---------- */
+const sagaById = id => db.sagas.find(s => s.id === id);
+const entriesOf = id => db.entries.filter(e => e.sagaId === id);
+const entryById = id => db.entries.find(e => e.id === id);
+// ¿Algo que aparece en (libro, capítulo) ya se puede ver según cuánto lleva leído?
+const seen = (s, book, chap) => book < s.readUpTo || (book === s.readUpTo && (!s.readChapter || !chap || chap <= s.readChapter));
+// ¿La info oficial de ese libro ya está desbloqueada? (libro anterior al actual o marcado como terminado)
+const unlocked = (s, book) => book < s.readUpTo || s.finished.includes(book);
+// Lo que viene del paquete oficial solo se muestra cuando ese libro ya está terminado (o es de un libro anterior);
+// lo que crea ella se muestra apenas llega a ese libro.
+const entryVisible = (s, e) => e.origin === "paquete" ? unlocked(s, e.firstBook) : seen(s, e.firstBook, e.firstChapter);
+const relVisible = (s, r) => r.origin === "paquete" ? unlocked(s, r.firstBook) : seen(s, r.firstBook, r.firstChapter);
+// ¿Ya se puede mostrar que murió? (solo si ella ya llegó a ese libro/capítulo)
+const isDead = (s, e) => !!(e.death && unlocked(s, e.death.book));
+
+/* ---------- Estado de la interfaz ---------- */
+let view = { name: "sagas" };
+let ui = { query: "", filter: null, dialog: null, tab: "list",
+  mapTypes: { PERSONAJE: true, CLAN: true, LUGAR: false, TERMINO: false },
+  kinds: { familia: true, romance: true, amistad: true, enemigo: true, otro: true }, snoozed: false };
+let map = { sel: null, selEdge: null, linking: null, vb: null };
+let draft = null;
+let installEvent = null;
+const app = document.getElementById("app");
+
+function chip(label, pressed, attrs) { return `<button class="chip" aria-pressed="${pressed}" ${attrs}>${esc(label)}</button>`; }
+function ago(ts) {
+  const d = Math.floor((Date.now() - ts) / 86400000);
+  return d <= 0 ? "hoy" : d === 1 ? "ayer" : `hace ${d} días`;
+}
+const fmtDate = ts => new Date(ts).toLocaleString("es-CL", { dateStyle: "short", timeStyle: "short" });
+
+let toastTimer = 0;
+function toast(msg) {
+  const old = document.getElementById("toast"); if (old) old.remove();
+  const t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+  document.body.appendChild(t);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 3200);
+}
+
+/* ---------- Navegación (el botón atrás del celular vuelve a la pantalla anterior) ---------- */
+let stack = [], pushOk = true, pendingBack = null;
+function nav(v) {
+  stack.push(view); view = v;
+  try { history.pushState({ n: stack.length }, ""); } catch (e) { pushOk = false; }
+  render(); window.scrollTo(0, 0);
+}
+function popView() { if (!stack.length) return false; view = stack.pop(); render(); return true; }
+function back(cb) {
+  if (!stack.length) { if (cb) cb(); return; }
+  if (pushOk) { pendingBack = cb || null; history.back(); }
+  else { popView(); if (cb) cb(); }
+}
+window.addEventListener("popstate", () => {
+  popView();
+  const cb = pendingBack; pendingBack = null;
+  if (cb) cb();
+});
+
+function render() {
+  if (!db) return;
+  if (view.name === "sagas") return renderSagas();
+  if (view.name === "saga") return renderSaga();
+  if (view.name === "entry") return renderEntry();
+  if (view.name === "summary") return renderSummary();
+  return renderEditor();
+}
+
+/* ---------- Lista de sagas ---------- */
+function backupDue() {
+  const st = db.settings;
+  if (ui.snoozed) return false;
+  if (st.lastBackupTs) return Date.now() - st.lastBackupTs > 14 * 86400000;
+  return Date.now() - (st.createdTs || Date.now()) > 7 * 86400000;
+}
+
+function renderSagas() {
+  const cards = db.sagas.map(s => `
+    <button class="card" data-a="open" data-id="${s.id}">
+      <h2>${esc(s.name)}</h2>
+      <span class="muted">${entriesOf(s.id).length} fichas · ${s.books.length} libros · voy en el libro ${s.readUpTo}</span>
+    </button>`).join("");
+  const warn = storageMode !== "idb" ? `<p class="note">Este navegador no permite guardar de forma segura. Haz copias de seguridad seguido (botón Ajustes).</p>` : "";
+  const due = backupDue() ? `<div class="banner"><span>${db.settings.lastBackupTs ? "Hace tiempo que no haces una copia de seguridad." : "Aún no has hecho una copia de seguridad."}</span>
+      <span class="inline"><button class="btn primary sm" data-a="bkshare">Enviar copia</button><button class="btn text sm" data-a="snooze">Luego</button></span></div>` : "";
+  app.innerHTML = `
+    <header class="bar"><h1>Mis sagas</h1><button class="btn sm" data-a="settings">Ajustes</button></header>
+    <main class="pad">${warn}${due}${cards || '<p class="empty">Aún no hay sagas. Crea la primera con el botón +.</p>'}</main>
+    <div class="proto">${installEvent ? '<button class="btn primary sm" data-a="install">Instalar app en este celular</button>' : ""}</div>
+    <div class="fabwrap"><button class="fab" data-a="addsaga" aria-label="Nueva saga">+</button></div>
+    ${dialogHtml()}`;
+}
+
+/* ---------- Diálogos ---------- */
+function dialogHtml() {
+  const d = ui.dialog;
+  if (!d) return "";
+  if (d.kind === "saga") return `<div class="scrim"><form class="dialog" data-form="saga">
+    <h2>Nueva saga</h2>
+    <div><label class="lbl" for="sn">Nombre</label><input class="field" id="sn" autocomplete="off"></div>
+    <div><label class="lbl" for="sb">Libros (separados por coma)</label><input class="field" id="sb" autocomplete="off"></div>
+    <div class="actions"><button type="button" class="btn text" data-a="closedialog">Cancelar</button><button class="btn primary" type="submit">Crear</button></div>
+  </form></div>`;
+  if (d.kind === "sagaopts") {
+    const s = sagaById(view.id);
+    return `<div class="scrim"><form class="dialog" data-form="sagaopts">
+      <h2>Opciones de la saga</h2>
+      <div><label class="lbl" for="on">Nombre</label><input class="field" id="on" value="${esc(s.name)}" autocomplete="off"></div>
+      <div><label class="lbl" for="ob">Libros (separados por coma)</label><input class="field" id="ob" value="${esc(s.books.join(", "))}" autocomplete="off"></div>
+      <div class="actions"><button type="button" class="btn danger sm" data-a="delsagaask">Eliminar saga</button><button type="button" class="btn text" data-a="closedialog">Cancelar</button><button class="btn primary" type="submit">Guardar</button></div>
+    </form></div>`;
+  }
+  if (d.kind === "confirm") return `<div class="scrim"><div class="dialog" role="alertdialog">
+    <h2>${esc(d.title || "¿Seguro?")}</h2><p style="margin:0">${esc(d.text)}</p>
+    <div class="actions"><button class="btn text" data-a="closedialog">Cancelar</button><button class="btn danger" data-a="confirmyes">${esc(d.yesLabel || "Sí, continuar")}</button></div>
+  </div></div>`;
+  if (d.kind === "settings") return settingsHtml(d);
+  if (d.kind === "link") {
+    const a = entryById(d.a), b = entryById(d.b), s = sagaById(view.id);
+    const books = s.books.map((t, i) => chip(`${i + 1}. ${t}`, d.firstBook === i + 1, `data-a="lbook" data-n="${i + 1}"`)).join("");
+    const kinds = Object.keys(KINDS).map(k => chip(KINDS[k][0], d.rkind === k, `data-a="lkind" data-k="${k}"`)).join("");
+    const dirs = [[0, "Sin dirección"], [1, `${a.name} → ${b.name}`], [-1, `${b.name} → ${a.name}`]].map(([v, l]) => chip(l, d.dir === v, `data-a="ldir" data-v="${v}"`)).join("");
+    return `<div class="scrim"><form class="dialog" data-form="link">
+      <h2>${esc(a.name)} y ${esc(b.name)}</h2>
+      <div><label class="lbl" for="rl">¿Qué relación tienen?</label>
+        <input class="field" id="rl" list="rels" value="${esc(d.label || "")}" autocomplete="off" placeholder="pareja, hermanos, enemigos...">
+        <datalist id="rels"><option value="pareja"><option value="hermanos"><option value="padre e hijo"><option value="madre e hija"><option value="amistad"><option value="enemigos"><option value="aliados"><option value="mentor"><option value="la persigue"><option value="lo convirtió"></datalist></div>
+      <div><span class="lbl">Tipo</span><div class="chips">${kinds}</div></div>
+      <div><span class="lbl">Dirección</span><div class="chips">${dirs}</div></div>
+      <div><span class="lbl">Se sabe desde el libro</span><div class="chips">${books}</div></div>
+      <div class="actions"><button type="button" class="btn text" data-a="closedialog">Cancelar</button><button class="btn primary" type="submit">Guardar</button></div>
+    </form></div>`;
+  }
+  if (d.kind === "event") {
+    const s = sagaById(view.id);
+    const books = s.books.map((t, i) => chip(`${i + 1}. ${t}`, d.book === i + 1, `data-a="evbook" data-n="${i + 1}"`)).join("");
+    return `<div class="scrim"><form class="dialog" data-form="event">
+      <h2>${d.id ? "Editar evento" : "Nuevo evento"}</h2>
+      <div><label class="lbl" for="evt">¿Qué pasó?</label><textarea class="field" id="evt" style="min-height:90px">${esc(d.text || "")}</textarea></div>
+      <div><span class="lbl">Libro</span><div class="chips">${books}</div></div>
+      <div><label class="lbl" for="evc">Capítulo (opcional)</label><input class="field small" id="evc" type="number" min="1" inputmode="numeric" value="${d.chapter || ""}"></div>
+      <div class="actions">${d.id ? '<button type="button" class="btn danger sm" data-a="delevent">Eliminar</button>' : ""}<button type="button" class="btn text" data-a="closedialog">Cancelar</button><button class="btn primary" type="submit">Guardar</button></div>
+    </form></div>`;
+  }
+  return "";
+}
+
+function settingsHtml(d) {
+  const st = db.settings;
+  const scales = [[1, "Normal"], [1.15, "Grande"], [1.3, "Muy grande"]].map(([v, l]) => chip(l, st.fontScale === v, `data-a="fontscale" data-v="${v}"`)).join("");
+  const last = st.lastBackupTs ? `Última copia: ${ago(st.lastBackupTs)}.` : "Aún no has hecho una copia de seguridad.";
+  const snaps = (d.snaps || []).slice().reverse().slice(0, 8).map(sn =>
+    `<div class="snap"><span>${esc(fmtDate(sn.ts))} · ${esc(sn.reason)}</span><button class="btn sm" data-a="restore" data-id="${sn.id}">Restaurar</button></div>`).join("")
+    || '<p class="muted" style="margin:0">Todavía no hay copias automáticas.</p>';
+  const warn = storageMode !== "idb" ? `<p class="note">Este navegador no guarda de forma segura. Haz copias manuales.</p>` : "";
+  return `<div class="scrim"><div class="dialog">
+    <h2>Ajustes</h2>
+    ${warn}
+    <h3>Tamaño de letra</h3><div class="chips">${scales}</div>
+    <h3>Copia de seguridad</h3>
+    <p class="muted" style="margin:0">${esc(last)} Guárdala en WhatsApp, Drive o donde quieras. Incluye fotos.</p>
+    <div class="actions" style="justify-content:flex-start">
+      <button class="btn primary sm" data-a="bkshare">Enviar copia</button>
+      <button class="btn sm" data-a="bkcopy">Copiar texto</button>
+      <button class="btn sm" data-a="bkdownload">Descargar</button>
+    </div>
+    <div><label class="lbl" for="bk">Recuperar desde una copia (pega el texto o elige el archivo)</label>
+      <textarea class="field" id="bk" style="min-height:70px" placeholder="Pega aquí la copia"></textarea></div>
+    <div class="actions" style="justify-content:flex-start"><button class="btn sm" data-a="bkimport">Importar texto</button>
+      <label class="btn sm" for="importfile" style="display:inline-flex;align-items:center">Elegir archivo</label><input id="importfile" type="file" hidden></div>
+    <h3>Copias automáticas</h3>${snaps}
+    <h3>Datos incluidos</h3>
+    <div class="actions" style="justify-content:flex-start"><button class="btn sm" data-a="bundled">Cargar datos de Crepúsculo (libros 1 y 2)</button></div>
+    <h3>Paquete de datos de una saga</h3>
+    <textarea class="field" id="pk" style="min-height:70px" placeholder="Pega aquí el paquete (JSON)"></textarea>
+    <div class="actions" style="justify-content:flex-start"><button class="btn sm" data-a="packimport">Importar paquete</button></div>
+    <p class="muted" id="setmsg" style="margin:0" role="status"></p>
+    <h3>Zona delicada</h3>
+    <div class="actions" style="justify-content:flex-start"><button class="btn danger sm" data-a="resetask">Volver a los datos de ejemplo</button></div>
+    <div class="actions"><button class="btn primary" data-a="closedialog">Cerrar</button></div>
+  </div></div>`;
+}
+
+function setMsg(msg) { const m = document.getElementById("setmsg"); if (m) m.textContent = msg; }
+
+/* ---------- Pantalla de una saga ---------- */
+function renderSaga() {
+  const s = sagaById(view.id);
+  if (!s) { stack = []; view = { name: "sagas" }; return render(); }
+  const progress = s.books.map((t, i) => chip(`${i + 1}. ${t}`, s.readUpTo === i + 1, `data-a="progress" data-n="${i + 1}"`)).join("");
+  const done = s.finished.includes(s.readUpTo);
+  const tab = (id, label) => `<button class="tab" role="tab" aria-selected="${ui.tab === id}" data-a="tab" data-t="${id}">${label}</button>`;
+  const head = `<header class="bar"><button class="btn text" data-a="back">Atrás</button><h1>${esc(s.name)}</h1><button class="btn sm" data-a="sagaopts">Opciones</button></header>
+    <div class="tabs" role="tablist">${tab("list", "Fichas")}${tab("map", "Mapa")}${tab("time", "Cronología")}${tab("sum", "Resúmenes")}</div>
+    <div class="head"><span class="lbl">Voy en el libro</span><div class="chips">${progress}</div>
+      <div class="inline"><label class="lbl" for="chap" style="margin:0">Capítulo</label>
+        <button class="btn sm" data-a="chapdn" aria-label="Capítulo anterior">−</button><input class="field small" id="chap" type="number" min="1" inputmode="numeric" placeholder="todos" value="${s.readChapter || ""}"><button class="btn sm" data-a="chapup" aria-label="Capítulo siguiente">+</button>
+        <button class="btn sm ${done ? "primary" : ""}" data-a="finish">${done ? "Libro terminado ✓" : "Terminé este libro"}</button></div></div>`;
+  if (ui.tab === "map") {
+    const typeChips = Object.keys(TYPES).map(k => chip(TYPES[k][0], !!ui.mapTypes[k], `data-a="mtype" data-t="${k}"`)).join("");
+    const kindChips = Object.keys(KINDS).map(k => `<button class="chip" aria-pressed="${!!ui.kinds[k]}" data-a="mkind" data-k="${k}"><span class="dot" style="background:${KINDS[k][1]}"></span>${KINDS[k][0]}</button>`).join("");
+    app.innerHTML = `${head}
+      <div class="mapwrap">
+        <div class="chips">${typeChips}</div>
+        <div class="chips">${kindChips}</div>
+        <div class="inline" id="focusbar"></div>
+        
+        <div id="mapbox">
+          <div class="zoom"><button class="btn" data-a="zin" aria-label="Acercar">+</button><button class="btn" data-a="zout" aria-label="Alejar">−</button><button class="btn" data-a="fit" aria-label="Ajustar" title="Ajustar">⤢</button></div>
+        </div>
+        <div id="mappanel"></div>
+      </div>
+      <div class="fabwrap"><button class="fab" data-a="new" aria-label="Nuevo personaje">+</button></div>
+      ${dialogHtml()}`;
+    renderMap(false);
+  } else if (ui.tab === "sum") {
+    const rows = s.books.map((t, i) => {
+      const n = i + 1, has = db.summaries.some(x => x.sagaId === s.id && x.book === n), open = unlocked(s, n);
+      const sub = !has ? "Aún no hay resumen de este libro" : open ? "Resumen completo con spoilers" : "🔒 Se abre al terminar el libro";
+      return `<button class="row" data-a="opensum" data-n="${n}"><span class="grow"><b>${n}. ${esc(t)}</b><small>${sub}</small></span></button>`;
+    }).join("");
+    app.innerHTML = `${head}
+      <main class="pad"><p class="note">Los resúmenes cuentan todo el libro, con spoilers. Solo se abren si ya terminaste ese libro (marca «Terminé este libro» arriba).</p>
+      <div class="list">${rows}</div></main>${dialogHtml()}`;
+  } else if (ui.tab === "time") {
+    app.innerHTML = `${head}
+      <main class="pad"><div id="events"></div></main>
+      <div class="fabwrap"><button class="fab" data-a="newevent" aria-label="Nuevo evento">+</button></div>
+      ${dialogHtml()}`;
+    renderEvents();
+  } else {
+    const filters = chip("Todo", ui.filter === null, `data-a="filter" data-t=""`) +
+      Object.keys(TYPES).map(k => chip(TYPES[k][0], ui.filter === k, `data-a="filter" data-t="${k}"`)).join("");
+    app.innerHTML = `${head}
+      <main class="pad">
+        <div><label class="lbl" for="q">Buscar</label><input class="field" id="q" type="search" value="${esc(ui.query)}" autocomplete="off"></div>
+        <div class="chips">${filters}</div>
+        <div id="entries"></div>
+      </main>
+      <div class="fabwrap"><button class="fab" data-a="new" aria-label="Nueva ficha">+</button></div>
+      ${dialogHtml()}`;
+    renderEntries();
+  }
+}
+
+function avatarHtml(e) {
+  const url = e.imageId && (imgUrls.get(e.imageId));
+  return url ? `<img class="avatar" src="${url}" alt="">` : `<span class="avatar" aria-hidden="true">${esc(e.name.charAt(0).toUpperCase())}</span>`;
+}
+
+function renderEntries() {
+  const s = sagaById(view.id);
+  const box = document.getElementById("entries");
+  if (!s || !box) return;
+  const all = entriesOf(s.id);
+  const hidden = all.filter(e => !entryVisible(s, e)).length;
+  const norm = x => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const q = norm(ui.query.trim());
+  const score = e => {
+    if (!q) return 0;
+    const n = norm(e.name);
+    if (n === q) return 1;
+    if (n.startsWith(q)) return 2;
+    if (n.split(/[\s(),-]+/).some(w => w.startsWith(q))) return 3;
+    if (n.includes(q)) return 4;
+    if (norm(e.group).includes(q)) return 5;
+    if (norm(e.description).includes(q)) return 6;
+    if (e.official.some(f => unlocked(s, f.book) && norm(f.text).includes(q))) return 7;
+    return 99;
+  };
+  const visible = all
+    .filter(e => entryVisible(s, e))
+    .filter(e => !ui.filter || e.type === ui.filter)
+    .map(e => [score(e), e]).filter(([sc]) => sc < 99)
+    .sort((x, y) => x[0] - y[0] || x[1].name.toLowerCase().localeCompare(y[1].name.toLowerCase(), "es"))
+    .map(([, e]) => e);
+  const note = hidden ? `<p class="note">${hidden} fichas ocultas para evitar spoilers</p>` : "";
+  const rows = visible.map(e => {
+    const sub = [TYPES[e.type][1], e.group, isDead(s, e) ? "† murió en el libro " + e.death.book : ""].filter(Boolean).join(" · ");
+    return `<button class="row" data-a="view" data-id="${e.id}">${avatarHtml(e)}<span class="grow"><b>${isDead(s, e) ? "† " : ""}${esc(e.name)}</b><small>${esc(sub)}</small></span></button>`;
+  }).join("");
+  box.innerHTML = `${note}<div class="list" style="${note ? "margin-top:12px" : ""}">${rows || '<p class="empty">No hay fichas que coincidan.</p>'}</div>`;
+}
+
+function renderEvents() {
+  const s = sagaById(view.id);
+  const box = document.getElementById("events");
+  if (!s || !box) return;
+  const evs = db.events.filter(v => v.sagaId === s.id && seen(s, v.book, v.chapter) && (!v.official || unlocked(s, v.book)));
+  let html = "";
+  s.books.forEach((title, i) => {
+    const list = evs.filter(v => v.book === i + 1).sort((a, b) => (a.chapter || 0) - (b.chapter || 0));
+    if (!list.length) return;
+    html += `<h2 class="bookhead">${i + 1}. ${esc(title)}</h2><div class="list" style="margin-top:6px">` +
+      list.map(v => `<button class="ev" data-a="editevent" data-id="${v.id}"><span class="when">${v.chapter ? "Cap. " + v.chapter : "·"}</span><span>${esc(v.text)}${v.official ? ' <span class="tag">del libro</span>' : ""}</span></button>`).join("") + `</div>`;
+  });
+  box.innerHTML = html || '<p class="empty">Aún no hay eventos. Agrega el primero con el botón +.</p>';
+}
+
+/* ---------- Ficha de lectura ---------- */
+function renderEntry() {
+  const e = entryById(view.id);
+  if (!e) { stack = []; view = { name: "sagas" }; return render(); }
+  const s = sagaById(e.sagaId);
+  const url = e.imageId && imgUrls.get(e.imageId);
+  const facts = e.official.filter(f => unlocked(s, f.book)).sort((a, b) => a.book - b.book);
+  const locked = e.official.filter(f => f.book <= s.readUpTo && !unlocked(s, f.book)).length;
+  const factsHtml = facts.map((f, i) => `<div class="fact"><div><span class="tag">Libro ${f.book}</span>${esc(f.text)}</div>
+      ${f.src ? `<a class="muted" href="${esc(f.src)}" target="_blank" rel="noopener">Ver fuente</a>` : ""}
+      <button class="btn text sm" data-a="adopt" data-i="${e.official.indexOf(f)}">Copiar a mis notas</button></div>`).join("");
+  const lockedHtml = locked ? `<p class="note">${locked === 1 ? "Hay 1 dato" : "Hay " + locked + " datos"} del libro ${s.readUpTo} que se muestran al terminarlo. Toca «Terminé este libro» en la saga.</p>` : "";
+  // Relaciones visibles
+  const rels = db.relations.filter(r => (r.a === e.id || r.b === e.id) && relVisible(s, r)).map(r => {
+    const otherId = r.a === e.id ? r.b : r.a;
+    const o = entryById(otherId);
+    if (!o || !entryVisible(s, o)) return "";
+    const arrow = !r.directed ? "—" : (r.a === e.id ? "→" : "←");
+    return `<li><span class="dot" style="background:${KINDS[r.kind || "otro"][1]}"></span>${arrow} <button type="button" class="mention" data-a="goto" data-id="${o.id}">${esc(o.name)}</button>: ${esc(r.label)} <button type="button" class="btn text sm" data-a="delrelentry" data-id="${r.id}">Quitar</button></li>`;
+  }).join("");
+  const clan = e.group && entriesOf(s.id).find(c => c.type === "CLAN" && c.name.toLowerCase() === e.group.toLowerCase() && entryVisible(s, c));
+  const groupHtml = e.group ? (clan ? `<button type="button" class="mention" data-a="goto" data-id="${clan.id}">${esc(e.group)}</button>` : esc(e.group)) : "";
+  const members = e.type === "CLAN" ? entriesOf(s.id).filter(m => m.group && m.group.toLowerCase() === e.name.toLowerCase() && entryVisible(s, m)) : [];
+  app.innerHTML = `
+    <header class="bar"><button class="btn text" data-a="back">Atrás</button><h1>${esc(e.name)}</h1><button class="btn primary sm" data-a="edit" data-id="${e.id}">Editar</button></header>
+    <main class="pad">
+      ${url ? `<img class="photo" src="${url}" alt="Foto de ${esc(e.name)}">` : ""}
+      ${isDead(s, e) ? `<p class="note" style="margin:0">† Murió en el libro ${e.death.book} (${esc(s.books[e.death.book - 1] || "")})</p>` : ""}
+      <div class="muted">${esc(TYPES[e.type][1])}${e.group ? " · " : ""}${groupHtml} · aparece en el libro ${e.firstBook}${e.firstChapter ? ", capítulo " + e.firstChapter : ""}</div>
+      <section class="sect"><h2>Mis notas</h2>
+        ${e.description.trim() ? `<div>${rich(e.description, s.id)}</div>` : '<p class="muted" style="margin:0">Aún no hay notas. Toca Editar para escribir lo que vayas descubriendo. Con [[Nombre]] enlazas a otra ficha.</p>'}
+      </section>
+      ${facts.length || locked ? `<section class="sect"><h2>Del libro</h2>${factsHtml}${lockedHtml}</section>` : ""}
+      ${members.length ? `<section class="sect"><h2>Integrantes</h2><div>${members.map(m => `<button type="button" class="mention" data-a="goto" data-id="${m.id}">${esc(m.name)}</button>`).join(", ")}</div></section>` : ""}
+      ${rels ? `<section class="sect"><h2>Relaciones</h2><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;list-style:none">${rels}</ul></section>` : ""}
+    </main>
+    ${dialogHtml()}`;
+}
+
+function renderSummary() {
+  const s = sagaById(view.sagaId);
+  const sm = db.summaries.find(x => x.sagaId === s.id && x.book === view.book);
+  const title = `${view.book}. ${esc(s.books[view.book - 1] || "")}`;
+  if (!sm || !unlocked(s, view.book)) { stack = []; view = { name: "saga", id: s.id }; return render(); }
+  if (!view.ack) {
+    app.innerHTML = `<header class="bar"><button class="btn text" data-a="back">Atrás</button><h1>Resumen</h1></header>
+      <main class="pad"><section class="sect" style="border-color:var(--danger)"><h2>⚠️ Contiene spoilers</h2>
+        <p style="margin:0">Este es el resumen completo de <b>${title}</b>, con todo lo que pasa, incluido el final. Ábrelo solo si ya terminaste el libro y quieres refrescar la memoria.</p></section>
+        <button class="btn primary" data-a="sumack">Ya lo terminé, mostrar resumen</button>
+        <button class="btn" data-a="back">Volver</button></main>`;
+    return;
+  }
+  app.innerHTML = `<header class="bar"><button class="btn text" data-a="back">Atrás</button><h1>${title}</h1></header>
+    <main class="pad"><p class="note">Resumen con spoilers</p>${sm.sections.map(x => `<section class="sect"><h2>${esc(x.title)}</h2><div>${rich(x.text, s.id)}</div></section>`).join("")}</main>`;
+}
+
+function rich(text, sagaId) {
+  const s = sagaById(sagaId);
+  const byName = new Map(entriesOf(sagaId).map(e => [e.name.toLowerCase(), e]));
+  const raw = String(text || "");
+  let out = "", last = 0, m;
+  const re = /\[\[([^\]]+)\]\]/g;
+  while ((m = re.exec(raw))) {
+    out += esc(raw.slice(last, m.index));
+    const nm = m[1].trim();
+    const e = byName.get(nm.toLowerCase());
+    out += e && entryVisible(s, e) ? `<button type="button" class="mention" data-a="goto" data-id="${e.id}">${esc(e.name)}</button>` : `<span class="mention-missing">${esc(nm)}</span>`;
+    last = m.index + m[0].length;
+  }
+  out += esc(raw.slice(last));
+  return out.replace(/\n/g, "<br>");
+}
+
+/* ---------- Mapa de relaciones ---------- */
+const FOCUS_LIMIT = 16;
+function visibleNodes() {
+  const s = sagaById(view.id);
+  const all = entriesOf(s.id).filter(e => entryVisible(s, e) && ui.mapTypes[e.type]);
+  map.total = all.length; map.focusOn = false;
+  if (ui.showAll || all.length <= FOCUS_LIMIT) return all;
+  const ids = new Set(all.map(n => n.id));
+  const deg = new Map();
+  const rels = db.relations.filter(r => r.sagaId === s.id && relVisible(s, r) && ui.kinds[r.kind || "otro"] && ids.has(r.a) && ids.has(r.b));
+  rels.forEach(r => { deg.set(r.a, (deg.get(r.a) || 0) + 1); deg.set(r.b, (deg.get(r.b) || 0) + 1); });
+  let fid = map.focus && ids.has(map.focus) ? map.focus : null;
+  if (!fid) { let best = -1; all.forEach(n => { const d = deg.get(n.id) || 0; if (d > best) { best = d; fid = n.id; } }); }
+  map.focus = fid; map.focusOn = true;
+  const keep = new Set([fid]);
+  rels.forEach(r => { if (r.a === fid) keep.add(r.b); else if (r.b === fid) keep.add(r.a); });
+  const f = entryById(fid);
+  all.forEach(n => {
+    if (f && f.group && n.type === "CLAN" && n.name.toLowerCase() === f.group.toLowerCase()) keep.add(n.id);
+    if (f && f.type === "CLAN" && n.group && n.group.toLowerCase() === f.name.toLowerCase()) keep.add(n.id);
+  });
+  return all.filter(n => keep.has(n.id));
+}
+
+function visibleEdges(nodes) {
+  const s = sagaById(view.id);
+  const ids = new Set(nodes.map(n => n.id));
+  const out = db.relations
+    .filter(r => r.sagaId === s.id && relVisible(s, r) && ui.kinds[r.kind || "otro"] && ids.has(r.a) && ids.has(r.b))
+    .map(r => ({ id: r.id, a: r.a, b: r.b, label: r.label, kind: r.kind || "otro", directed: !!r.directed, auto: false }));
+  const clans = new Map(entriesOf(s.id).filter(e => e.type === "CLAN").map(c => [c.name.toLowerCase(), c.id]));
+  nodes.forEach(n => {
+    const cid = n.group && clans.get(n.group.toLowerCase());
+    if (cid && cid !== n.id && ids.has(cid)) out.push({ id: "auto-" + n.id, a: n.id, b: cid, label: "", kind: "otro", directed: false, auto: true });
+  });
+  return out;
+}
+
+function groupColor(group, groups) {
+  if (!group) return "var(--g-none)";
+  return `var(--g${groups.indexOf(group) % 6})`;
+}
+function nodeWidth(n) { return Math.max(64, n.name.length * 7.4 + 26); }
+
+function layout(nodes, edges) {
+  const fresh = nodes.filter(n => typeof n.x !== "number" || typeof n.y !== "number");
+  if (!fresh.length) return;
+  const placed = nodes.filter(n => !fresh.includes(n));
+  const idx = new Map(nodes.map(n => [n.id, n]));
+  if (placed.length) {
+    fresh.forEach(n => {
+      const nb = edges.map(e => e.a === n.id ? e.b : e.b === n.id ? e.a : null).filter(Boolean).map(id => idx.get(id)).filter(x => x && typeof x.x === "number");
+      let cx, cy;
+      if (nb.length) { cx = nb.reduce((t, x) => t + x.x, 0) / nb.length; cy = nb.reduce((t, x) => t + x.y, 0) / nb.length; }
+      else if (map.vb) { cx = map.vb.x + map.vb.w / 2; cy = map.vb.y + map.vb.h / 2; }
+      else { cx = 0; cy = 0; }
+      const ang = Math.random() * Math.PI * 2;
+      n.x = cx + Math.cos(ang) * 90; n.y = cy + Math.sin(ang) * 90;
+    });
+    save();
+    return;
+  }
+  const R = 60 + nodes.length * 6;
+  fresh.forEach((n, i) => {
+    const a = (i / fresh.length) * Math.PI * 2;
+    n.x = Math.cos(a) * R + (Math.random() - 0.5) * 30;
+    n.y = Math.sin(a) * R + (Math.random() - 0.5) * 30;
+  });
+  const steps = 320;
+  for (let it = 0; it < steps; it++) {
+    const f = new Map(nodes.map(n => [n.id, { x: 0, y: 0 }]));
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const A = nodes[i], B = nodes[j];
+        let dx = A.x - B.x, dy = A.y - B.y;
+        const d2 = Math.max(dx * dx + dy * dy, 40);
+        const d = Math.sqrt(d2);
+        const force = (nodes.length > 12 ? 40000 : 20000) / d2;
+        dx /= d; dy /= d;
+        f.get(A.id).x += dx * force; f.get(A.id).y += dy * force;
+        f.get(B.id).x -= dx * force; f.get(B.id).y -= dy * force;
+      }
+    }
+    edges.forEach(e => {
+      const A = idx.get(e.a), B = idx.get(e.b);
+      if (!A || !B) return;
+      const dx = B.x - A.x, dy = B.y - A.y;
+      const d = Math.max(Math.sqrt(dx * dx + dy * dy), 1);
+      const target = e.auto ? 100 : (nodes.length > 12 ? 170 : 125);
+      const k = (d - target) * 0.04;
+      f.get(A.id).x += (dx / d) * k; f.get(A.id).y += (dy / d) * k;
+      f.get(B.id).x -= (dx / d) * k; f.get(B.id).y -= (dy / d) * k;
+    });
+    const cool = 1 - it / steps;
+    nodes.forEach(n => {
+      const v = f.get(n.id);
+      v.x -= n.x * 0.04; v.y -= n.y * 0.01;
+      const m = Math.hypot(v.x, v.y) || 1;
+      const step = Math.min(14, m) * (0.25 + 0.75 * cool);
+      n.x += (v.x / m) * step; n.y += (v.y / m) * step;
+    });
+  }
+  for (let pass = 0; pass < 60; pass++) {
+    let moved = false;
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const A = nodes[i], B = nodes[j];
+        const ox = (nodeWidth(A) + nodeWidth(B)) / 2 + 12 - Math.abs(A.x - B.x);
+        const oy = 40 - Math.abs(A.y - B.y);
+        if (ox > 0 && oy > 0) {
+          moved = true;
+          if (oy < ox) { const d = (oy / 2 + 1) * (A.y <= B.y ? 1 : -1); A.y -= d; B.y += d; }
+          else { const d = (ox / 2 + 1) * (A.x <= B.x ? 1 : -1); A.x -= d; B.x += d; }
+        }
+      }
+    }
+    if (!moved) break;
+  }
+  save();
+}
+
+function fitView() {
+  const box = document.getElementById("mapbox");
+  const nodes = visibleNodes();
+  const cw = box ? box.clientWidth || 400 : 400, ch = box ? box.clientHeight || 400 : 400;
+  if (!nodes.length) { map.vb = { x: -cw / 2, y: -ch / 2, w: cw, h: ch }; return; }
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  nodes.forEach(n => { const w = nodeWidth(n) / 2; x0 = Math.min(x0, n.x - w); x1 = Math.max(x1, n.x + w); y0 = Math.min(y0, n.y - 20); y1 = Math.max(y1, n.y + 20); });
+  const pad = 40;
+  let w = x1 - x0 + pad * 2, h = y1 - y0 + pad * 2;
+  const aspect = cw / ch;
+  if (w / h < aspect) w = h * aspect; else h = w / aspect;
+  map.vb = { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h };
+}
+
+function boundaryPoint(from, to) {
+  const dx = from.x - to.x, dy = from.y - to.y;
+  if (!dx && !dy) return { x: to.x, y: to.y };
+  const hw = nodeWidth(to) / 2 + 3, hh = 18;
+  const t = Math.min(dx ? hw / Math.abs(dx) : Infinity, dy ? hh / Math.abs(dy) : Infinity);
+  return { x: to.x + dx * t, y: to.y + dy * t };
+}
+
+function renderMap(refit) {
+  const box = document.getElementById("mapbox");
+  if (!box) return;
+  const s = sagaById(view.id);
+  const nodes = visibleNodes();
+  const edges = visibleEdges(nodes);
+  layout(nodes, edges);
+  if (refit || !map.vb) fitView();
+  const vb = map.vb;
+  const idx = new Map(nodes.map(n => [n.id, n]));
+  const groups = [...new Set(entriesOf(s.id).map(e => e.group).filter(Boolean))].sort();
+  let svg = `<svg id="mapsvg" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" role="img" aria-label="Mapa de relaciones de ${esc(s.name)}" preserveAspectRatio="xMidYMid meet"><defs>` +
+    Object.keys(KINDS).map(k => `<marker id="ar-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${KINDS[k][1]}"/></marker>`).join("") + `</defs>`;
+  const pairKey = e => [e.a, e.b].sort().join("|");
+  const pairs = new Map();
+  edges.forEach(e => { const k = pairKey(e); if (!pairs.has(k)) pairs.set(k, []); pairs.get(k).push(e); });
+  const ctrl = new Map();
+  edges.forEach(e => {
+    const A = idx.get(e.a), B = idx.get(e.b);
+    if (!A || !B) return;
+    const grp = pairs.get(pairKey(e)); const i = grp.indexOf(e); const off = (i - (grp.length - 1) / 2) * 34;
+    const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1;
+    ctrl.set(e.id, { x: (A.x + B.x) / 2 - dy / len * off * 2, y: (A.y + B.y) / 2 + dx / len * off * 2, curved: grp.length > 1 });
+  });
+  edges.forEach(e => {
+    const A = idx.get(e.a), B = idx.get(e.b);
+    if (!A || !B) return;
+    const sel = map.selEdge === e.id;
+    const color = sel ? "var(--accent)" : e.auto ? "var(--line-strong)" : KINDS[e.kind][1];
+    const c = ctrl.get(e.id);
+    const end = e.directed ? boundaryPoint(c.curved ? c : A, B) : { x: B.x, y: B.y };
+    const d = c.curved ? `M${A.x} ${A.y} Q${c.x} ${c.y} ${end.x} ${end.y}` : `M${A.x} ${A.y} L${end.x} ${end.y}`;
+    svg += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${sel ? 3.5 : e.auto ? 1.2 : 2.2}" ${e.auto ? 'stroke-dasharray="5 5"' : ""} ${e.directed ? `marker-end="url(#ar-${e.kind})"` : ""}/>`;
+    if (!e.auto) svg += `<path data-edge="${e.id}" d="${d}" fill="none" stroke="transparent" stroke-width="22" style="cursor:pointer"/>`;
+  });
+  edges.forEach(e => {
+    if (e.auto || !e.label) return;
+    const A = idx.get(e.a), B = idx.get(e.b);
+    if (!A || !B) return;
+    const h = [...e.id].reduce((t, c) => t + c.charCodeAt(0), 0) % 3, t = 0.38 + h * 0.12;
+    const c = ctrl.get(e.id), u = 1 - t;
+    const lx = c.curved ? u * u * A.x + 2 * u * t * c.x + t * t * B.x : A.x + (B.x - A.x) * t;
+    const ly = c.curved ? u * u * A.y + 2 * u * t * c.y + t * t * B.y : A.y + (B.y - A.y) * t;
+    svg += `<text class="elabel" x="${lx}" y="${ly + 4}" text-anchor="middle">${esc(e.label)}</text>`;
+  });
+  nodes.forEach(n => {
+    const w = nodeWidth(n);
+    const color = n.type === "CLAN" ? groupColor(n.name, groups) : groupColor(n.group, groups);
+    const clanColor = n.type === "CLAN" ? "var(--accent)" : color;
+    const sel = map.sel === n.id, linkSrc = map.linking === n.id;
+    const dead = isDead(s, n);
+    const stroke = sel || linkSrc ? "var(--accent)" : clanColor;
+    svg += `<g data-node="${n.id}" transform="translate(${n.x} ${n.y})" style="cursor:pointer" ${dead ? 'opacity=".6"' : ""}>
+      ${sel || linkSrc ? `<rect x="${-w / 2 - 5}" y="-20" width="${w + 10}" height="40" rx="${n.type === "CLAN" ? 10 : 20}" fill="none" stroke="var(--accent)" stroke-opacity=".35" stroke-width="4"/>` : ""}
+      <rect x="${-w / 2}" y="-15" width="${w}" height="30" rx="${n.type === "CLAN" ? 7 : 15}" fill="var(--surface)" stroke="${stroke}" stroke-width="${n.type === "CLAN" ? 3 : 2}" ${dead ? 'stroke-dasharray="4 3"' : ""}/>
+      ${n.type === "CLAN" ? `<rect x="${-w / 2}" y="-15" width="${w}" height="30" rx="7" fill="${clanColor}" fill-opacity=".14"/>` : ""}
+      <text class="nlabel" text-anchor="middle" y="4.5" style="font-weight:${n.type === "CLAN" ? 700 : 500}">${dead ? "† " : ""}${esc(n.name)}</text>
+    </g>`;
+  });
+  if (!nodes.length) svg += `<text x="${vb.x + vb.w / 2}" y="${vb.y + vb.h / 2}" text-anchor="middle" class="nlabel">No hay fichas para mostrar</text>`;
+  svg += "</svg>";
+  const old = document.getElementById("mapsvg");
+  if (old) old.remove();
+  box.insertAdjacentHTML("afterbegin", svg);
+  const fb = document.getElementById("focusbar");
+  if (fb) {
+    const opts = entriesOf(s.id).filter(x => entryVisible(s, x) && ui.mapTypes[x.type]).sort((a, b) => a.name.localeCompare(b.name, "es"));
+    const sel = `<select class="field" id="focussel" aria-label="Centrar el mapa en un personaje" style="max-width:220px"><option value="">Centrar mapa en...</option>${opts.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select>`;
+    const f = entryById(map.focus);
+    fb.innerHTML = map.total > FOCUS_LIMIT
+      ? (map.focusOn
+        ? `<span class="muted">Mostrando a <b>${esc(f ? f.name : "")}</b> y sus conexiones (${nodes.length} de ${map.total})</span><button class="btn sm" data-a="showall">Ver todo</button>`
+        : `<span class="muted">Mostrando todo (${map.total})</span><button class="btn sm" data-a="showfocus">Volver al foco</button>`)
+      : "";
+    fb.innerHTML += sel;
+  }
+  renderPanel();
+}
+
+function renderPanel() {
+  const p = document.getElementById("mappanel");
+  if (!p) return;
+  const s = sagaById(view.id);
+  if (map.linking) {
+    const a = entryById(map.linking);
+    p.innerHTML = `<div class="banner"><span>Toca el personaje que se relaciona con <b>${esc(a ? a.name : "")}</b></span><button class="btn sm" data-a="cancellink">Cancelar</button></div>`;
+  } else if (map.sel && entryById(map.sel)) {
+    const n = entryById(map.sel);
+    const rels = db.relations.filter(r => r.a === n.id || r.b === n.id).length;
+    const pu = n.imageId && imgUrls.get(n.imageId);
+    p.innerHTML = `<div class="panel"><div class="inline" style="flex-wrap:nowrap">${pu ? `<img src="${pu}" alt="Foto de ${esc(n.name)}" style="width:84px;height:84px;object-fit:cover;border-radius:14px;flex:none">` : ""}<div><b>${esc(n.name)}</b><br><span class="muted">${esc([TYPES[n.type][1], n.group, isDead(s, n) ? "† murió en el libro " + n.death.book : ""].filter(Boolean).join(" · "))} · ${rels} relaciones guardadas</span></div></div>
+      <div class="actions"><button class="btn primary sm" data-a="view" data-id="${n.id}">Abrir ficha</button><button class="btn sm" data-a="startlink">Conectar con otro</button><button class="btn sm" data-a="setfocus" data-id="${n.id}">Ver su círculo</button><button class="btn text sm" data-a="desel">Cerrar</button></div></div>`;
+    if (map.scrollPanel) { map.scrollPanel = false; p.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  } else if (map.selEdge) {
+    const r = db.relations.find(x => x.id === map.selEdge);
+    if (!r) { map.selEdge = null; return renderPanel(); }
+    const a = entryById(r.a), b = entryById(r.b);
+    const kinds = Object.keys(KINDS).map(k => chip(KINDS[k][0], (r.kind || "otro") === k, `data-a="ekind" data-k="${k}"`)).join("");
+    const dirs = [[0, "Sin dirección", !r.directed], [1, `${a.name} → ${b.name}`, r.directed], [-1, `${b.name} → ${a.name}`, false]].map(([v, l, on]) => chip(l, on, `data-a="edir" data-v="${v}"`)).join("");
+    const same = db.relations.filter(x => x.id !== r.id && ((x.a === r.a && x.b === r.b) || (x.a === r.b && x.b === r.a)));
+    const sameHtml = same.length ? `<div><span class="lbl">Otras relaciones entre ellos</span>${same.map(x => `<div class="snap"><span>${esc(x.label)}</span><span class="inline"><button type="button" class="btn sm" data-a="seledge" data-id="${x.id}">Editar</button><button type="button" class="btn danger sm" data-a="delrel" data-id="${x.id}">Quitar</button></span></div>`).join("")}</div>` : "";
+    p.innerHTML = `<form class="panel" data-form="edge"><div><b>${esc(a.name)}</b> y <b>${esc(b.name)}</b></div>${sameHtml}
+      <div><label class="lbl" for="el">Relación</label><input class="field" id="el" value="${esc(r.label)}" autocomplete="off"></div>
+      <div><span class="lbl">Tipo</span><div class="chips">${kinds}</div></div>
+      <div><span class="lbl">Dirección</span><div class="chips">${dirs}</div></div>
+      <div class="actions"><button class="btn primary sm" type="submit">Guardar</button><button class="btn danger sm" type="button" data-a="deledge">Quitar relación</button><button class="btn text sm" type="button" data-a="desel">Cerrar</button></div></form>`;
+  } else {
+    p.innerHTML = `<p class="muted" style="margin:0">Arrastra los nombres para ordenarlos. Toca uno para ver opciones o toca una línea para editarla.</p>`;
+  }
+}
+
+/* Interacción del mapa: arrastrar nodos, mover el fondo y tocar. */
+let drag = null;
+function svgPoint(ev) {
+  const svg = document.getElementById("mapsvg");
+  const pt = svg.createSVGPoint();
+  pt.x = ev.clientX; pt.y = ev.clientY;
+  const m = svg.getScreenCTM();
+  return m ? pt.matrixTransform(m.inverse()) : { x: 0, y: 0 };
+}
+
+document.addEventListener("pointerdown", ev => {
+  const box = ev.target.closest && ev.target.closest("#mapbox");
+  if (!box || ev.target.closest(".zoom")) return;
+  const nodeEl = ev.target.closest("[data-node]");
+  const edgeEl = ev.target.closest("[data-edge]");
+  drag = { type: nodeEl ? "node" : edgeEl ? "edge" : "pan", id: nodeEl ? nodeEl.dataset.node : edgeEl ? edgeEl.dataset.edge : null,
+    sx: ev.clientX, sy: ev.clientY, last: svgPoint(ev), moved: false, pointer: ev.pointerId };
+  try { box.setPointerCapture(ev.pointerId); } catch (e) {}
+});
+
+let raf = 0;
+document.addEventListener("pointermove", ev => {
+  if (!drag || ev.pointerId !== drag.pointer) return;
+  if (!drag.moved && Math.hypot(ev.clientX - drag.sx, ev.clientY - drag.sy) < 5) return;
+  drag.moved = true;
+  const mb = document.getElementById("mapbox"); if (mb) mb.classList.add("dragging");
+  if (drag.type === "node") {
+    const p = svgPoint(ev);
+    const n = entryById(drag.id);
+    n.x += p.x - drag.last.x; n.y += p.y - drag.last.y;
+    drag.last = p;
+  } else {
+    const svg = document.getElementById("mapsvg");
+    const scale = Math.max(map.vb.w / svg.clientWidth, map.vb.h / svg.clientHeight);
+    map.vb.x -= (ev.clientX - drag.sx) * scale;
+    map.vb.y -= (ev.clientY - drag.sy) * scale;
+    drag.sx = ev.clientX; drag.sy = ev.clientY;
+  }
+  if (!raf) raf = requestAnimationFrame(() => { raf = 0; renderMap(false); });
+});
+
+function endDrag(ev) {
+  if (!drag || ev.pointerId !== drag.pointer) return;
+  const d = drag; drag = null;
+  const box = document.getElementById("mapbox");
+  if (box) box.classList.remove("dragging");
+  if (d.moved) { if (d.type === "node") save(); return; }
+  if (d.type === "node") {
+    if (map.linking && map.linking !== d.id) {
+      ui.dialog = { kind: "link", a: map.linking, b: d.id, label: "", rkind: "otro", dir: 0, firstBook: sagaById(view.id).readUpTo };
+      map.linking = null; render();
+    } else { map.sel = d.id; map.selEdge = null; map.scrollPanel = true; renderMap(false); }
+  } else if (d.type === "edge") { map.selEdge = d.id; map.sel = null; renderMap(false); }
+  else { map.sel = null; map.selEdge = null; map.linking = null; renderMap(false); }
+}
+document.addEventListener("pointerup", endDrag);
+document.addEventListener("pointercancel", endDrag);
+
+function zoom(factor, cx, cy) {
+  const vb = map.vb;
+  const px = cx === undefined ? vb.x + vb.w / 2 : cx, py = cy === undefined ? vb.y + vb.h / 2 : cy;
+  map.vb = { x: px - (px - vb.x) / factor, y: py - (py - vb.y) / factor, w: vb.w / factor, h: vb.h / factor };
+  renderMap(false);
+}
+document.addEventListener("wheel", ev => {
+  const box = ev.target.closest && ev.target.closest("#mapbox");
+  if (!box) return;
+  ev.preventDefault();
+  const p = svgPoint(ev);
+  zoom(ev.deltaY < 0 ? 1.15 : 1 / 1.15, p.x, p.y);
+}, { passive: false });
+
+/* ---------- Editor de fichas ---------- */
+function renderEditor() {
+  const s = sagaById(view.sagaId);
+  const typeChips = Object.keys(TYPES).map(k => chip(TYPES[k][1], draft.type === k, `data-a="dtype" data-t="${k}"`)).join("");
+  const bookChips = s.books.map((t, i) => chip(`${i + 1}. ${t}`, draft.firstBook === i + 1, `data-a="dbook" data-n="${i + 1}"`)).join("");
+  const url = draft.imageId && imgUrls.get(draft.imageId);
+  const names = entriesOf(s.id).filter(e => e.id !== view.entryId).sort((a, b) => a.name.localeCompare(b.name, "es"));
+  const groups = [...new Set(entriesOf(s.id).filter(e => e.type === "CLAN").map(e => e.name).concat(entriesOf(s.id).map(e => e.group).filter(Boolean)))];
+  app.innerHTML = `
+    <header class="bar"><button class="btn text" data-a="cancel">Cancelar</button><h1>${view.entryId ? "Editar ficha" : "Nueva ficha"}</h1></header>
+    <form class="pad" data-form="entry">
+      <div class="inline">${url ? `<img class="avatar" style="width:64px;height:64px" src="${url}" alt="">` : `<span class="avatar" style="width:64px;height:64px" aria-hidden="true">${esc((draft.name || "?").charAt(0).toUpperCase())}</span>`}
+        <label class="btn sm" for="photo" style="display:inline-flex;align-items:center">${url ? "Cambiar foto" : "Agregar foto"}</label>
+        <input id="photo" type="file" accept="image/*" hidden>
+        ${url ? '<button type="button" class="btn text sm" data-a="rmphoto">Quitar</button>' : ""}</div>
+      <div><label class="lbl" for="f-name">Nombre</label><input class="field" id="f-name" value="${esc(draft.name)}" autocomplete="off"></div>
+      <div><span class="lbl">Tipo</span><div class="chips">${typeChips}</div></div>
+      <div><label class="lbl" for="f-group">Clan o grupo</label><input class="field" id="f-group" list="groups" value="${esc(draft.group)}" autocomplete="off">
+        <datalist id="groups">${groups.map(g => `<option value="${esc(g)}">`).join("")}</datalist></div>
+      <div><label class="lbl" for="f-desc">Mis notas</label><textarea class="field" id="f-desc">${esc(draft.description)}</textarea>
+        <div style="margin-top:6px"><label class="lbl" for="mention">Enlazar con otra ficha</label>
+        <select class="field" id="mention"><option value="">Elegir una ficha para insertarla...</option>${names.map(n => `<option value="${esc(n.name)}">${esc(n.name)}</option>`).join("")}</select></div></div>
+      <div><span class="lbl">Estado</span><div class="chips">${chip("Vive", !draft.death, 'data-a="ddead" data-v="0"')}${chip("Murió", !!draft.death, 'data-a="ddead" data-v="1"')}</div>
+        ${draft.death ? `<span class="lbl">¿En qué libro murió?</span><div class="chips">${s.books.map((t, i) => chip(`${i + 1}. ${t}`, draft.death.book === i + 1, `data-a="ddbook" data-n="${i + 1}"`)).join("")}</div>` : ""}</div>
+      <div><span class="lbl">Aparece por primera vez en</span><div class="chips">${bookChips}</div>
+        <div class="inline" style="margin-top:4px"><label class="lbl" for="f-chap" style="margin:0">Capítulo (opcional)</label><input class="field small" id="f-chap" type="number" min="1" inputmode="numeric" value="${draft.firstChapter || ""}"></div></div>
+      <button class="btn primary" type="submit">Guardar</button>
+      ${view.entryId ? '<button class="btn danger" type="button" data-a="delask">Eliminar ficha</button>' : ""}
+    </form>
+    ${dialogHtml()}`;
+}
+
+function openEditor(entryId) {
+  const sagaId = view.id || view.sagaId || (entryById(view.id) || {}).sagaId;
+  const ex = entryId ? entryById(entryId) : null;
+  const sid = ex ? ex.sagaId : (view.name === "entry" ? entryById(view.id).sagaId : sagaId);
+  draft = ex ? { ...ex } : { name: "", type: "PERSONAJE", group: "", description: "", firstBook: sagaById(sid).readUpTo, firstChapter: 0, imageId: null, official: [], death: null };
+  nav({ name: "editor", sagaId: sid, entryId: ex ? ex.id : null });
+}
+
+function syncDraft() {
+  const g = id => document.getElementById(id);
+  if (g("f-name")) {
+    draft.name = g("f-name").value; draft.group = g("f-group").value; draft.description = g("f-desc").value;
+    draft.firstChapter = +g("f-chap").value || 0;
+  }
+}
+
+async function processPhoto(file) {
+  try {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    await new Promise((ok, bad) => { img.onload = ok; img.onerror = bad; img.src = url; });
+    const max = 800, sc = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.82));
+    const id = uid();
+    await putImage(id, blob);
+    imgUrls.set(id, URL.createObjectURL(blob));
+    syncDraft(); draft.imageId = id; renderEditor();
+  } catch (e) { toast("No se pudo leer esa imagen."); }
+}
+
+/* ---------- Copias de seguridad ---------- */
+function blobToDataUrl(blob) { return new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(blob); }); }
+function dataUrlToBlob(u) {
+  const [head, b64] = u.split(","); const mime = (head.match(/data:(.*?);/) || [])[1] || "image/jpeg";
+  const bin = atob(b64); const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+async function exportJson() {
+  const images = {};
+  const ids = new Set(db.entries.map(e => e.imageId).filter(Boolean));
+  for (const id of ids) {
+    let blob = null;
+    if (idb) { try { blob = await idbDo("images", "readonly", s => s.get(id)); } catch (e) {} }
+    if (!blob) blob = imgMem.get(id);
+    if (blob) images[id] = await blobToDataUrl(blob);
+  }
+  return JSON.stringify({ app: "sagawiki", schema: SCHEMA, exportedAt: new Date().toISOString(), data: db, images });
+}
+function markBackup() { db.settings.lastBackupTs = Date.now(); save(); }
+async function shareBackup() {
+  const json = await exportJson();
+  const file = new File([json], "sagawiki-copia.json", { type: "application/json" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: "Copia de SagaWiki" });
+      markBackup(); toast("Copia enviada."); render(); return;
+    }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  downloadJson(json);
+}
+function downloadJson(json) {
+  try {
+    const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    const a = document.createElement("a"); a.href = url; a.download = "sagawiki-copia.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    markBackup(); setMsg("Archivo descargado."); toast("Copia descargada.");
+  } catch (e) { setMsg("No se pudo descargar aquí: usa Copiar texto."); }
+}
+async function importBackup(text) {
+  const parsed = JSON.parse(text);
+  const data = parsed && parsed.data ? parsed.data : parsed;
+  if (!data || !Array.isArray(data.sagas) || !Array.isArray(data.entries)) throw new Error("formato");
+  await takeSnapshot("antes de importar");
+  db = migrate(data);
+  if (parsed.images) for (const [id, url] of Object.entries(parsed.images)) await putImage(id, dataUrlToBlob(url));
+  await loadImages(); applyFont(); await persistNow();
+}
+
+/* ---------- Paquete de datos de una saga ---------- */
+async function importPack(pack) {
+  const s = db.sagas.find(x => x.name.toLowerCase() === String(pack.saga || "").trim().toLowerCase());
+  if (!s) throw new Error("No encuentro la saga «" + pack.saga + "». Crea una saga con ese nombre y vuelve a intentar.");
+  const groups = [["personajes", "PERSONAJE"], ["clanes", "CLAN"], ["lugares", "LUGAR"], ["terminos", "TERMINO"]];
+  const find = n => entriesOf(s.id).find(x => x.name.toLowerCase() === String(n || "").trim().toLowerCase());
+  let added = 0, updated = 0, rels = 0, evs = 0;
+  const imgJobs = [];
+  const origen = pack.origen === "usuario" ? "usuario" : "paquete";
+  groups.forEach(([k, type]) => (pack[k] || []).forEach(o => {
+    const name = String(o.nombre || "").trim(); if (!name) return;
+    const book = Math.min(Math.max(+o.libro || 1, 1), s.books.length);
+    let e = find(name);
+    if (!e) {
+      e = { id: uid(), sagaId: s.id, type, name, group: String(o.grupo || ""), description: "", official: [], firstBook: book, firstChapter: +o.capitulo || 0, imageId: null, death: null, origin: origen };
+      db.entries.push(e); added++;
+    } else { updated++; if (origen === "paquete" && e.origin === undefined && !e.description.trim()) e.origin = "paquete"; if (!e.group && o.grupo) e.group = String(o.grupo); if (book < e.firstBook) e.firstBook = book; }
+    if (o.muere && !e.death) e.death = { book: Math.min(Math.max(+o.muere, 1), s.books.length), chapter: 0 };
+    const nota = String(o.notas || "").trim();
+    if (nota && !e.description.includes(nota)) e.description = (e.description.trim() ? e.description.trim() + "\n" : "") + nota;
+    if (nota && origen === "usuario") e.origin = "usuario";
+    if (o.imagen && !e.imageId) imgJobs.push([e, o.imagen]);
+    const text = String(o.descripcion || "").trim();
+    if (text && !e.official.some(f => f.book === book && f.text === text)) {
+      e.official = e.official.filter(f => !(f.seed && f.book === book));
+      e.official.push({ book, text, src: String(o.fuente || "") });
+    }
+  }));
+  groups.forEach(([k]) => (pack[k] || []).forEach(o => (o.relaciones || []).forEach(r => {
+    const a = find(o.nombre), b = find(r.con);
+    const label = String(r.tipo || "").trim();
+    if (!a || !b || a === b || !label) return;
+    if (db.relations.some(x => x.sagaId === s.id && ((x.a === a.id && x.b === b.id) || (x.a === b.id && x.b === a.id)) && x.label.toLowerCase() === label.toLowerCase())) {
+      const ex = db.relations.find(x => x.sagaId === s.id && ((x.a === a.id && x.b === b.id) || (x.a === b.id && x.b === a.id)) && x.label.toLowerCase() === label.toLowerCase());
+      if (origen === "paquete" && ex.origin === undefined && ex.id.length > 0 && !ex.userMade) ex.origin = "paquete";
+      return;
+    }
+    db.relations.push({ id: uid(), sagaId: s.id, a: a.id, b: b.id, label, kind: guessKind(label), directed: false, firstBook: Math.min(Math.max(+r.libro || a.firstBook || 1, 1), s.books.length), firstChapter: 0, origin: origen });
+    rels++;
+  })));
+  (pack.eventos || []).forEach(v => {
+    const text = String(v.texto || "").trim(); if (!text) return;
+    const book = Math.min(Math.max(+v.libro || 1, 1), s.books.length);
+    if (db.events.some(x => x.sagaId === s.id && x.book === book && x.text === text)) return;
+    db.events.push({ id: uid(), sagaId: s.id, book, chapter: +v.capitulo || 0, text, official: true }); evs++;
+  });
+  (pack.resumenes || []).forEach(r => {
+    const book = Math.min(Math.max(+r.libro || 1, 1), s.books.length);
+    const sections = (r.secciones || []).map(x => ({ title: String(x.titulo || ""), text: String(x.texto || "") })).filter(x => x.text);
+    if (!sections.length) return;
+    const ex = db.summaries.find(x => x.sagaId === s.id && x.book === book);
+    if (ex) ex.sections = sections; else db.summaries.push({ id: uid(), sagaId: s.id, book, sections });
+  });
+  let pics = 0;
+  for (const [e, path] of imgJobs) {
+    try {
+      const r = await fetch(path); if (!r.ok) continue;
+      const blob = await r.blob(); const id = uid();
+      await putImage(id, blob); imgUrls.set(id, URL.createObjectURL(blob));
+      e.imageId = id; pics++;
+    } catch (err) {}
+  }
+  save();
+  return `Listo: ${added} fichas nuevas, ${updated} actualizadas, ${rels} relaciones, ${evs} eventos y ${pics} fotos.`;
+}
+
+async function loadBundledPack(names) {
+  await takeSnapshot("antes de cargar datos incluidos");
+  let msg = "";
+  for (const name of [].concat(names)) {
+    const r = await fetch("packs/" + name + ".json", { cache: "no-cache" });
+    if (!r.ok) throw new Error("No pude cargar los datos incluidos.");
+    msg = await importPack(await r.json());
+  }
+  return msg;
+}
+const BUNDLED = ["crepusculo", "crepusculo-mama", "crepusculo-resumenes"];
+
+/* ---------- Eventos de la interfaz ---------- */
+function setDirection(r, dir) {
+  if (dir === 0) r.directed = false;
+  else { if (dir === -1) { const t = r.a; r.a = r.b; r.b = t; } r.directed = true; }
+}
+
+document.addEventListener("click", async ev => {
+  const el = ev.target.closest("[data-a]");
+  if (!el) return;
+  const a = el.dataset.a;
+  const s = view.name === "saga" ? sagaById(view.id) : null;
+  if (a === "open") { ui.query = ""; ui.filter = null; ui.tab = "list"; map = { sel: null, selEdge: null, linking: null, vb: null }; nav({ name: "saga", id: el.dataset.id }); }
+  else if (a === "back" || a === "cancel") back();
+  else if (a === "addsaga") { ui.dialog = { kind: "saga" }; render(); const n = document.getElementById("sn"); if (n) n.focus(); }
+  else if (a === "closedialog") { ui.dialog = null; render(); }
+  else if (a === "snooze") { ui.snoozed = true; render(); }
+  else if (a === "install") { if (installEvent) { installEvent.prompt(); installEvent = null; render(); } }
+  else if (a === "settings") { ui.dialog = { kind: "settings", snaps: null }; render(); const snaps = await listSnapshots(); if (ui.dialog && ui.dialog.kind === "settings") { ui.dialog.snaps = snaps; render(); } }
+  else if (a === "fontscale") { db.settings.fontScale = +el.dataset.v; applyFont(); save(); render(); }
+  else if (a === "bkshare") { await shareBackup(); }
+  else if (a === "bkcopy") {
+    const json = await exportJson(); let ok = false;
+    try { await navigator.clipboard.writeText(json); ok = true; } catch (e) {
+      try { const t = document.createElement("textarea"); t.value = json; document.body.appendChild(t); t.select(); ok = document.execCommand("copy"); t.remove(); } catch (e2) {}
+    }
+    if (ok) { markBackup(); setMsg("Copiado. Pégalo donde quieras guardarlo."); } else setMsg("No se pudo copiar automáticamente: usa Descargar.");
+  }
+  else if (a === "bkdownload") { downloadJson(await exportJson()); }
+  else if (a === "bkimport") {
+    const t = document.getElementById("bk").value.trim();
+    if (!t) { setMsg("Pega primero el texto de la copia."); return; }
+    try { await importBackup(t); ui.dialog = null; stack = []; view = { name: "sagas" }; render(); toast("Copia recuperada."); } catch (e) { setMsg("Ese texto no es una copia válida de SagaWiki."); }
+  }
+  else if (a === "restore") { ui.dialog = { kind: "confirm", title: "Restaurar copia", text: "Se reemplazan tus datos actuales por los de esa copia. Antes se guarda una copia de lo que tienes ahora.", yes: "restore", arg: +el.dataset.id, yesLabel: "Restaurar" }; render(); }
+  else if (a === "packimport") {
+    try {
+      let t = document.getElementById("pk").value.trim();
+      t = t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1);
+      const pack = JSON.parse(t);
+      await takeSnapshot("antes de importar paquete");
+      setMsg(await importPack(pack)); toast("Paquete importado.");
+    } catch (e) { setMsg(e && e.message && !/JSON|Unexpected/.test(e.message) ? e.message : "No pude leer ese paquete. Debe ser el JSON completo."); }
+  }
+  else if (a === "bundled") { try { setMsg(await loadBundledPack(BUNDLED)); } catch (e) { setMsg(e.message || "No se pudo cargar."); } }
+  else if (a === "resetask") { ui.dialog = { kind: "confirm", title: "Volver al ejemplo", text: "Se borran tus sagas, fichas y notas y vuelve la wiki de ejemplo. Antes se guarda una copia automática.", yes: "reset", yesLabel: "Sí, volver al ejemplo" }; render(); }
+  else if (a === "delask") { ui.dialog = { kind: "confirm", title: "Eliminar ficha", text: "Se borran la ficha y sus relaciones. Esto no se puede deshacer, salvo desde una copia.", yes: "delentry", yesLabel: "Eliminar" }; render(); }
+  else if (a === "delsagaask") { ui.dialog = { kind: "confirm", title: "Eliminar saga", text: "Se borran la saga con todas sus fichas, relaciones y eventos. Antes se guarda una copia automática.", yes: "delsaga", yesLabel: "Eliminar saga" }; render(); }
+  else if (a === "confirmyes") {
+    const d = ui.dialog; ui.dialog = null;
+    if (d.yes === "reset") { await takeSnapshot("antes de volver al ejemplo"); db = seed(); applyFont(); await persistNow(); stack = []; view = { name: "sagas" }; render(); toast("Datos de ejemplo restaurados."); }
+    else if (d.yes === "restore") {
+      const snaps = await listSnapshots(); const sn = snaps.find(x => x.id === d.arg);
+      if (sn) { await takeSnapshot("antes de restaurar"); db = migrate(JSON.parse(sn.json)); applyFont(); await persistNow(); stack = []; view = { name: "sagas" }; render(); toast("Copia restaurada."); } else render();
+    }
+    else if (d.yes === "delrelentry") { db.relations = db.relations.filter(r => r.id !== d.arg); save(); render(); toast("Relación quitada."); }
+    else if (d.yes === "delsaga") {
+      await takeSnapshot("antes de eliminar saga");
+      const id = view.id;
+      db.sagas = db.sagas.filter(x => x.id !== id); db.entries = db.entries.filter(x => x.sagaId !== id);
+      db.relations = db.relations.filter(x => x.sagaId !== id); db.events = db.events.filter(x => x.sagaId !== id); db.summaries = db.summaries.filter(x => x.sagaId !== id);
+      save(); stack = []; view = { name: "sagas" }; render();
+    }
+    else if (d.yes === "delentry") {
+      const id = view.entryId;
+      await takeSnapshot("antes de eliminar ficha");
+      db.entries = db.entries.filter(e => e.id !== id);
+      db.relations = db.relations.filter(r => r.a !== id && r.b !== id);
+      map.sel = null; save();
+      back(() => back());
+    }
+  }
+  else if (a === "progress") { s.readUpTo = +el.dataset.n; s.readChapter = null; save(); map.sel = null; map.selEdge = null; map.vb = null; renderSaga(); }
+  else if (a === "finish") {
+    const i = s.finished.indexOf(s.readUpTo);
+    if (i >= 0) s.finished.splice(i, 1); else { s.finished.push(s.readUpTo); toast("¡Libro terminado! Ya se ven los datos del libro en cada ficha."); }
+    save(); renderSaga();
+  }
+  else if (a === "filter") { ui.filter = el.dataset.t || null; renderSaga(); }
+  else if (a === "tab") { ui.tab = el.dataset.t; map.sel = null; map.selEdge = null; map.linking = null; map.vb = null; renderSaga(); }
+  else if (a === "sagaopts") { ui.dialog = { kind: "sagaopts" }; render(); }
+  else if (a === "mtype") { ui.mapTypes[el.dataset.t] = !ui.mapTypes[el.dataset.t]; map.sel = null; map.vb = null; renderSaga(); }
+  else if (a === "mkind") { ui.kinds[el.dataset.k] = !ui.kinds[el.dataset.k]; map.selEdge = null; renderSaga(); }
+  else if (a === "chapup" || a === "chapdn") { const c = (s.readChapter || 0) + (a === "chapup" ? 1 : -1); s.readChapter = c > 0 ? c : null; save(); map.sel = null; renderSaga(); }
+  else if (a === "opensum") {
+    const n = +el.dataset.n, has = db.summaries.some(x => x.sagaId === s.id && x.book === n);
+    if (!has) toast("Aún no hay resumen de este libro.");
+    else if (!unlocked(s, n)) toast("Se abre cuando marques «Terminé este libro».");
+    else nav({ name: "summary", sagaId: s.id, book: n, ack: false });
+  }
+  else if (a === "sumack") { view.ack = true; render(); window.scrollTo(0, 0); }
+  else if (a === "labels") { ui.labels = !ui.labels; renderSaga(); }
+  else if (a === "showall") { ui.showAll = true; map.vb = null; renderMap(true); }
+  else if (a === "showfocus") { ui.showAll = false; map.vb = null; renderMap(true); }
+  else if (a === "setfocus") { map.focus = el.dataset.id; ui.showAll = false; map.sel = el.dataset.id; map.vb = null; renderMap(true); }
+  else if (a === "zin") zoom(1.3);
+  else if (a === "zout") zoom(1 / 1.3);
+  else if (a === "fit") renderMap(true);
+  else if (a === "desel") { map.sel = null; map.selEdge = null; renderMap(false); }
+  else if (a === "startlink") { map.linking = map.sel; map.sel = null; renderMap(false); }
+  else if (a === "cancellink") { map.linking = null; renderMap(false); }
+  else if (a === "delrelentry") { ui.dialog = { kind: "confirm", title: "Quitar relación", text: "Se quita solo esta relación; las fichas no se tocan.", yes: "delrelentry", arg: el.dataset.id, yesLabel: "Quitar" }; render(); }
+  else if (a === "seledge") { map.selEdge = el.dataset.id; renderMap(false); }
+  else if (a === "delrel") { db.relations = db.relations.filter(r => r.id !== el.dataset.id); save(); renderMap(false); toast("Relación quitada."); }
+  else if (a === "deledge") { db.relations = db.relations.filter(r => r.id !== map.selEdge); map.selEdge = null; save(); renderMap(false); }
+  else if (a === "ekind") { const r = db.relations.find(x => x.id === map.selEdge); if (r) { r.kind = el.dataset.k; save(); renderMap(false); } }
+  else if (a === "edir") { const r = db.relations.find(x => x.id === map.selEdge); if (r) { setDirection(r, +el.dataset.v); save(); renderMap(false); } }
+  else if (a === "lbook" || a === "lkind" || a === "ldir") {
+    const l = document.getElementById("rl"); if (l) ui.dialog.label = l.value;
+    if (a === "lbook") ui.dialog.firstBook = +el.dataset.n; else if (a === "lkind") ui.dialog.rkind = el.dataset.k; else ui.dialog.dir = +el.dataset.v;
+    render();
+  }
+  else if (a === "new") openEditor(null);
+  else if (a === "edit") openEditor(el.dataset.id);
+  else if (a === "view" || a === "goto") nav({ name: "entry", id: el.dataset.id });
+  else if (a === "adopt") {
+    const e = entryById(view.id); const f = e.official[+el.dataset.i];
+    if (f && !e.description.includes(f.text)) { e.description = (e.description.trim() ? e.description.trim() + "\n" : "") + f.text; save(); renderEntry(); toast("Copiado a tus notas."); }
+  }
+  else if (a === "dtype") { syncDraft(); draft.type = el.dataset.t; renderEditor(); }
+  else if (a === "dbook") { syncDraft(); draft.firstBook = +el.dataset.n; renderEditor(); }
+  else if (a === "ddead") { syncDraft(); draft.death = el.dataset.v === "1" ? (draft.death || { book: sagaById(view.sagaId).readUpTo, chapter: 0 }) : null; renderEditor(); }
+  else if (a === "ddbook") { syncDraft(); draft.death = { book: +el.dataset.n, chapter: 0 }; renderEditor(); }
+  else if (a === "rmphoto") { syncDraft(); draft.imageId = null; renderEditor(); }
+  else if (a === "newevent") { ui.dialog = { kind: "event", text: "", book: sagaById(view.id).readUpTo, chapter: 0 }; render(); }
+  else if (a === "editevent") { const v = db.events.find(x => x.id === el.dataset.id); ui.dialog = { kind: "event", id: v.id, text: v.text, book: v.book, chapter: v.chapter }; render(); }
+  else if (a === "evbook") { const t = document.getElementById("evt"), c = document.getElementById("evc"); if (t) ui.dialog.text = t.value; if (c) ui.dialog.chapter = +c.value || 0; ui.dialog.book = +el.dataset.n; render(); }
+  else if (a === "delevent") { db.events = db.events.filter(x => x.id !== ui.dialog.id); save(); ui.dialog = null; render(); }
+});
+
+document.addEventListener("input", ev => {
+  if (ev.target.id === "q") { ui.query = ev.target.value; renderEntries(); }
+});
+
+document.addEventListener("change", ev => {
+  const t = ev.target;
+  if (t.id === "chap") { const s = sagaById(view.id); s.readChapter = +t.value > 0 ? +t.value : null; save(); map.sel = null; renderSaga(); }
+  else if (t.id === "focussel" && t.value) { map.focus = t.value; ui.showAll = false; map.sel = t.value; map.selEdge = null; map.vb = null; map.scrollPanel = true; renderMap(true); }
+  else if (t.id === "photo" && t.files && t.files[0]) processPhoto(t.files[0]);
+  else if (t.id === "mention" && t.value) {
+    const ta = document.getElementById("f-desc"); const pos = ta.selectionStart == null ? ta.value.length : ta.selectionStart;
+    const ins = "[[" + t.value + "]]";
+    ta.value = ta.value.slice(0, pos) + ins + ta.value.slice(ta.selectionEnd == null ? pos : ta.selectionEnd);
+    t.value = ""; ta.focus(); ta.selectionStart = ta.selectionEnd = pos + ins.length;
+  }
+  else if (t.id === "importfile" && t.files && t.files[0]) {
+    t.files[0].text().then(async txt => { try { await importBackup(txt); ui.dialog = null; stack = []; view = { name: "sagas" }; render(); toast("Copia recuperada."); } catch (e) { setMsg("Ese archivo no es una copia válida de SagaWiki."); } });
+  }
+});
+
+document.addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const kind = ev.target.dataset.form;
+  if (kind === "saga") {
+    const name = document.getElementById("sn").value.trim();
+    if (!name) return;
+    let books = document.getElementById("sb").value.split(",").map(x => x.trim()).filter(Boolean);
+    if (!books.length) books = ["Libro 1"];
+    db.sagas.push({ id: uid(), name, books, readUpTo: 1, readChapter: null, finished: [] });
+    save(); ui.dialog = null; render();
+  } else if (kind === "sagaopts") {
+    const s = sagaById(view.id);
+    const name = document.getElementById("on").value.trim();
+    let books = document.getElementById("ob").value.split(",").map(x => x.trim()).filter(Boolean);
+    if (!name) return;
+    if (!books.length) books = s.books;
+    const n = books.length;
+    s.name = name; s.books = books;
+    s.readUpTo = Math.min(s.readUpTo, n); s.finished = s.finished.filter(b => b <= n);
+    db.entries.forEach(e => { if (e.sagaId === s.id) { e.firstBook = Math.min(e.firstBook, n); e.official.forEach(f => { f.book = Math.min(f.book, n); }); } });
+    db.relations.forEach(r => { if (r.sagaId === s.id) r.firstBook = Math.min(r.firstBook, n); });
+    db.events.forEach(v => { if (v.sagaId === s.id) v.book = Math.min(v.book, n); });
+    save(); ui.dialog = null; render();
+  } else if (kind === "link") {
+    const d = ui.dialog;
+    const label = document.getElementById("rl").value.trim();
+    if (!label) return;
+    const dup = db.relations.some(x => x.sagaId === view.id && ((x.a === d.a && x.b === d.b) || (x.a === d.b && x.b === d.a)) && x.label.trim().toLowerCase() === label.toLowerCase());
+    if (dup) { ui.dialog = null; render(); toast("Esa relación ya existe."); return; }
+    const rel = { id: uid(), sagaId: view.id, a: d.a, b: d.b, label, kind: d.rkind === "otro" ? guessKind(label) : d.rkind, directed: false, firstBook: d.firstBook, firstChapter: 0 };
+    setDirection(rel, d.dir);
+    db.relations.push(rel);
+    save(); ui.dialog = null; render();
+  } else if (kind === "edge") {
+    const r = db.relations.find(x => x.id === map.selEdge);
+    const label = document.getElementById("el").value.trim();
+    if (r && label) { r.label = label; save(); renderMap(false); }
+  } else if (kind === "event") {
+    const d = ui.dialog;
+    const text = document.getElementById("evt").value.trim();
+    if (!text) return;
+    const chapter = +document.getElementById("evc").value || 0;
+    if (d.id) { const v = db.events.find(x => x.id === d.id); v.text = text; v.book = d.book; v.chapter = chapter; }
+    else db.events.push({ id: uid(), sagaId: view.id, book: d.book, chapter, text, official: false });
+    save(); ui.dialog = null; render();
+  } else if (kind === "entry") {
+    syncDraft();
+    if (!draft.name.trim()) return;
+    const isNew = !view.entryId;
+    const entry = { ...draft, id: view.entryId || uid(), sagaId: view.sagaId, name: draft.name.trim(), group: draft.group.trim(), description: draft.description.trim() };
+    const i = db.entries.findIndex(e => e.id === entry.id);
+    if (i >= 0) db.entries[i] = entry; else db.entries.push(entry);
+    save(); map.sel = entry.id; toast("✓ Guardado en el teléfono");
+    back(() => { if (isNew && view.name !== "entry" && ui.tab === "list") nav({ name: "entry", id: entry.id }); });
+  }
+});
+
+window.addEventListener("beforeinstallprompt", ev => { ev.preventDefault(); installEvent = ev; if (view.name === "sagas") render(); });
+window.addEventListener("resize", () => { if (view.name === "saga" && ui.tab === "map") renderMap(true); });
+
+if ("serviceWorker" in navigator) {
+  try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
+}
+
+boot();
+</script>
+</body>
+</html>
