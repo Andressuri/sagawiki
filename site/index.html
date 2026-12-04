@@ -519,7 +519,7 @@ function dialogHtml() {
     <p style="margin:0">En cada ficha, escribe en «Agregar una nota rápida» y toca Agregar. Tus notas nunca se mezclan con lo oficial.</p>
     <h3>Si algo se ve raro</h3>
     <p style="margin:0">Cierra la app y ábrela de nuevo. Tus datos no se pierden. Si algo sale mal, en Ajustes hay copias automáticas para restaurar.</p>
-    <p class="muted" style="margin:0">SagaWiki versión 0.6.4</p>
+    <p class="muted" style="margin:0">SagaWiki versión 0.6.5</p>
     <div class="actions"><button class="btn primary" data-a="closedialog">Cerrar</button></div>
   </div></div>`;
   if (d.kind === "link") {
@@ -1188,8 +1188,9 @@ function renderEditor() {
   const typeChips = Object.keys(TYPES).map(k => chip(TYPES[k][1], draft.type === k, `data-a="dtype" data-t="${k}"`)).join("");
   const bookChips = s.books.map((t, i) => chip(`${i + 1}. ${t}`, draft.firstBook === i + 1, `data-a="dbook" data-n="${i + 1}"`)).join("");
   const url = draft.imageId && imgUrls.get(draft.imageId);
-  const names = entriesOf(s.id).filter(e => e.id !== view.entryId).sort((a, b) => a.name.localeCompare(b.name, "es"));
-  const groups = [...new Set(entriesOf(s.id).filter(e => e.type === "CLAN").map(e => e.name).concat(entriesOf(s.id).map(e => e.group).filter(Boolean)))];
+  const names = entriesOf(s.id).filter(e => e.id !== view.entryId && entryVisible(s, e)).sort((a, b) => a.name.localeCompare(b.name, "es"));
+  const visE = entriesOf(s.id).filter(e => entryVisible(s, e));
+  const groups = [...new Set(visE.filter(e => e.type === "CLAN").map(e => e.name).concat(visE.map(e => e.group).filter(Boolean)))];
   app.innerHTML = `
     <header class="bar"><button class="btn text" data-a="cancel">Cancelar</button><h1>${view.entryId ? "Editar ficha" : "Nueva ficha"}</h1></header>
     <form class="pad" data-form="entry">
