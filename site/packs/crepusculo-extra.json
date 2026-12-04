@@ -1,0 +1,1219 @@
+{
+ "saga": "Crepúsculo",
+ "personajes": [
+  {
+   "nombre": "Phil Dwyer",
+   "grupo": "Los Swan",
+   "libro": 1,
+   "descripcion": "Jugador de béisbol de ligas menores y segundo esposo de Renée, cuyo trabajo itinerante lleva a Bella a mudarse con su padre a Forks.",
+   "relaciones": [
+    {
+     "con": "Renée",
+     "tipo": "pareja",
+     "libro": 1
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "familia",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Harry Clearwater",
+   "grupo": "Los Quileute",
+   "libro": 1,
+   "descripcion": "Miembro veterano de la tribu Quileute y viejo amigo de Charlie Swan y Billy Black en La Push.",
+   "relaciones": [
+    {
+     "con": "Charlie Swan",
+     "tipo": "amistad",
+     "libro": 1
+    },
+    {
+     "con": "Billy Black",
+     "tipo": "amistad",
+     "libro": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Esme Cullen",
+   "grupo": "Los Cullen",
+   "libro": 2,
+   "descripcion": "Deja Forks junto a Carlisle y sus hijos tras el cumpleaños de Bella y regresa con la familia al final del libro.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Emmett Cullen",
+   "grupo": "Los Cullen",
+   "libro": 2,
+   "descripcion": "Se marcha de Forks junto a Rosalie y el resto del clan y regresa con ellos al final del libro.",
+   "relaciones": [
+    {
+     "con": "Bella Swan",
+     "tipo": "aliados",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Billy Black",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "descripcion": "Apoya la amistad entre Jacob y Bella tras la partida de los Cullen, sabe que su hijo se ha transformado en licántropo y asiste al funeral de Harry Clearwater junto a Charlie.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Emily Young",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "descripcion": "Prometida de Sam Uley y prima de Leah Clearwater, cuyo rostro quedó marcado por cicatrices tras una pérdida de control de Sam al inicio de su transformación. Recibe con calidez a Bella y a los jóvenes licántropos en su casa de La Push.",
+   "relaciones": [
+    {
+     "con": "Sam Uley",
+     "tipo": "pareja",
+     "libro": 2
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "amistad",
+     "libro": 2
+    },
+    {
+     "con": "Jacob Black",
+     "tipo": "amistad",
+     "libro": 2
+    },
+    {
+     "con": "Leah Clearwater",
+     "tipo": "familia",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Embry Call",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "descripcion": "Uno de los dos mejores amigos de Jacob en La Push; se une a la manada de Sam.",
+   "relaciones": [
+    {
+     "con": "Jacob Black",
+     "tipo": "amistad",
+     "libro": 2
+    },
+    {
+     "con": "Quil Ateara",
+     "tipo": "amistad",
+     "libro": 2
+    },
+    {
+     "con": "Sam Uley",
+     "tipo": "aliados",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Quil Ateara",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "descripcion": "Amigo íntimo de Jacob y Embry en La Push.",
+   "relaciones": [
+    {
+     "con": "Jacob Black",
+     "tipo": "amistad",
+     "libro": 2
+    },
+    {
+     "con": "Embry Call",
+     "tipo": "amistad",
+     "libro": 2
+    },
+    {
+     "con": "Sam Uley",
+     "tipo": "aliados",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Paul Lahote",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "descripcion": "Miembro de la manada quileute, de carácter impulsivo y temperamento explosivo.",
+   "relaciones": [
+    {
+     "con": "Sam Uley",
+     "tipo": "aliados",
+     "libro": 2
+    },
+    {
+     "con": "Jacob Black",
+     "tipo": "aliados",
+     "libro": 2
+    },
+    {
+     "con": "Jared Cameron",
+     "tipo": "aliados",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Jared Cameron",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "descripcion": "Miembro leal de la manada de Sam Uley, que patrulla el bosque contra Victoria.",
+   "relaciones": [
+    {
+     "con": "Sam Uley",
+     "tipo": "aliados",
+     "libro": 2
+    },
+    {
+     "con": "Paul Lahote",
+     "tipo": "aliados",
+     "libro": 2
+    },
+    {
+     "con": "Jacob Black",
+     "tipo": "aliados",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Leah Clearwater",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "descripcion": "Hija de Harry Clearwater; asiste al funeral de su padre en La Push.",
+   "relaciones": [
+    {
+     "con": "Harry Clearwater",
+     "tipo": "familia",
+     "libro": 2
+    },
+    {
+     "con": "Seth Clearwater",
+     "tipo": "familia",
+     "libro": 2
+    },
+    {
+     "con": "Emily Young",
+     "tipo": "familia",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Seth Clearwater",
+   "grupo": "Los Quileute",
+   "libro": 2,
+   "descripcion": "Hijo menor de Harry Clearwater y hermano de Leah, que queda devastado por la muerte repentina de su padre en el bosque.",
+   "relaciones": [
+    {
+     "con": "Harry Clearwater",
+     "tipo": "familia",
+     "libro": 2
+    },
+    {
+     "con": "Leah Clearwater",
+     "tipo": "familia",
+     "libro": 2
+    },
+    {
+     "con": "Jacob Black",
+     "tipo": "amistad",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Jessica Stanley",
+   "grupo": "Humanos de Forks",
+   "libro": 2,
+   "descripcion": "Acompaña a Bella a Port Angeles para ver una película de terror y se sorprende cuando Bella se acerca temerariamente a un grupo de desconocidos frente a un bar.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Mike Newton",
+   "grupo": "Humanos de Forks",
+   "libro": 2,
+   "descripcion": "Compañero de instituto de Bella; mantiene su amistad con ella durante la ausencia de los Cullen.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Alec",
+   "grupo": "Los Vulturi",
+   "libro": 2,
+   "descripcion": "Hermano gemelo de Jane y miembro temido de la guardia Vulturi presente en la sala del trono durante el juicio a Edward, Bella y Alice en Volterra.",
+   "relaciones": [
+    {
+     "con": "Jane",
+     "tipo": "familia",
+     "libro": 2
+    },
+    {
+     "con": "Aro",
+     "tipo": "aliados",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Demetri",
+   "grupo": "Los Vulturi",
+   "libro": 2,
+   "descripcion": "Rastreador de élite de la guardia Vulturi que escolta a Edward, Bella y Alice por los pasadizos subterráneos de Volterra hasta la sala de Aro, Cayo y Marco.",
+   "relaciones": [
+    {
+     "con": "Aro",
+     "tipo": "aliados",
+     "libro": 2
+    },
+    {
+     "con": "Félix",
+     "tipo": "aliados",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Félix",
+   "grupo": "Los Vulturi",
+   "libro": 2,
+   "descripcion": "Guardia Vulturi de gran envergadura y fuerza que acompaña al grupo hacia la sala del trono en Volterra.",
+   "relaciones": [
+    {
+     "con": "Aro",
+     "tipo": "aliados",
+     "libro": 2
+    },
+    {
+     "con": "Demetri",
+     "tipo": "aliados",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Heidi",
+   "grupo": "Los Vulturi",
+   "libro": 2,
+   "descripcion": "Vampira de la guardia Vulturi dotada de un atractivo sobrenatural que atrae a grupos de turistas humanos hacia las cámaras subterráneas de Volterra para alimentar al clan.",
+   "relaciones": [
+    {
+     "con": "Aro",
+     "tipo": "aliados",
+     "libro": 2
+    },
+    {
+     "con": "Demetri",
+     "tipo": "aliados",
+     "libro": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Bella Swan",
+   "grupo": "Los Swan",
+   "libro": 3,
+   "descripcion": "Cursa su último trimestre de instituto, enamorada de Edward pero dividida por su cariño hacia Jacob. Victoria forma un ejército de vampiros neófitos en Seattle para matarla, lo que obliga a los Cullen y a los licántropos quileute a aliarse. Al final acepta casarse con Edward.",
+   "relaciones": [
+    {
+     "con": "Riley Biers",
+     "tipo": "enemigos",
+     "libro": 3
+    },
+    {
+     "con": "Bree Tanner",
+     "tipo": "aliados",
+     "libro": 3
+    }
+   ]
+  },
+  {
+   "nombre": "Edward Cullen",
+   "grupo": "Los Cullen",
+   "libro": 3,
+   "descripcion": "Entrega a Bella el anillo de compromiso de su familia y acepta que ella visite a Jacob en La Push al entender que los licántropos pueden protegerla. Durante la batalla contra los neófitos la mantiene a salvo en un claro de la montaña, y destruye a Victoria y a Riley con ayuda de Seth Clearwater.",
+   "relaciones": [
+    {
+     "con": "Seth Clearwater",
+     "tipo": "aliados",
+     "libro": 3
+    },
+    {
+     "con": "Jasper Hale",
+     "tipo": "familia",
+     "libro": 3
+    },
+    {
+     "con": "Riley Biers",
+     "tipo": "enemigos",
+     "libro": 3
+    }
+   ]
+  },
+  {
+   "nombre": "Jacob Black",
+   "grupo": "Los Quileute",
+   "libro": 3,
+   "descripcion": "Lucha intensamente por convencer a Bella de que elija seguir siendo humana y quedarse con él, llegando a besarla sin su consentimiento —lo que le cuesta una fractura en la mano al golpearlo Bella— y más tarde obteniendo un beso antes de la batalla cuando amenaza con dejarse matar. Forma una tregua táctica con los Cullen para combatir al ejército de neófitos, resulta gravemente herido al proteger a Leah Clearwater de un neófito al final del combate y huye en forma de lobo tras recibir la invitación de boda de Bella.",
+   "relaciones": [
+    {
+     "con": "Leah Clearwater",
+     "tipo": "aliados",
+     "libro": 3
+    },
+    {
+     "con": "Jasper Hale",
+     "tipo": "aliados",
+     "libro": 3
+    },
+    {
+     "con": "Carlisle Cullen",
+     "tipo": "aliados",
+     "libro": 3
+    }
+   ]
+  },
+  {
+   "nombre": "Jasper Hale",
+   "grupo": "Los Cullen",
+   "libro": 3,
+   "descripcion": "Revela su pasado como oficial confederado transformado por María en Texas, donde entrenó y comandó ejércitos de vampiros neófitos durante las guerras del sur. Gracias a esa experiencia lidera el entrenamiento conjunto de los Cullen y la manada quileute para enfrentar y destruir al ejército creado por Victoria.",
+   "relaciones": [
+    {
+     "con": "Sam Uley",
+     "tipo": "aliados",
+     "libro": 3
+    },
+    {
+     "con": "Peter",
+     "tipo": "amistad",
+     "libro": 3
+    },
+    {
+     "con": "Charlotte",
+     "tipo": "amistad",
+     "libro": 3
+    }
+   ]
+  },
+  {
+   "nombre": "Alice Cullen",
+   "grupo": "Los Cullen",
+   "libro": 3,
+   "descripcion": "Organiza la fiesta de graduación en casa de los Cullen y comienza a planificar la boda de Bella y Edward. Sus visiones permiten anticipar la llegada de los neófitos de Seattle, aunque Victoria logra eludir su radar delegando las decisiones en Riley.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Carlisle Cullen",
+   "grupo": "Los Cullen",
+   "libro": 3,
+   "descripcion": "Negocia la tregua y la alianza militar con Sam Uley para detener la amenaza en Seattle, ofrece perdonar la vida a Bree Tanner tras la batalla y atiende las graves fracturas de Jacob Black en La Push después del enfrentamiento.",
+   "relaciones": [
+    {
+     "con": "Sam Uley",
+     "tipo": "aliados",
+     "libro": 3
+    },
+    {
+     "con": "Billy Black",
+     "tipo": "aliados",
+     "libro": 3
+    },
+    {
+     "con": "Bree Tanner",
+     "tipo": "aliados",
+     "libro": 3
+    }
+   ]
+  },
+  {
+   "nombre": "Esme Cullen",
+   "grupo": "Los Cullen",
+   "libro": 3,
+   "descripcion": "Participa en el entrenamiento y en la batalla contra los neófitos junto a Carlisle, y apoya la decisión de acoger a Bree Tanner antes de la llegada de la guardia Vulturi.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Rosalie Hale",
+   "grupo": "Los Cullen",
+   "libro": 3,
+   "descripcion": "Relata a Bella su historia humana en Rochester en 1933 —su compromiso con Royce King, la brutal agresión que sufrió, su transformación por Carlisle y su venganza— para explicarle por qué valora tanto la vida mortal y la maternidad. Combate junto a Emmett en la batalla contra los neófitos.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Emmett Cullen",
+   "grupo": "Los Cullen",
+   "libro": 3,
+   "descripcion": "Entrena con entusiasmo bajo las instrucciones de Jasper y combate en primera línea durante la emboscada contra los neófitos de Victoria.",
+   "relaciones": [
+    {
+     "con": "Paul Lahote",
+     "tipo": "aliados",
+     "libro": 3
+    }
+   ]
+  },
+  {
+   "nombre": "Charlie Swan",
+   "grupo": "Los Swan",
+   "libro": 3,
+   "descripcion": "Levanta el castigo a Bella con la condición de que pase tiempo con sus amigos humanos y en La Push, celebra su graduación del instituto y queda desconcertado y molesto al enterarse de que Jacob besó a Bella.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Renée",
+   "grupo": "Los Swan",
+   "libro": 3,
+   "descripcion": "Recibe a Bella y a Edward durante un fin de semana en Jacksonville y percibe de inmediato la profunda devoción que existe entre ambos.",
+   "relaciones": [
+    {
+     "con": "Edward Cullen",
+     "tipo": "aliados",
+     "libro": 3
+    }
+   ]
+  },
+  {
+   "nombre": "Billy Black",
+   "grupo": "Los Quileute",
+   "libro": 3,
+   "descripcion": "Narra las antiguas leyendas quileute sobre los espíritus guerreros y la tercera esposa alrededor de la hoguera en La Push y autoriza a Carlisle Cullen a entrar en la reserva para curar a Jacob.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Sam Uley",
+   "grupo": "Los Quileute",
+   "libro": 3,
+   "descripcion": "Acepta la alianza con Carlisle Cullen para proteger Forks y La Push del ejército de neófitos y dirige a la manada en la emboscada.",
+   "relaciones": [
+    {
+     "con": "Leah Clearwater",
+     "tipo": "aliados",
+     "libro": 3
+    },
+    {
+     "con": "Seth Clearwater",
+     "tipo": "aliados",
+     "libro": 3
+    }
+   ]
+  },
+  {
+   "nombre": "Leah Clearwater",
+   "grupo": "Los Quileute",
+   "libro": 3,
+   "descripcion": "Se convierte en la primera mujer licántropo de la historia quileute al transformarse tras la muerte de su padre; resiente compartir sus pensamientos en la mente colectiva de la manada de Sam y su imprudencia al final de la batalla provoca que Jacob resulte herido al salvarla.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Seth Clearwater",
+   "grupo": "Los Quileute",
+   "libro": 3,
+   "descripcion": "Se transforma en un lobo de pelaje color arena y, por su juventud, es asignado a vigilar el claro de montaña junto a Edward y Bella. Desarrolla una amistad genuina con Edward y ayuda decisivamente a destruir a Riley Biers durante la emboscada.",
+   "relaciones": [
+    {
+     "con": "Riley Biers",
+     "tipo": "enemigos",
+     "libro": 3
+    }
+   ]
+  },
+  {
+   "nombre": "Embry Call",
+   "grupo": "Los Quileute",
+   "libro": 3,
+   "descripcion": "Participa en las patrullas fronterizas, en la hoguera de historias tribales y en el combate contra los neófitos de Seattle junto a la manada.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Quil Ateara",
+   "grupo": "Los Quileute",
+   "libro": 3,
+   "descripcion": "Se imprime de Claire Young, la sobrina de dos años de Emily, asumiendo un papel protector hacia ella, y combate en la batalla contra los neófitos.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Paul Lahote",
+   "grupo": "Los Quileute",
+   "libro": 3,
+   "descripcion": "Compite en fuerza con Emmett Cullen durante el entrenamiento conjunto y pelea junto a la manada contra los neófitos en el claro.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Jared Cameron",
+   "grupo": "Los Quileute",
+   "libro": 3,
+   "descripcion": "Se imprime de su compañera de clase Kim y participa en la emboscada contra los neófitos junto a la manada de Sam.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Victoria",
+   "grupo": "Vampiros nómadas",
+   "libro": 3,
+   "descripcion": "Crea en secreto un ejército de vampiros neófitos en Seattle manipulando a Riley Biers para ocultar sus intenciones a las visiones de Alice. Sigue el rastro de Bella hasta el claro de la montaña durante la batalla, donde es decapitada y quemada por Edward Cullen.",
+   "relaciones": [
+    {
+     "con": "Riley Biers",
+     "tipo": "aliados",
+     "libro": 3
+    }
+   ],
+   "muere": 3
+  },
+  {
+   "nombre": "Riley Biers",
+   "grupo": "Neófitos de Seattle",
+   "libro": 3,
+   "descripcion": "Joven de Forks transformado por Victoria para reclutar, entrenar y dirigir al ejército de neófitos de Seattle bajo el engaño de que Victoria lo ama. Entra en casa de Bella para robar una prenda con su olor y es destruido en el claro de montaña por Edward y Seth Clearwater tras darse cuenta de que Victoria solo lo utilizó.",
+   "relaciones": [
+    {
+     "con": "Bree Tanner",
+     "tipo": "aliados",
+     "libro": 3
+    }
+   ],
+   "muere": 3
+  },
+  {
+   "nombre": "Bree Tanner",
+   "grupo": "Neófitos de Seattle",
+   "libro": 3,
+   "descripcion": "Joven vampira neófita del ejército de Riley que se rinde ante Carlisle Cullen durante la batalla al negarse a seguir luchando. A pesar de que los Cullen ofrecen acogerla, es ejecutada por Félix por orden de Jane cuando llega la guardia Vulturi.",
+   "relaciones": [
+    {
+     "con": "Jane",
+     "tipo": "enemigos",
+     "libro": 3
+    },
+    {
+     "con": "Félix",
+     "tipo": "enemigos",
+     "libro": 3
+    }
+   ],
+   "muere": 3
+  },
+  {
+   "nombre": "Jane",
+   "grupo": "Los Vulturi",
+   "libro": 3,
+   "descripcion": "Llega al final de la batalla junto a Alec, Demetri y Félix, ordena la ejecución de Bree Tanner y recuerda a los Cullen que Bella debe ser transformada.",
+   "relaciones": [
+    {
+     "con": "Demetri",
+     "tipo": "aliados",
+     "libro": 3
+    },
+    {
+     "con": "Félix",
+     "tipo": "aliados",
+     "libro": 3
+    },
+    {
+     "con": "Carlisle Cullen",
+     "tipo": "enemigos",
+     "libro": 3
+    }
+   ]
+  },
+  {
+   "nombre": "Alec",
+   "grupo": "Los Vulturi",
+   "libro": 3,
+   "descripcion": "Acompaña a Jane a Forks tras la destrucción de los neófitos de Seattle para supervisar el cumplimiento de la ley Vulturi.",
+   "relaciones": [
+    {
+     "con": "Demetri",
+     "tipo": "aliados",
+     "libro": 3
+    },
+    {
+     "con": "Félix",
+     "tipo": "aliados",
+     "libro": 3
+    }
+   ]
+  },
+  {
+   "nombre": "Demetri",
+   "grupo": "Los Vulturi",
+   "libro": 3,
+   "descripcion": "Integra la comitiva de la guardia Vulturi encabezada por Jane que inspecciona el resultado de la batalla contra los neófitos en Forks.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Félix",
+   "grupo": "Los Vulturi",
+   "libro": 3,
+   "descripcion": "Ejecuta y quema a Bree Tanner por orden directa de Jane frente a los Cullen tras la derrota de los neófitos.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Peter",
+   "grupo": "Vampiros nómadas",
+   "libro": 3,
+   "descripcion": "Vampiro nómada y viejo amigo de Jasper Hale desde su época en los ejércitos de neófitos del sur, quien ayudó a Jasper a escapar de María y a abandonar esa vida.",
+   "relaciones": [
+    {
+     "con": "Charlotte",
+     "tipo": "pareja",
+     "libro": 3
+    }
+   ]
+  },
+  {
+   "nombre": "Charlotte",
+   "grupo": "Vampiros nómadas",
+   "libro": 3,
+   "descripcion": "Pareja de Peter y compañera de viaje que escapó junto a él y Jasper de los ejércitos de neófitos del sur.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Angela Weber",
+   "grupo": "Humanos de Forks",
+   "libro": 3,
+   "descripcion": "Comparte la preparación de las invitaciones de graduación con Bella y mantiene con ella una amistad cercana y libre de dramas.",
+   "relaciones": [
+    {
+     "con": "Bella Swan",
+     "tipo": "amistad",
+     "libro": 3
+    }
+   ]
+  },
+  {
+   "nombre": "Bella Swan",
+   "grupo": "Los Cullen",
+   "libro": 4,
+   "descripcion": "Se casa con Edward Cullen en Forks y pasa su luna de miel en Isla Esme, donde queda embarazada de una niña híbrida cuyo rápido crecimiento pone en riesgo su vida. Se niega a interrumpir el embarazo y, tras dar a luz a Renesmee, es transformada en vampiro por Edward justo al borde de la muerte. Muestra un autocontrol excepcional como neófita y descubre que su inmunidad mental es un escudo psíquico que puede proyectar alrededor de otros para protegerlos de dones mentales como los de Jane y Alec, resultando decisiva para evitar la batalla contra los Vulturi.",
+   "relaciones": [
+    {
+     "con": "Renesmee Cullen",
+     "tipo": "familia",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Edward Cullen",
+   "grupo": "Los Cullen",
+   "libro": 4,
+   "descripcion": "Contrae matrimonio con Bella y sufre una profunda angustia durante el embarazo al ver cómo el feto destruye su cuerpo humano, hasta que logra leer los pensamientos de su hija no nacida y comprende su vínculo. Salva la vida de Bella inyectándole su veneno en el corazón y mordiéndola tras el parto de Renesmee. Cuando los Vulturi marchan sobre Forks creyendo que Renesmee es una niña inmortal, reúne testigos de todo el mundo y protege a su familia junto a Bella en el claro.",
+   "relaciones": [
+    {
+     "con": "Renesmee Cullen",
+     "tipo": "familia",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Renesmee Cullen",
+   "grupo": "Los Cullen",
+   "libro": 4,
+   "descripcion": "Hija híbrida de Edward Cullen y Bella Swan, concebida mientras Bella aún era humana y nacida mediante un parto de emergencia. Posee corazón latiente, sangre caliente, piel ligeramente brillante al sol y un crecimiento físico e intelectual acelerado; su don consiste en transmitir sus pensamientos e imágenes directamente a la mente de quien la toca, atravesando cualquier escudo mental. Es denunciada erróneamente ante los Vulturi como una niña inmortal hasta que se demuestra su naturaleza híbrida.",
+   "relaciones": [
+    {
+     "con": "Jacob Black",
+     "tipo": "protector (imprimación)",
+     "libro": 4
+    },
+    {
+     "con": "Rosalie Hale",
+     "tipo": "familia",
+     "libro": 4
+    },
+    {
+     "con": "Carlisle Cullen",
+     "tipo": "familia",
+     "libro": 4
+    },
+    {
+     "con": "Nahuel",
+     "tipo": "aliados",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Jacob Black",
+   "grupo": "Los Quileute",
+   "libro": 4,
+   "descripcion": "Abandona la manada de Sam Uley rechazando su orden de matar a Bella y al bebé no nacido, asumiendo su derecho de nacimiento como alfa independiente junto a Seth y Leah Clearwater. Tras el nacimiento de Renesmee, sufre una imprimación involuntaria hacia la recién nacida, convirtiéndose en su protector absoluto y poniendo fin a la hostilidad entre los licántropos y los Cullen. Más tarde se transforma delante de Charlie Swan para que este acepte el cambio de Bella sin descubrir el secreto de los vampiros.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Alice Cullen",
+   "grupo": "Los Cullen",
+   "libro": 4,
+   "descripcion": "Organiza la boda de Bella y Edward en la residencia Cullen. Al tener una visión de la llegada inminente de los Vulturi, abandona Forks junto a Jasper dejando pistas cifradas para Bella; viaja hasta Sudamérica para localizar a Nahuel, un híbrido adulto cuya existencia demuestra a los Vulturi que Renesmee no representa ningún peligro.",
+   "relaciones": [
+    {
+     "con": "Renesmee Cullen",
+     "tipo": "familia",
+     "libro": 4
+    },
+    {
+     "con": "Nahuel",
+     "tipo": "aliados",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Jasper Hale",
+   "grupo": "Los Cullen",
+   "libro": 4,
+   "descripcion": "Acompaña a Alice en la búsqueda secreta en Sudamérica para encontrar otro híbrido de vampiro y humano, regresando justo a tiempo al claro con Nahuel y Huilen para respaldar a los Cullen frente a los Vulturi.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Rosalie Hale",
+   "grupo": "Los Cullen",
+   "libro": 4,
+   "descripcion": "Se convierte en la aliada más firme y protectora de Bella durante su embarazo al defender la vida del bebé frente al temor de Edward y Carlisle, y cuida con devoción maternal de Renesmee mientras Bella completa su transformación.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Emmett Cullen",
+   "grupo": "Los Cullen",
+   "libro": 4,
+   "descripcion": "Apoya la protección de Bella durante el embarazo, pierde un pulso amistoso contra Bella durante su etapa como neófita y forma parte de la línea defensiva de los Cullen frente a los Vulturi.",
+   "relaciones": [
+    {
+     "con": "Renesmee Cullen",
+     "tipo": "familia",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Carlisle Cullen",
+   "grupo": "Los Cullen",
+   "libro": 4,
+   "descripcion": "Atiende el complejo embarazo de Bella junto a Edward, convoca a clanes y vampiros nómadas de todo el mundo como testigos pacíficos para demostrar la inocencia de Renesmee ante los Vulturi y lidera la defensa diplomática de su familia en el claro.",
+   "relaciones": [
+    {
+     "con": "Eleazar",
+     "tipo": "aliados",
+     "libro": 4
+    },
+    {
+     "con": "Garrett",
+     "tipo": "aliados",
+     "libro": 4
+    },
+    {
+     "con": "Alistair",
+     "tipo": "amistad",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Esme Cullen",
+   "grupo": "Los Cullen",
+   "libro": 4,
+   "descripcion": "Presta la isla privada que Carlisle le regaló en Brasil para la luna de miel de Edward y Bella, apoya a su familia durante el embarazo y permanece junto a Carlisle en el enfrentamiento con los Vulturi.",
+   "relaciones": [
+    {
+     "con": "Renesmee Cullen",
+     "tipo": "familia",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Charlie Swan",
+   "grupo": "Los Swan",
+   "libro": 4,
+   "descripcion": "Acompaña a Bella hasta el altar en su boda con Edward y sufre por su repentina 'enfermedad' durante el embarazo. Tras ser testigo de la transformación de Jacob en lobo, acepta mantener contacto con Bella y su nieta Renesmee bajo la condición de no preguntar explicaciones sobre su cambio.",
+   "relaciones": [
+    {
+     "con": "Renesmee Cullen",
+     "tipo": "familia",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Renée",
+   "grupo": "Los Swan",
+   "libro": 4,
+   "descripcion": "Asiste a la boda de Bella y Edward en Forks junto a Phil Dwyer antes de que Bella parta a su luna de miel y sea transformada.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Sam Uley",
+   "grupo": "Los Quileute",
+   "libro": 4,
+   "descripcion": "Ordena atacar a los Cullen para destruir al hijo no nacido de Bella al considerarlo una amenaza para la tribu, lo que provoca la escisión de Jacob Black, Leah y Seth. Tras la imprimación de Jacob con Renesmee, acepta una nueva tregua y une su manada a la de Jacob en el claro frente a los Vulturi.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Seth Clearwater",
+   "grupo": "Los Quileute",
+   "libro": 4,
+   "descripcion": "Abandona la manada de Sam para seguir a Jacob Black en la defensa de los Cullen y de Bella; mantiene su estrecha amistad con Edward y permanece junto a la familia en el enfrentamiento con los Vulturi.",
+   "relaciones": [
+    {
+     "con": "Bella Swan",
+     "tipo": "amistad",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Leah Clearwater",
+   "grupo": "Los Quileute",
+   "libro": 4,
+   "descripcion": "Se une a la nueva manada de Jacob Black para escapar del vínculo mental con Sam Uley y acompañar a su hermano Seth; se convierte en leal guardiana de la familia Cullen.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Billy Black",
+   "grupo": "Los Quileute",
+   "libro": 4,
+   "descripcion": "Apoya la decisión de Jacob de asumir su papel de alfa y colabora en mantener la calma entre la tribu Quileute y Charlie Swan durante la crisis.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Embry Call",
+   "grupo": "Los Quileute",
+   "libro": 4,
+   "descripcion": "Acude junto a los licántropos al claro para respaldar a los Cullen ante los Vulturi.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Quil Ateara",
+   "grupo": "Los Quileute",
+   "libro": 4,
+   "descripcion": "Acompaña a los licántropos en el claro durante la llegada de los Vulturi.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Paul Lahote",
+   "grupo": "Los Quileute",
+   "libro": 4,
+   "descripcion": "Se mantiene leal a Sam Uley durante el conflicto inicial por el embarazo de Bella y forma parte de la manada que respalda a los Cullen en el claro.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Jared Cameron",
+   "grupo": "Los Quileute",
+   "libro": 4,
+   "descripcion": "Permanece junto a Sam Uley como su segundo en la manada original y participa en la defensa frente a los Vulturi.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Irina",
+   "grupo": "Clan de Denali",
+   "libro": 4,
+   "descripcion": "Viaja a Forks para reconciliarse con los Cullen, pero al ver a Renesmee de lejos junto a Bella y Jacob asume erróneamente que es una niña inmortal y la denuncia ante los Vulturi. Al comprobar su error en el claro y reconocer que los Cullen son inocentes, es ejecutada y quemada por orden de Cayo.",
+   "relaciones": [
+    {
+     "con": "Tanya",
+     "tipo": "familia",
+     "libro": 4
+    },
+    {
+     "con": "Kate",
+     "tipo": "familia",
+     "libro": 4
+    }
+   ],
+   "muere": 4
+  },
+  {
+   "nombre": "Tanya",
+   "grupo": "Clan de Denali",
+   "libro": 4,
+   "descripcion": "Asiste a la boda de Bella y Edward en Forks y acude junto a su clan como testigo a favor de los Cullen ante los Vulturi; debe ser contenida por sus aliados para no atacar tras la ejecución de su hermana Irina.",
+   "relaciones": [
+    {
+     "con": "Kate",
+     "tipo": "familia",
+     "libro": 4
+    },
+    {
+     "con": "Eleazar",
+     "tipo": "familia",
+     "libro": 4
+    },
+    {
+     "con": "Carmen",
+     "tipo": "familia",
+     "libro": 4
+    },
+    {
+     "con": "Carlisle Cullen",
+     "tipo": "aliados",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Kate",
+   "grupo": "Clan de Denali",
+   "libro": 4,
+   "descripcion": "Posee el don de generar una descarga eléctrica paralizante sobre su piel al contacto físico. Ayuda a Bella a entrenar la proyección de su escudo mental antes de la llegada de los Vulturi e inicia una relación con Garrett.",
+   "relaciones": [
+    {
+     "con": "Garrett",
+     "tipo": "pareja",
+     "libro": 4
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "aliados",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Eleazar",
+   "grupo": "Clan de Denali",
+   "libro": 4,
+   "descripcion": "Antiguo miembro de la guardia Vulturi dotado del don de percibir los dones especiales de otros vampiros; identifica que Bella posee un poderoso escudo mental y explica a los Cullen la verdadera motivación de Aro para destruir a su clan.",
+   "relaciones": [
+    {
+     "con": "Carmen",
+     "tipo": "pareja",
+     "libro": 4
+    },
+    {
+     "con": "Bella Swan",
+     "tipo": "aliados",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Carmen",
+   "grupo": "Clan de Denali",
+   "libro": 4,
+   "descripcion": "Acompaña a Eleazar y al clan de Denali a Forks para actuar como testigo a favor de Renesmee y los Cullen frente a los Vulturi.",
+   "relaciones": [
+    {
+     "con": "Renesmee Cullen",
+     "tipo": "aliados",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Sasha",
+   "grupo": "Clan de Denali",
+   "libro": 4,
+   "descripcion": "Creadora y figura materna de Tanya, Kate e Irina, ejecutada siglos atrás por los Vulturi junto a su hijo adoptivo Vasilii tras haber creado en secreto a un niño inmortal.",
+   "relaciones": [
+    {
+     "con": "Tanya",
+     "tipo": "familia",
+     "libro": 4
+    },
+    {
+     "con": "Kate",
+     "tipo": "familia",
+     "libro": 4
+    },
+    {
+     "con": "Irina",
+     "tipo": "familia",
+     "libro": 4
+    },
+    {
+     "con": "Aro",
+     "tipo": "enemigos",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Garrett",
+   "grupo": "Testigos de los Cullen",
+   "libro": 4,
+   "descripcion": "Vampiro nómada patriota de la época de la Revolución Americana y viejo amigo de Carlisle que acude a Forks como testigo, se enamora de Kate y adopta la dieta vegetariana para permanecer junto al clan de Denali.",
+   "relaciones": [
+    {
+     "con": "Bella Swan",
+     "tipo": "aliados",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Alistair",
+   "grupo": "Testigos de los Cullen",
+   "libro": 4,
+   "descripcion": "Vampiro inglés solitario y desconfiado con el don de rastrear cualquier cosa o persona por impulso; acude por lealtad a Carlisle, pero huye antes de la llegada de los Vulturi convencido de que el enfrentamiento está perdido.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Peter",
+   "grupo": "Testigos de los Cullen",
+   "libro": 4,
+   "descripcion": "Acude a Forks junto a Charlotte llamado por Jasper Hale para respaldar a los Cullen como testigo frente a los Vulturi.",
+   "relaciones": [
+    {
+     "con": "Carlisle Cullen",
+     "tipo": "aliados",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Charlotte",
+   "grupo": "Testigos de los Cullen",
+   "libro": 4,
+   "descripcion": "Viaja con Peter hasta Forks para actuar como testigo a favor de los Cullen ante los Vulturi.",
+   "relaciones": [
+    {
+     "con": "Carlisle Cullen",
+     "tipo": "aliados",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Nahuel",
+   "grupo": "Testigos de los Cullen",
+   "libro": 4,
+   "descripcion": "Híbrido de vampiro y humana de ciento cincuenta años nacido en Chile y criado por su tía Huilen. Localizado en Sudamérica por Alice y Jasper, comparece ante los Vulturi para demostrar que los híbridos alcanzan la madurez física en siete años, dejan de crecer y no suponen ningún peligro para el secreto vampírico.",
+   "relaciones": [
+    {
+     "con": "Carlisle Cullen",
+     "tipo": "aliados",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Aro",
+   "grupo": "Los Vulturi",
+   "libro": 4,
+   "descripcion": "Moviliza a todo el clan Vulturi, su guardia y sus testigos hacia Forks con el pretexto de castigar a Renesmee como niña inmortal, aunque en realidad busca aniquilar a los Cullen y reclutar a sus miembros con dones. Al ver sus ataques mentales neutralizados por el escudo de Bella y comprobar el testimonio de Nahuel, se retira sin presentar batalla.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Cayo",
+   "grupo": "Los Vulturi",
+   "libro": 4,
+   "descripcion": "Ordena la ejecución inmediata de Irina en el claro para intentar provocar un ataque de los Cullen y busca cualquier excusa legal para iniciar la masacre, pero se ve obligado a retirarse junto a Aro y Marco al quedarse sin argumentos.",
+   "relaciones": [
+    {
+     "con": "Carlisle Cullen",
+     "tipo": "enemigos",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Marco",
+   "grupo": "Los Vulturi",
+   "libro": 4,
+   "descripcion": "Acompaña a Aro y Cayo al claro de Forks y comprueba a través de su don la autenticidad y profundidad de los lazos familiares que unen a los Cullen y a los licántropos con Renesmee.",
+   "relaciones": [
+    {
+     "con": "Carlisle Cullen",
+     "tipo": "aliados",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Jane",
+   "grupo": "Los Vulturi",
+   "libro": 4,
+   "descripcion": "Intenta incapacitar a Edward y a los aliados de los Cullen mediante su don de dolor mental durante el enfrentamiento en el claro, pero sus ataques fracasan por completo al chocar contra el escudo proyectado por Bella.",
+   "relaciones": [
+    {
+     "con": "Edward Cullen",
+     "tipo": "enemigos",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Alec",
+   "grupo": "Los Vulturi",
+   "libro": 4,
+   "descripcion": "Despliega su niebla sensorial paralizante para privar de todos los sentidos a los Cullen y a sus testigos en el claro, pero el escudo de Bella bloquea por completo su poder.",
+   "relaciones": [
+    {
+     "con": "Bella Swan",
+     "tipo": "enemigos",
+     "libro": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Demetri",
+   "grupo": "Los Vulturi",
+   "libro": 4,
+   "descripcion": "Forma parte de la guardia Vulturi que marcha hacia Forks junto a Aro, Cayo y Marco.",
+   "relaciones": []
+  },
+  {
+   "nombre": "Félix",
+   "grupo": "Los Vulturi",
+   "libro": 4,
+   "descripcion": "Forma parte de la vanguardia física de la guardia Vulturi que marcha hacia Forks.",
+   "relaciones": [
+    {
+     "con": "Cayo",
+     "tipo": "aliados",
+     "libro": 4
+    }
+   ]
+  }
+ ],
+ "clanes": [
+  {
+   "nombre": "Neófitos de Seattle",
+   "libro": 3,
+   "descripcion": "Ejército de vampiros recién transformados reclutados en secreto por Victoria y Riley Biers en Seattle para atacar Forks y destruir a los Cullen y a Bella."
+  },
+  {
+   "nombre": "Clan de Denali",
+   "libro": 4,
+   "descripcion": "Clan de vampiros vegetarianos asentado en Alaska, considerados primos lejanos de los Cullen por compartir su dieta libre de sangre humana."
+  },
+  {
+   "nombre": "Testigos de los Cullen",
+   "libro": 4,
+   "descripcion": "Vampiros nómadas y miembros de clanes amigos convocados por los Cullen desde distintos continentes para dar fe ante los Vulturi de que Renesmee es una híbrida nacida de madre humana y no una niña inmortal."
+  }
+ ],
+ "lugares": [
+  {
+   "nombre": "Seattle",
+   "libro": 3,
+   "descripcion": "Ciudad cercana a Forks azotada por una oleada de desapariciones y asesinatos provocados por el ejército de vampiros neófitos creado por Victoria."
+  },
+  {
+   "nombre": "Isla Esme",
+   "libro": 4,
+   "descripcion": "Pequeña isla privada frente a la costa de Brasil, regalo de Carlisle a Esme, donde Edward y Bella pasan su luna de miel y conciben a Renesmee."
+  }
+ ],
+ "terminos": [
+  {
+   "nombre": "Neófito",
+   "libro": 3,
+   "descripcion": "Vampiro durante sus primeros meses tras la transformación; conserva aún rastros de su propia sangre humana en los tejidos, lo que le otorga una fuerza física extraordinaria pero lo vuelve extremadamente impulsivo y sediento."
+  },
+  {
+   "nombre": "Niños inmortales",
+   "libro": 4,
+   "descripcion": "Niños humanos transformados en vampiros cuya creación está estrictamente prohibida por los Vulturi bajo pena de muerte, pues son incapaces de controlar su sed y exponen la existencia de los vampiros."
+  }
+ ]
+}

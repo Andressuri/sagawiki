@@ -78,7 +78,17 @@ textarea.field{min-height:120px;resize:vertical}
 .note{font-size:.85rem;color:var(--muted);background:var(--accent-soft);border-radius:10px;padding:8px 12px}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
 .dialog{background:var(--surface);border-radius:18px;padding:20px;width:100%;max-width:440px;max-height:92%;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.dialog>*{flex-shrink:0}
 .dialog h2{font-size:1.2rem}
+.chips.big .chip{min-height:48px;font-size:1.05rem;padding:8px 18px}
+.mapwrap.full{position:fixed;inset:0;z-index:60;background:var(--bg);padding:8px 8px 6px;overflow:hidden;height:100dvh}
+.mapwrap.full #mapbox{min-height:0;flex:1}
+.mapwrap.full #mappanel{max-height:38vh;overflow:auto;flex:none}
+.mapwrap.full .chips{display:none}
+.mapwrap.full.filt .chips{display:flex}
+.mapwrap.full .muted{font-size:.8rem}
+.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.relrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 .dialog h3{font-size:.95rem;margin:8px 0 0;font-family:var(--f-display)}
 .actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .proto{font-size:.8rem;color:var(--muted);text-align:center;padding:8px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -418,6 +428,7 @@ function toast(msg) {
 /* ---------- Navegación (el botón atrás del celular vuelve a la pantalla anterior) ---------- */
 let stack = [], pushOk = true, pendingBack = null;
 function nav(v) {
+  ui.mapFull = false;
   stack.push(view); view = v;
   try { history.pushState({ n: stack.length }, ""); } catch (e) { pushOk = false; }
   render(); window.scrollTo(0, 0);
@@ -461,7 +472,7 @@ function renderSagas() {
   const due = backupDue() ? `<div class="banner"><span>${db.settings.lastBackupTs ? "Hace tiempo que no haces una copia de seguridad." : "Aún no has hecho una copia de seguridad."}</span>
       <span class="inline"><button class="btn primary sm" data-a="bkshare">Enviar copia</button><button class="btn text sm" data-a="snooze">Luego</button></span></div>` : "";
   app.innerHTML = `
-    <header class="bar"><h1>Mis sagas</h1><button class="btn sm" data-a="settings">Ajustes</button></header>
+    <header class="bar"><h1>Mis sagas</h1><span class="inline"><button class="btn sm" data-a="help">Ayuda</button><button class="btn sm" data-a="settings">Ajustes</button></span></header>
     <main class="pad">${warn}${due}${cards || '<p class="empty">Aún no hay sagas. Crea la primera con el botón +.</p>'}</main>
     <div class="proto">${installEvent ? '<button class="btn primary sm" data-a="install">Instalar app en este celular</button>' : ""}</div>
     <div class="fabwrap"><button class="fab" data-a="addsaga" aria-label="Nueva saga">+</button></div>
@@ -492,6 +503,24 @@ function dialogHtml() {
     <div class="actions"><button class="btn text" data-a="closedialog">Cancelar</button><button class="btn danger" data-a="confirmyes">${esc(d.yesLabel || "Sí, continuar")}</button></div>
   </div></div>`;
   if (d.kind === "settings") return settingsHtml(d);
+  if (d.kind === "help") return `<div class="scrim"><div class="dialog">
+    <h2>Ayuda</h2>
+    <h3>Hacer una copia de seguridad</h3>
+    <ol class="steps"><li>Toca <b>Enviar copia</b>.</li><li>Elige <b>WhatsApp</b> y mándatela a ti misma (o guárdala en Drive).</li><li>Listo: ahí quedan tus notas y fotos a salvo.</li></ol>
+    <div class="actions" style="justify-content:flex-start"><button class="btn primary" data-a="bkshare">Hacer una copia ahora</button></div>
+    <p class="muted" style="margin:0">Haz una copia cada vez que termines un libro, o cada semana.</p>
+    <h3>Recuperar una copia</h3>
+    <ol class="steps"><li>Abre <b>Ajustes</b>.</li><li>En «Recuperar desde una copia» toca <b>Elegir archivo</b> y busca el archivo que te enviaste.</li><li>Confirma. Tus datos vuelven como estaban.</li></ol>
+    <div class="actions" style="justify-content:flex-start"><button class="btn sm" data-a="settings">Ir a Ajustes</button></div>
+    <h3>Ir marcando mi lectura</h3>
+    <ol class="steps"><li>Entra a tu saga y elige el libro en que vas.</li><li>Al terminarlo toca <b>Terminé este libro</b>: se abre lo oficial y el resumen de ese libro.</li></ol>
+    <h3>Anotar rápido</h3>
+    <p style="margin:0">En cada ficha, escribe en «Agregar una nota rápida» y toca Agregar. Tus notas nunca se mezclan con lo oficial.</p>
+    <h3>Si algo se ve raro</h3>
+    <p style="margin:0">Cierra la app y ábrela de nuevo. Tus datos no se pierden. Si algo sale mal, en Ajustes hay copias automáticas para restaurar.</p>
+    <p class="muted" style="margin:0">SagaWiki versión 0.6.2 (etiquetas del mapa separadas)</p>
+    <div class="actions"><button class="btn primary" data-a="closedialog">Cerrar</button></div>
+  </div></div>`;
   if (d.kind === "link") {
     const a = entryById(d.a), b = entryById(d.b), s = sagaById(view.id);
     const books = s.books.map((t, i) => chip(`${i + 1}. ${t}`, d.firstBook === i + 1, `data-a="lbook" data-n="${i + 1}"`)).join("");
@@ -533,7 +562,7 @@ function settingsHtml(d) {
   return `<div class="scrim"><div class="dialog">
     <h2>Ajustes</h2>
     ${warn}
-    <h3>Tamaño de letra</h3><div class="chips">${scales}</div>
+    <h3>Tamaño de letra</h3><div class="chips big">${scales}</div>
     <h3>Copia de seguridad</h3>
     <p class="muted" style="margin:0">${esc(last)} Guárdala en WhatsApp, Drive o donde quieras. Incluye fotos.</p>
     <div class="actions" style="justify-content:flex-start">
@@ -547,7 +576,7 @@ function settingsHtml(d) {
       <label class="btn sm" for="importfile" style="display:inline-flex;align-items:center">Elegir archivo</label><input id="importfile" type="file" hidden></div>
     <h3>Copias automáticas</h3>${snaps}
     <h3>Datos incluidos</h3>
-    <div class="actions" style="justify-content:flex-start"><button class="btn sm" data-a="bundled">Cargar datos de Crepúsculo (libros 1 y 2)</button></div>
+    <div class="actions" style="justify-content:flex-start"><button class="btn sm" data-a="bundled">Cargar datos de Crepúsculo (libros 1 a 4)</button></div>
     <h3>Paquete de datos de una saga</h3>
     <textarea class="field" id="pk" style="min-height:70px" placeholder="Pega aquí el paquete (JSON)"></textarea>
     <div class="actions" style="justify-content:flex-start"><button class="btn sm" data-a="packimport">Importar paquete</button></div>
@@ -577,10 +606,11 @@ function renderSaga() {
     const typeChips = Object.keys(TYPES).map(k => chip(TYPES[k][0], !!ui.mapTypes[k], `data-a="mtype" data-t="${k}"`)).join("");
     const kindChips = Object.keys(KINDS).map(k => `<button class="chip" aria-pressed="${!!ui.kinds[k]}" data-a="mkind" data-k="${k}"><span class="dot" style="background:${KINDS[k][1]}"></span>${KINDS[k][0]}</button>`).join("");
     app.innerHTML = `${head}
-      <div class="mapwrap">
+      <div class="mapwrap${ui.mapFull ? " full" : ""}${ui.mapFilters ? " filt" : ""}">
         <div class="chips">${typeChips}</div>
         <div class="chips">${kindChips}</div>
         <div class="inline" id="focusbar"></div>
+        <div class="inline"><button class="btn sm" data-a="mapfull">${ui.mapFull ? "✕ Salir de pantalla completa" : "⛶ Pantalla completa"}</button><button class="btn sm" data-a="arrange">Ordenar mapa</button>${ui.mapFull ? `<button class="btn sm" data-a="mapfilters">Filtros</button>` : ""}</div>
         
         <div id="mapbox">
           <div class="zoom"><button class="btn" data-a="zin" aria-label="Acercar">+</button><button class="btn" data-a="zout" aria-label="Alejar">−</button><button class="btn" data-a="fit" aria-label="Ajustar" title="Ajustar">⤢</button></div>
@@ -656,7 +686,9 @@ function renderEntries() {
     const sub = [TYPES[e.type][1], e.group, isDead(s, e) ? "† murió en el libro " + e.death.book : ""].filter(Boolean).join(" · ");
     return `<button class="row" data-a="view" data-id="${e.id}">${avatarHtml(e)}<span class="grow"><b>${isDead(s, e) ? "† " : ""}${esc(e.name)}</b><small>${esc(sub)}</small></span></button>`;
   }).join("");
-  box.innerHTML = `${note}<div class="list" style="${note ? "margin-top:12px" : ""}">${rows || '<p class="empty">No hay fichas que coincidan.</p>'}</div>`;
+  const rec = (!q && !ui.filter ? (db.settings.recent || []) : []).map(id => entryById(id)).filter(e => e && e.sagaId === s.id && entryVisible(s, e));
+  const recHtml = rec.length ? `<div><span class="lbl">Vistas hace poco</span><div class="chips">${rec.map(e => `<button class="chip" data-a="view" data-id="${e.id}">${esc(e.name)}</button>`).join("")}</div></div>` : "";
+  box.innerHTML = `${recHtml}${note}<div class="list" style="${note || recHtml ? "margin-top:12px" : ""}">${rows || '<p class="empty">No hay fichas que coincidan.</p>'}</div>`;
 }
 
 function renderEvents() {
@@ -678,11 +710,13 @@ function renderEvents() {
 function renderEntry() {
   const e = entryById(view.id);
   if (!e) { stack = []; view = { name: "sagas" }; return render(); }
+  const rc = db.settings.recent || [];
+  if (rc[0] !== e.id) { db.settings.recent = [e.id, ...rc.filter(x => x !== e.id)].slice(0, 5); save(); }
   const s = sagaById(e.sagaId);
   const url = e.imageId && imgUrls.get(e.imageId);
   const facts = e.official.filter(f => unlocked(s, f.book)).sort((a, b) => a.book - b.book);
   const locked = e.official.filter(f => f.book <= s.readUpTo && !unlocked(s, f.book)).length;
-  const factsHtml = facts.map((f, i) => `<div class="fact"><div><span class="tag">Libro ${f.book}</span>${esc(f.text)}</div>
+  const factsHtml = facts.map((f, i) => `<div class="fact"><div><span class="tag">Libro ${f.book}</span>${rich(f.text, s.id, { auto: true, skip: e.id })}</div>
       ${f.src ? `<a class="muted" href="${esc(f.src)}" target="_blank" rel="noopener">Ver fuente</a>` : ""}
       <button class="btn text sm" data-a="adopt" data-i="${e.official.indexOf(f)}">Copiar a mis notas</button></div>`).join("");
   const lockedHtml = locked ? `<p class="note">${locked === 1 ? "Hay 1 dato" : "Hay " + locked + " datos"} del libro ${s.readUpTo} que se muestran al terminarlo. Toca «Terminé este libro» en la saga.</p>` : "";
@@ -706,6 +740,7 @@ function renderEntry() {
       <section class="sect"><h2>Mis notas</h2>
         ${e.description.trim() ? `<div>${rich(e.description, s.id)}</div>` : '<p class="muted" style="margin:0">Aún no hay notas. Toca Editar para escribir lo que vayas descubriendo. Con [[Nombre]] enlazas a otra ficha.</p>'}
       </section>
+      <form data-form="quicknote" class="inline" style="flex-wrap:nowrap"><input class="field" id="qn" placeholder="Agregar una nota rápida..." autocomplete="off" style="flex:1"><button class="btn primary sm" type="submit">Agregar</button></form>
       ${facts.length || locked ? `<section class="sect"><h2>Del libro</h2>${factsHtml}${lockedHtml}</section>` : ""}
       ${members.length ? `<section class="sect"><h2>Integrantes</h2><div>${members.map(m => `<button type="button" class="mention" data-a="goto" data-id="${m.id}">${esc(m.name)}</button>`).join(", ")}</div></section>` : ""}
       ${rels ? `<section class="sect"><h2>Relaciones</h2><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;list-style:none">${rels}</ul></section>` : ""}
@@ -727,23 +762,51 @@ function renderSummary() {
     return;
   }
   app.innerHTML = `<header class="bar"><button class="btn text" data-a="back">Atrás</button><h1>${title}</h1></header>
-    <main class="pad"><p class="note">Resumen con spoilers</p>${sm.sections.map(x => `<section class="sect"><h2>${esc(x.title)}</h2><div>${rich(x.text, s.id)}</div></section>`).join("")}</main>`;
+    <main class="pad"><p class="note">Resumen con spoilers</p>${sm.sections.map(x => `<section class="sect"><h2>${esc(x.title)}</h2><div>${rich(x.text, s.id, { auto: true })}</div></section>`).join("")}</main>`;
 }
 
-function rich(text, sagaId) {
+function autoLinker(sagaId, skipId) {
+  const s = sagaById(sagaId);
+  const vis = entriesOf(sagaId).filter(e => entryVisible(s, e) && e.id !== skipId);
+  const map = new Map(); const first = new Map();
+  vis.forEach(e => {
+    map.set(e.name.toLowerCase(), e);
+    if (e.type === "PERSONAJE") { const w = e.name.split(/\s+/)[0].toLowerCase(); if (w.length > 2) first.set(w, (first.get(w) || []).concat(e)); }
+  });
+  first.forEach((list, w) => { if (list.length === 1 && !map.has(w)) map.set(w, list[0]); });
+  const keys = [...map.keys()].sort((a, b) => b.length - a.length);
+  if (!keys.length) return t => esc(t);
+  const re = new RegExp("(?<![\\p{L}\\p{N}])(" + keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?![\\p{L}\\p{N}])", "giu");
+  const seen = new Set();
+  return t => {
+    let out = "", last = 0, m; re.lastIndex = 0;
+    while ((m = re.exec(t))) {
+      const e = map.get(m[1].toLowerCase()); if (!e || seen.has(e.id)) continue;
+      seen.add(e.id);
+      out += esc(t.slice(last, m.index)) + `<button type="button" class="mention" data-a="goto" data-id="${e.id}">${esc(m[1])}</button>`;
+      last = m.index + m[0].length;
+    }
+    return out + esc(t.slice(last));
+  };
+}
+
+function rich(text, sagaId, opts) {
+  opts = opts || {};
+  const al = opts.auto ? autoLinker(sagaId, opts.skip) : null;
+  const plain = t => al ? al(t) : esc(t);
   const s = sagaById(sagaId);
   const byName = new Map(entriesOf(sagaId).map(e => [e.name.toLowerCase(), e]));
   const raw = String(text || "");
   let out = "", last = 0, m;
   const re = /\[\[([^\]]+)\]\]/g;
   while ((m = re.exec(raw))) {
-    out += esc(raw.slice(last, m.index));
+    out += plain(raw.slice(last, m.index));
     const nm = m[1].trim();
     const e = byName.get(nm.toLowerCase());
     out += e && entryVisible(s, e) ? `<button type="button" class="mention" data-a="goto" data-id="${e.id}">${esc(e.name)}</button>` : `<span class="mention-missing">${esc(nm)}</span>`;
     last = m.index + m[0].length;
   }
-  out += esc(raw.slice(last));
+  out += plain(raw.slice(last));
   return out.replace(/\n/g, "<br>");
 }
 
@@ -804,18 +867,18 @@ function layout(nodes, edges) {
       else if (map.vb) { cx = map.vb.x + map.vb.w / 2; cy = map.vb.y + map.vb.h / 2; }
       else { cx = 0; cy = 0; }
       const ang = Math.random() * Math.PI * 2;
-      n.x = cx + Math.cos(ang) * 90; n.y = cy + Math.sin(ang) * 90;
+      n.x = cx + Math.cos(ang) * 230; n.y = cy + Math.sin(ang) * 230;
     });
     save();
     return;
   }
-  const R = 60 + nodes.length * 6;
+  const R = 160 + nodes.length * 16;
   fresh.forEach((n, i) => {
     const a = (i / fresh.length) * Math.PI * 2;
     n.x = Math.cos(a) * R + (Math.random() - 0.5) * 30;
     n.y = Math.sin(a) * R + (Math.random() - 0.5) * 30;
   });
-  const steps = 320;
+  const steps = 420;
   for (let it = 0; it < steps; it++) {
     const f = new Map(nodes.map(n => [n.id, { x: 0, y: 0 }]));
     for (let i = 0; i < nodes.length; i++) {
@@ -824,7 +887,7 @@ function layout(nodes, edges) {
         let dx = A.x - B.x, dy = A.y - B.y;
         const d2 = Math.max(dx * dx + dy * dy, 40);
         const d = Math.sqrt(d2);
-        const force = (nodes.length > 12 ? 40000 : 20000) / d2;
+        const force = (nodes.length > 12 ? 160000 : 90000) / d2;
         dx /= d; dy /= d;
         f.get(A.id).x += dx * force; f.get(A.id).y += dy * force;
         f.get(B.id).x -= dx * force; f.get(B.id).y -= dy * force;
@@ -835,7 +898,7 @@ function layout(nodes, edges) {
       if (!A || !B) return;
       const dx = B.x - A.x, dy = B.y - A.y;
       const d = Math.max(Math.sqrt(dx * dx + dy * dy), 1);
-      const target = e.auto ? 100 : (nodes.length > 12 ? 170 : 125);
+      const target = e.auto ? 200 : (nodes.length > 12 ? 330 : 260);
       const k = (d - target) * 0.04;
       f.get(A.id).x += (dx / d) * k; f.get(A.id).y += (dy / d) * k;
       f.get(B.id).x -= (dx / d) * k; f.get(B.id).y -= (dy / d) * k;
@@ -843,19 +906,19 @@ function layout(nodes, edges) {
     const cool = 1 - it / steps;
     nodes.forEach(n => {
       const v = f.get(n.id);
-      v.x -= n.x * 0.04; v.y -= n.y * 0.01;
+      v.x -= n.x * 0.01; v.y -= n.y * 0.01;
       const m = Math.hypot(v.x, v.y) || 1;
-      const step = Math.min(14, m) * (0.25 + 0.75 * cool);
+      const step = Math.min(24, m) * (0.25 + 0.75 * cool);
       n.x += (v.x / m) * step; n.y += (v.y / m) * step;
     });
   }
-  for (let pass = 0; pass < 60; pass++) {
+  for (let pass = 0; pass < 120; pass++) {
     let moved = false;
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
         const A = nodes[i], B = nodes[j];
-        const ox = (nodeWidth(A) + nodeWidth(B)) / 2 + 12 - Math.abs(A.x - B.x);
-        const oy = 40 - Math.abs(A.y - B.y);
+        const ox = (nodeWidth(A) + nodeWidth(B)) / 2 + 60 - Math.abs(A.x - B.x);
+        const oy = 90 - Math.abs(A.y - B.y);
         if (ox > 0 && oy > 0) {
           moved = true;
           if (oy < ox) { const d = (oy / 2 + 1) * (A.y <= B.y ? 1 : -1); A.y -= d; B.y += d; }
@@ -866,6 +929,27 @@ function layout(nodes, edges) {
     if (!moved) break;
   }
   save();
+}
+
+function arrange() {
+  const nodes = visibleNodes();
+  const edges = visibleEdges(nodes);
+  nodes.forEach(n => { delete n.x; delete n.y; });
+  if (map.focusOn && map.focus && nodes.length > 2) {
+    const f = entryById(map.focus); f.x = 0; f.y = 0;
+    const kindOf = new Map();
+    edges.forEach(e => { const o = e.a === f.id ? e.b : e.b === f.id ? e.a : null; if (o && !kindOf.has(o)) kindOf.set(o, e.auto ? "zz" : e.kind); });
+    const rest = nodes.filter(n => n.id !== f.id).sort((a, b) => (kindOf.get(a.id) || "zz").localeCompare(kindOf.get(b.id) || "zz") || a.name.localeCompare(b.name, "es"));
+    const per = 9, rings = Math.ceil(rest.length / per);
+    let k = 0;
+    for (let r = 0; r < rings; r++) {
+      const chunk = rest.slice(r * per, (r + 1) * per);
+      const R = Math.max(300, chunk.length * 150 / (Math.PI * 2)) + r * 260;
+      chunk.forEach((n, i) => { const a = (i / chunk.length) * Math.PI * 2 - Math.PI / 2 + r * 0.35; n.x = Math.cos(a) * R * 1.25; n.y = Math.sin(a) * R; k++; });
+    }
+    save();
+  } else layout(nodes, edges);
+  map.vb = null; renderMap(true);
 }
 
 function fitView() {
@@ -910,7 +994,7 @@ function renderMap(refit) {
   edges.forEach(e => {
     const A = idx.get(e.a), B = idx.get(e.b);
     if (!A || !B) return;
-    const grp = pairs.get(pairKey(e)); const i = grp.indexOf(e); const off = (i - (grp.length - 1) / 2) * 34;
+    const grp = pairs.get(pairKey(e)); const i = grp.indexOf(e); const off = (i - (grp.length - 1) / 2) * 64;
     const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1;
     ctrl.set(e.id, { x: (A.x + B.x) / 2 - dy / len * off * 2, y: (A.y + B.y) / 2 + dx / len * off * 2, curved: grp.length > 1 });
   });
@@ -929,7 +1013,8 @@ function renderMap(refit) {
     if (e.auto || !e.label) return;
     const A = idx.get(e.a), B = idx.get(e.b);
     if (!A || !B) return;
-    const h = [...e.id].reduce((t, c) => t + c.charCodeAt(0), 0) % 3, t = 0.38 + h * 0.12;
+    const grp = pairs.get(pairKey(e)), gi = grp.indexOf(e);
+    const h = [...e.id].reduce((t, c) => t + c.charCodeAt(0), 0) % 3, t = grp.length > 1 ? 0.3 + 0.4 * (gi / (grp.length - 1)) : 0.38 + h * 0.12;
     const c = ctrl.get(e.id), u = 1 - t;
     const lx = c.curved ? u * u * A.x + 2 * u * t * c.x + t * t * B.x : A.x + (B.x - A.x) * t;
     const ly = c.curved ? u * u * A.y + 2 * u * t * c.y + t * t * B.y : A.y + (B.y - A.y) * t;
@@ -1003,6 +1088,8 @@ function renderPanel() {
 
 /* Interacción del mapa: arrastrar nodos, mover el fondo y tocar. */
 let drag = null;
+const pts = new Map();
+let pinch = null;
 function svgPoint(ev) {
   const svg = document.getElementById("mapsvg");
   const pt = svg.createSVGPoint();
@@ -1014,15 +1101,34 @@ function svgPoint(ev) {
 document.addEventListener("pointerdown", ev => {
   const box = ev.target.closest && ev.target.closest("#mapbox");
   if (!box || ev.target.closest(".zoom")) return;
+  pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+  try { box.setPointerCapture(ev.pointerId); } catch (e) {}
+  if (pts.size === 2) {
+    const [p1, p2] = [...pts.values()];
+    drag = null; pinch = { d: Math.hypot(p1.x - p2.x, p1.y - p2.y) || 1, mx: (p1.x + p2.x) / 2, my: (p1.y + p2.y) / 2 };
+    return;
+  }
   const nodeEl = ev.target.closest("[data-node]");
   const edgeEl = ev.target.closest("[data-edge]");
   drag = { type: nodeEl ? "node" : edgeEl ? "edge" : "pan", id: nodeEl ? nodeEl.dataset.node : edgeEl ? edgeEl.dataset.edge : null,
     sx: ev.clientX, sy: ev.clientY, last: svgPoint(ev), moved: false, pointer: ev.pointerId };
-  try { box.setPointerCapture(ev.pointerId); } catch (e) {}
 });
 
 let raf = 0;
 document.addEventListener("pointermove", ev => {
+  if (pts.has(ev.pointerId)) pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+  if (pinch && pts.size >= 2) {
+    const [p1, p2] = [...pts.values()];
+    const d = Math.hypot(p1.x - p2.x, p1.y - p2.y) || 1, mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+    const svg = document.getElementById("mapsvg"), r = svg.getBoundingClientRect(), vb = map.vb;
+    const f = Math.max(0.2, Math.min(5, d / pinch.d));
+    const px = vb.x + (pinch.mx - r.left) / r.width * vb.w, py = vb.y + (pinch.my - r.top) / r.height * vb.h;
+    const nw = vb.w / f, nh = vb.h / f;
+    map.vb = { x: px - (mx - r.left) / r.width * nw, y: py - (my - r.top) / r.height * nh, w: nw, h: nh };
+    pinch.d = d; pinch.mx = mx; pinch.my = my;
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; renderMap(false); });
+    return;
+  }
   if (!drag || ev.pointerId !== drag.pointer) return;
   if (!drag.moved && Math.hypot(ev.clientX - drag.sx, ev.clientY - drag.sy) < 5) return;
   drag.moved = true;
@@ -1043,6 +1149,8 @@ document.addEventListener("pointermove", ev => {
 });
 
 function endDrag(ev) {
+  pts.delete(ev.pointerId);
+  if (pinch) { if (pts.size < 2) pinch = null; drag = null; return; }
   if (!drag || ev.pointerId !== drag.pointer) return;
   const d = drag; drag = null;
   const box = document.getElementById("mapbox");
@@ -1099,10 +1207,32 @@ function renderEditor() {
         ${draft.death ? `<span class="lbl">¿En qué libro murió?</span><div class="chips">${s.books.map((t, i) => chip(`${i + 1}. ${t}`, draft.death.book === i + 1, `data-a="ddbook" data-n="${i + 1}"`)).join("")}</div>` : ""}</div>
       <div><span class="lbl">Aparece por primera vez en</span><div class="chips">${bookChips}</div>
         <div class="inline" style="margin-top:4px"><label class="lbl" for="f-chap" style="margin:0">Capítulo (opcional)</label><input class="field small" id="f-chap" type="number" min="1" inputmode="numeric" value="${draft.firstChapter || ""}"></div></div>
+      ${relSectionHtml(s, names)}
       <button class="btn primary" type="submit">Guardar</button>
       ${view.entryId ? '<button class="btn danger" type="button" data-a="delask">Eliminar ficha</button>' : ""}
     </form>
     ${dialogHtml()}`;
+}
+
+function draftRels() {
+  const ex = view.entryId ? db.relations.filter(r => (r.a === view.entryId || r.b === view.entryId) && !draft.delRels.includes(r.id)).map(r => ({ ...r, saved: true })) : [];
+  return ex.concat(draft.newRels);
+}
+function relSectionHtml(s, names) {
+  const rf = draft.relForm;
+  const me = draft.name.trim() || "Esta ficha";
+  const label = r => { const myId = view.entryId; const o = entryById(r.other || (r.a === myId ? r.b : r.a)); return o ? o.name : "?"; };
+  const list = draftRels().map(r => `<div class="relrow"><span><b>${esc(label(r))}</b> · ${esc(r.label)}</span><button type="button" class="btn danger sm" data-a="drel" data-id="${r.id}">Quitar</button></div>`).join("");
+  const kinds = Object.keys(KINDS).map(k => chip(KINDS[k][0], rf.kind === k, `data-a="drkind" data-k="${k}"`)).join("");
+  const dirs = [[0, "Sin dirección"], [1, `${me} → otra`], [-1, `otra → ${me}`]].map(([v, l]) => chip(l, rf.dir === v, `data-a="drdir" data-v="${v}"`)).join("");
+  return `<div><span class="lbl">Relaciones con otras fichas</span>
+    ${list || '<p class="muted" style="margin:0 0 6px">Aún no tiene relaciones.</p>'}
+    <div class="panel" style="margin-top:8px">
+      <select class="field" id="rel-other"><option value="">Elegir con quién se relaciona...</option>${names.map(n => `<option value="${n.id}" ${rf.other === n.id ? "selected" : ""}>${esc(n.name)}</option>`).join("")}</select>
+      <input class="field" id="rel-label" value="${esc(rf.label)}" list="rels2" autocomplete="off" placeholder="pareja, hermanos, enemigos...">
+      <datalist id="rels2"><option value="pareja"><option value="hermanos"><option value="padre e hijo"><option value="madre e hija"><option value="amistad"><option value="enemigos"><option value="aliados"><option value="mentor"></datalist>
+      <div class="chips">${kinds}</div><div class="chips">${dirs}</div>
+      <button type="button" class="btn sm" data-a="dradd">+ Agregar esta relación</button></div></div>`;
 }
 
 function openEditor(entryId) {
@@ -1110,6 +1240,7 @@ function openEditor(entryId) {
   const ex = entryId ? entryById(entryId) : null;
   const sid = ex ? ex.sagaId : (view.name === "entry" ? entryById(view.id).sagaId : sagaId);
   draft = ex ? { ...ex } : { name: "", type: "PERSONAJE", group: "", description: "", firstBook: sagaById(sid).readUpTo, firstChapter: 0, imageId: null, official: [], death: null };
+  draft.newRels = []; draft.delRels = []; draft.relForm = { other: "", label: "", kind: "otro", dir: 0 };
   nav({ name: "editor", sagaId: sid, entryId: ex ? ex.id : null });
 }
 
@@ -1118,6 +1249,7 @@ function syncDraft() {
   if (g("f-name")) {
     draft.name = g("f-name").value; draft.group = g("f-group").value; draft.description = g("f-desc").value;
     draft.firstChapter = +g("f-chap").value || 0;
+    if (g("rel-other")) { draft.relForm.other = g("rel-other").value; draft.relForm.label = g("rel-label").value; }
   }
 }
 
@@ -1264,7 +1396,7 @@ async function loadBundledPack(names) {
   }
   return msg;
 }
-const BUNDLED = ["crepusculo", "crepusculo-mama", "crepusculo-resumenes"];
+const BUNDLED = ["crepusculo", "crepusculo-extra", "crepusculo-mama", "crepusculo-resumenes"];
 
 /* ---------- Eventos de la interfaz ---------- */
 function setDirection(r, dir) {
@@ -1279,6 +1411,7 @@ document.addEventListener("click", async ev => {
   const s = view.name === "saga" ? sagaById(view.id) : null;
   if (a === "open") { ui.query = ""; ui.filter = null; ui.tab = "list"; map = { sel: null, selEdge: null, linking: null, vb: null }; nav({ name: "saga", id: el.dataset.id }); }
   else if (a === "back" || a === "cancel") back();
+  else if (a === "help") { ui.dialog = { kind: "help" }; render(); }
   else if (a === "addsaga") { ui.dialog = { kind: "saga" }; render(); const n = document.getElementById("sn"); if (n) n.focus(); }
   else if (a === "closedialog") { ui.dialog = null; render(); }
   else if (a === "snooze") { ui.snoozed = true; render(); }
@@ -1344,7 +1477,7 @@ document.addEventListener("click", async ev => {
     save(); renderSaga();
   }
   else if (a === "filter") { ui.filter = el.dataset.t || null; renderSaga(); }
-  else if (a === "tab") { ui.tab = el.dataset.t; map.sel = null; map.selEdge = null; map.linking = null; map.vb = null; renderSaga(); }
+  else if (a === "tab") { ui.mapFull = false; ui.tab = el.dataset.t; map.sel = null; map.selEdge = null; map.linking = null; map.vb = null; renderSaga(); }
   else if (a === "sagaopts") { ui.dialog = { kind: "sagaopts" }; render(); }
   else if (a === "mtype") { ui.mapTypes[el.dataset.t] = !ui.mapTypes[el.dataset.t]; map.sel = null; map.vb = null; renderSaga(); }
   else if (a === "mkind") { ui.kinds[el.dataset.k] = !ui.kinds[el.dataset.k]; map.selEdge = null; renderSaga(); }
@@ -1360,6 +1493,9 @@ document.addEventListener("click", async ev => {
   else if (a === "showall") { ui.showAll = true; map.vb = null; renderMap(true); }
   else if (a === "showfocus") { ui.showAll = false; map.vb = null; renderMap(true); }
   else if (a === "setfocus") { map.focus = el.dataset.id; ui.showAll = false; map.sel = el.dataset.id; map.vb = null; renderMap(true); }
+  else if (a === "mapfull") { ui.mapFull = !ui.mapFull; map.vb = null; render(); }
+  else if (a === "arrange") arrange();
+  else if (a === "mapfilters") { ui.mapFilters = !ui.mapFilters; render(); }
   else if (a === "zin") zoom(1.3);
   else if (a === "zout") zoom(1 / 1.3);
   else if (a === "fit") renderMap(true);
@@ -1388,6 +1524,17 @@ document.addEventListener("click", async ev => {
   else if (a === "dbook") { syncDraft(); draft.firstBook = +el.dataset.n; renderEditor(); }
   else if (a === "ddead") { syncDraft(); draft.death = el.dataset.v === "1" ? (draft.death || { book: sagaById(view.sagaId).readUpTo, chapter: 0 }) : null; renderEditor(); }
   else if (a === "ddbook") { syncDraft(); draft.death = { book: +el.dataset.n, chapter: 0 }; renderEditor(); }
+  else if (a === "drkind") { syncDraft(); draft.relForm.kind = el.dataset.k; renderEditor(); }
+  else if (a === "drdir") { syncDraft(); draft.relForm.dir = +el.dataset.v; renderEditor(); }
+  else if (a === "drel") { syncDraft(); const id = el.dataset.id; if (draft.newRels.some(r => r.id === id)) draft.newRels = draft.newRels.filter(r => r.id !== id); else draft.delRels.push(id); renderEditor(); }
+  else if (a === "dradd") {
+    syncDraft(); const rf = draft.relForm, label = rf.label.trim();
+    if (!rf.other) { toast("Elige con quién se relaciona."); return; }
+    if (!label) { toast("Escribe qué relación tienen."); return; }
+    if (draftRels().some(r => (r.other || (r.a === view.entryId ? r.b : r.a)) === rf.other && r.label.trim().toLowerCase() === label.toLowerCase())) { toast("Esa relación ya está."); return; }
+    draft.newRels.push({ id: uid(), other: rf.other, label, kind: rf.kind === "otro" ? guessKind(label) : rf.kind, dir: rf.dir });
+    draft.relForm = { other: "", label: "", kind: "otro", dir: 0 }; renderEditor();
+  }
   else if (a === "rmphoto") { syncDraft(); draft.imageId = null; renderEditor(); }
   else if (a === "newevent") { ui.dialog = { kind: "event", text: "", book: sagaById(view.id).readUpTo, chapter: 0 }; render(); }
   else if (a === "editevent") { const v = db.events.find(x => x.id === el.dataset.id); ui.dialog = { kind: "event", id: v.id, text: v.text, book: v.book, chapter: v.chapter }; render(); }
@@ -1418,6 +1565,12 @@ document.addEventListener("change", ev => {
 document.addEventListener("submit", async ev => {
   ev.preventDefault();
   const kind = ev.target.dataset.form;
+  if (kind === "quicknote") {
+    const t = document.getElementById("qn").value.trim(); if (!t) return;
+    const e = entryById(view.id);
+    e.description = (e.description.trim() ? e.description.trim() + "\n" : "") + t;
+    save(); renderEntry(); toast("✓ Nota agregada"); return;
+  }
   if (kind === "saga") {
     const name = document.getElementById("sn").value.trim();
     if (!name) return;
@@ -1465,8 +1618,15 @@ document.addEventListener("submit", async ev => {
     if (!draft.name.trim()) return;
     const isNew = !view.entryId;
     const entry = { ...draft, id: view.entryId || uid(), sagaId: view.sagaId, name: draft.name.trim(), group: draft.group.trim(), description: draft.description.trim() };
+    const { newRels, delRels, relForm, ...clean } = entry;
+    Object.keys(entry).forEach(k => { if (["newRels", "delRels", "relForm"].includes(k)) delete entry[k]; });
     const i = db.entries.findIndex(e => e.id === entry.id);
     if (i >= 0) db.entries[i] = entry; else db.entries.push(entry);
+    db.relations = db.relations.filter(r => !(draft.delRels || []).includes(r.id));
+    (draft.newRels || []).forEach(n => {
+      const rel = { id: n.id, sagaId: view.sagaId, a: entry.id, b: n.other, label: n.label, kind: n.kind, directed: false, firstBook: sagaById(view.sagaId).readUpTo, firstChapter: 0 };
+      setDirection(rel, n.dir); db.relations.push(rel);
+    });
     save(); map.sel = entry.id; toast("✓ Guardado en el teléfono");
     back(() => { if (isNew && view.name !== "entry" && ui.tab === "list") nav({ name: "entry", id: entry.id }); });
   }

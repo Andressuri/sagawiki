@@ -51,3 +51,17 @@ Abre el link en Chrome, toca el menú de tres puntos y elige **Instalar app** (o
 - Fichas: «Mis notas» (tuyas) separadas de «Del libro» (se desbloquea al terminar el libro), foto, enlaces [[Nombre]].
 - Progreso por libro y capítulo, mapa con tipos/colores/flechas, cronología, tamaño de letra, opciones de saga, importar paquete de datos.
 - Botón atrás del celular funciona entre pantallas.
+
+## Novedades v0.4
+- Ajustes: el selector de tamaño de letra ahora es grande y se ve completo.
+- Editor de fichas: sección «Relaciones» para conectar con otras fichas al crear o editar.
+- Mapa: pantalla completa, zoom con dos dedos, mapa más amplio y botón «Ordenar mapa».
+
+## Novedades v0.5
+- Nota rápida en cada ficha (sin abrir el editor).
+- «Vistas hace poco»: atajos a las últimas 5 fichas consultadas.
+
+## Novedades v0.6
+- En los resúmenes y en «Del libro», los nombres de personajes, lugares, clanes y términos son enlaces a su ficha (solo la primera vez que aparecen en cada sección).
+- Datos oficiales de los libros 2, 3 y 4 para más personajes.
+- Botón «Ayuda» en la pantalla principal (copias, recuperar, marcar lectura, notas). Guía en PDF aparte: Guia_SagaWiki.pdf.
