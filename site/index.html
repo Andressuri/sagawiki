@@ -403,7 +403,7 @@ const isDead = (s, e) => !!(e.death && unlocked(s, e.death.book));
 
 /* ---------- Estado de la interfaz ---------- */
 let view = { name: "sagas" };
-let ui = { query: "", filter: null, dialog: null, tab: "list",
+let ui = { query: "", filter: null, species: "", dialog: null, tab: "list",
   mapTypes: { PERSONAJE: true, CLAN: true, LUGAR: false, TERMINO: false },
   kinds: { familia: true, romance: true, amistad: true, enemigo: true, otro: true }, snoozed: false };
 let map = { sel: null, selEdge: null, linking: null, vb: null };
@@ -519,7 +519,7 @@ function dialogHtml() {
     <p style="margin:0">En cada ficha, escribe en «Agregar una nota rápida» y toca Agregar. Tus notas nunca se mezclan con lo oficial.</p>
     <h3>Si algo se ve raro</h3>
     <p style="margin:0">Cierra la app y ábrela de nuevo. Tus datos no se pierden. Si algo sale mal, en Ajustes hay copias automáticas para restaurar.</p>
-    <p class="muted" style="margin:0">SagaWiki versión 0.6.7</p>
+    <p class="muted" style="margin:0">SagaWiki versión 0.6.11</p>
     <div class="actions"><button class="btn primary" data-a="closedialog">Cerrar</button></div>
   </div></div>`;
   if (d.kind === "link") {
@@ -643,6 +643,7 @@ function renderSaga() {
       <main class="pad">
         <div><label class="lbl" for="q">Buscar</label><input class="field" id="q" type="search" value="${esc(ui.query)}" autocomplete="off"></div>
         <div class="chips">${filters}</div>
+        ${ui.filter === null || ui.filter === "PERSONAJE" ? `<div class="chips">${chip("Todas las especies", !ui.species, 'data-a="species" data-t=""')}${SPECIES.filter(x => ui.species === x || entriesOf(s.id).some(e => entryVisible(s, e) && speciesOf(s, e) === x)).map(x => chip(x + "s", ui.species === x, `data-a="species" data-t="${x}"`)).join("")}</div>` : ""}
         <div id="entries"></div>
       </main>
       <div class="fabwrap"><button class="fab" data-a="new" aria-label="Nueva ficha">+</button></div>
@@ -656,6 +657,13 @@ function avatarHtml(e) {
   return url ? `<img class="avatar" src="${url}" alt="">` : `<span class="avatar" aria-hidden="true">${esc(e.name.charAt(0).toUpperCase())}</span>`;
 }
 
+const SPECIES = ["Humano", "Vampiro", "Licántropo", "Híbrido"];
+function speciesOf(s, e) {
+  if (e.speciesUser) return e.speciesUser;
+  let r = "";
+  (e.species || []).slice().sort((a, b) => a.book - b.book).forEach(h => { if (unlocked(s, h.book) || (h.sp === "Licántropo" && h.book <= s.readUpTo)) r = h.sp; });
+  return r;
+}
 function renderEntries() {
   const s = sagaById(view.id);
   const box = document.getElementById("entries");
@@ -679,12 +687,13 @@ function renderEntries() {
   const visible = all
     .filter(e => entryVisible(s, e))
     .filter(e => !ui.filter || e.type === ui.filter)
+    .filter(e => !ui.species || (ui.filter !== "" && speciesOf(s, e) === ui.species))
     .map(e => [score(e), e]).filter(([sc]) => sc < 99)
     .sort((x, y) => x[0] - y[0] || x[1].name.toLowerCase().localeCompare(y[1].name.toLowerCase(), "es"))
     .map(([, e]) => e);
   const note = hidden ? `<p class="note">${hidden} fichas ocultas para evitar spoilers</p>` : "";
   const rows = visible.map(e => {
-    const sub = [TYPES[e.type][1], e.group, isDead(s, e) ? "† murió en el libro " + e.death.book : ""].filter(Boolean).join(" · ");
+    const sub = [TYPES[e.type][1], speciesOf(s, e), e.group, isDead(s, e) ? "† murió en el libro " + e.death.book : ""].filter(Boolean).join(" · ");
     return `<button class="row" data-a="view" data-id="${e.id}">${avatarHtml(e)}<span class="grow"><b>${isDead(s, e) ? "† " : ""}${esc(e.name)}</b><small>${esc(sub)}</small></span></button>`;
   }).join("");
   const rec = (!q && !ui.filter ? (db.settings.recent || []) : []).map(id => entryById(id)).filter(e => e && e.sagaId === s.id && entryVisible(s, e));
@@ -737,7 +746,7 @@ function renderEntry() {
     <main class="pad">
       ${url ? `<img class="photo" src="${url}" alt="Foto de ${esc(e.name)}">` : ""}
       ${isDead(s, e) ? `<p class="note" style="margin:0">† Murió en el libro ${e.death.book} (${esc(s.books[e.death.book - 1] || "")})</p>` : ""}
-      <div class="muted">${esc(TYPES[e.type][1])}${e.group ? " · " : ""}${groupHtml} · aparece en el libro ${e.firstBook}${e.firstChapter ? ", capítulo " + e.firstChapter : ""}</div>
+      <div class="muted">${esc(TYPES[e.type][1])}${speciesOf(s, e) ? " · " + esc(speciesOf(s, e)) : ""}${e.group ? " · " : ""}${groupHtml} · aparece en el libro ${e.firstBook}${e.firstChapter ? ", capítulo " + e.firstChapter : ""}</div>
       <section class="sect"><h2>Mis notas</h2>
         ${e.description.trim() ? `<div>${rich(e.description, s.id)}</div>` : '<p class="muted" style="margin:0">Aún no hay notas. Toca Editar para escribir lo que vayas descubriendo. Con [[Nombre]] enlazas a otra ficha.</p>'}
       </section>
@@ -1200,6 +1209,7 @@ function renderEditor() {
         ${url ? '<button type="button" class="btn text sm" data-a="rmphoto">Quitar</button>' : ""}</div>
       <div><label class="lbl" for="f-name">Nombre</label><input class="field" id="f-name" value="${esc(draft.name)}" autocomplete="off"></div>
       <div><span class="lbl">Tipo</span><div class="chips">${typeChips}</div></div>
+      ${draft.type === "PERSONAJE" ? `<div><span class="lbl">Especie</span><div class="chips">${chip("Automática", !draft.speciesUser, 'data-a="dspecies" data-v=""')}${SPECIES.filter(x => draft.speciesUser === x || entriesOf(view.sagaId).some(e => entryVisible(sagaById(view.sagaId), e) && speciesOf(sagaById(view.sagaId), e) === x)).map(x => chip(x, draft.speciesUser === x, `data-a="dspecies" data-v="${x}"`)).join("")}</div></div>` : ""}
       <div><label class="lbl" for="f-group">Clan o grupo</label><input class="field" id="f-group" list="groups" value="${esc(draft.group)}" autocomplete="off">
         <datalist id="groups">${groups.map(g => `<option value="${esc(g)}">`).join("")}</datalist></div>
       <div><label class="lbl" for="f-desc">Mis notas</label><textarea class="field" id="f-desc">${esc(draft.description)}</textarea>
@@ -1362,6 +1372,10 @@ async function importPack(pack) {
     db.relations.push({ id: uid(), sagaId: s.id, a: a.id, b: b.id, label, kind: guessKind(label), directed: false, firstBook: Math.min(Math.max(+r.libro || a.firstBook || 1, 1), s.books.length), firstChapter: 0, origin: origen });
     rels++;
   })));
+  (pack.especies || []).forEach(o => {
+    const e = find(o.nombre); if (!e) return;
+    e.species = (o.hitos || []).map(h => ({ book: +h.libro || 1, sp: String(h.especie || "") })).filter(h => h.sp);
+  });
   (pack.eventos || []).forEach(v => {
     const text = String(v.texto || "").trim(); if (!text) return;
     const book = Math.min(Math.max(+v.libro || 1, 1), s.books.length);
@@ -1398,7 +1412,7 @@ async function loadBundledPack(names) {
   }
   return msg;
 }
-const BUNDLED = ["crepusculo", "crepusculo-extra", "crepusculo-mama", "crepusculo-resumenes"];
+const BUNDLED = ["crepusculo", "crepusculo-extra", "crepusculo-especies", "crepusculo-mama", "crepusculo-resumenes"];
 
 /* ---------- Eventos de la interfaz ---------- */
 function setDirection(r, dir) {
@@ -1478,7 +1492,9 @@ document.addEventListener("click", async ev => {
     if (i >= 0) s.finished.splice(i, 1); else { s.finished.push(s.readUpTo); toast("¡Libro terminado! Ya se ven los datos del libro en cada ficha."); }
     save(); renderSaga();
   }
-  else if (a === "filter") { ui.filter = el.dataset.t || null; renderSaga(); }
+  else if (a === "filter") { ui.filter = el.dataset.t || null; if (ui.filter && ui.filter !== "PERSONAJE") ui.species = ""; renderSaga(); }
+  else if (a === "species") { ui.species = el.dataset.t || ""; renderSaga(); }
+  else if (a === "dspecies") { syncDraft(); draft.speciesUser = el.dataset.v || ""; renderEditor(); }
   else if (a === "tab") { ui.mapFull = false; ui.tab = el.dataset.t; map.sel = null; map.selEdge = null; map.linking = null; map.vb = null; renderSaga(); }
   else if (a === "sagaopts") { ui.dialog = { kind: "sagaopts" }; render(); }
   else if (a === "mtype") { ui.mapTypes[el.dataset.t] = !ui.mapTypes[el.dataset.t]; map.sel = null; map.vb = null; renderSaga(); }

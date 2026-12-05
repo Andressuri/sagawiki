@@ -1,0 +1,496 @@
+{
+ "saga": "Crepúsculo",
+ "origen": "paquete",
+ "especies": [
+  {
+   "nombre": "Edward Cullen",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Alice Cullen",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Jasper Hale",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Rosalie Hale",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Emmett Cullen",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Carlisle Cullen",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Esme Cullen",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "James",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Victoria",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Laurent",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Bella Swan",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    },
+    {
+     "libro": 4,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Jacob Black",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Licántropo"
+    }
+   ]
+  },
+  {
+   "nombre": "Sam Uley",
+   "hitos": [
+    {
+     "libro": 2,
+     "especie": "Licántropo"
+    }
+   ]
+  },
+  {
+   "nombre": "Paul Lahote",
+   "hitos": [
+    {
+     "libro": 2,
+     "especie": "Licántropo"
+    }
+   ]
+  },
+  {
+   "nombre": "Jared Cameron",
+   "hitos": [
+    {
+     "libro": 2,
+     "especie": "Licántropo"
+    }
+   ]
+  },
+  {
+   "nombre": "Embry Call",
+   "hitos": [
+    {
+     "libro": 2,
+     "especie": "Licántropo"
+    }
+   ]
+  },
+  {
+   "nombre": "Leah Clearwater",
+   "hitos": [
+    {
+     "libro": 3,
+     "especie": "Licántropo"
+    }
+   ]
+  },
+  {
+   "nombre": "Seth Clearwater",
+   "hitos": [
+    {
+     "libro": 3,
+     "especie": "Licántropo"
+    }
+   ]
+  },
+  {
+   "nombre": "Quil Ateara",
+   "hitos": [
+    {
+     "libro": 3,
+     "especie": "Licántropo"
+    }
+   ]
+  },
+  {
+   "nombre": "Aro",
+   "hitos": [
+    {
+     "libro": 2,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Cayo",
+   "hitos": [
+    {
+     "libro": 2,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Marco",
+   "hitos": [
+    {
+     "libro": 2,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Jane",
+   "hitos": [
+    {
+     "libro": 2,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Alec",
+   "hitos": [
+    {
+     "libro": 2,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Demetri",
+   "hitos": [
+    {
+     "libro": 2,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Félix",
+   "hitos": [
+    {
+     "libro": 2,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Heidi",
+   "hitos": [
+    {
+     "libro": 2,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Riley Biers",
+   "hitos": [
+    {
+     "libro": 3,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Bree Tanner",
+   "hitos": [
+    {
+     "libro": 3,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Peter",
+   "hitos": [
+    {
+     "libro": 3,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Charlotte",
+   "hitos": [
+    {
+     "libro": 3,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Irina",
+   "hitos": [
+    {
+     "libro": 4,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Tanya",
+   "hitos": [
+    {
+     "libro": 4,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Kate",
+   "hitos": [
+    {
+     "libro": 4,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Eleazar",
+   "hitos": [
+    {
+     "libro": 4,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Carmen",
+   "hitos": [
+    {
+     "libro": 4,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Sasha",
+   "hitos": [
+    {
+     "libro": 4,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Garrett",
+   "hitos": [
+    {
+     "libro": 4,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Alistair",
+   "hitos": [
+    {
+     "libro": 4,
+     "especie": "Vampiro"
+    }
+   ]
+  },
+  {
+   "nombre": "Renesmee Cullen",
+   "hitos": [
+    {
+     "libro": 4,
+     "especie": "Híbrido"
+    }
+   ]
+  },
+  {
+   "nombre": "Nahuel",
+   "hitos": [
+    {
+     "libro": 4,
+     "especie": "Híbrido"
+    }
+   ]
+  },
+  {
+   "nombre": "Charlie Swan",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Renée",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Phil Dwyer",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Billy Black",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Harry Clearwater",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Emily Young",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Jessica Stanley",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Mike Newton",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Angela Weber",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Eric Yorkie",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Ben Cheney",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Tyler Crowley",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Lauren Mallory",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  }
+ ]
+}

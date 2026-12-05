@@ -1,6 +1,6 @@
 // Service worker: primero la red (para recibir actualizaciones) y, sin internet, la copia guardada.
-const CACHE = "sagawiki-v14";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./packs/crepusculo.json", "./packs/crepusculo-extra.json", "./packs/crepusculo-mama.json", "./packs/crepusculo-resumenes.json"];
+const CACHE = "sagawiki-v18";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./packs/crepusculo.json", "./packs/crepusculo-extra.json", "./packs/crepusculo-especies.json", "./packs/crepusculo-mama.json", "./packs/crepusculo-resumenes.json"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
