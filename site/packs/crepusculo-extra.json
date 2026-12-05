@@ -1214,6 +1214,114 @@
    "nombre": "Niños inmortales",
    "libro": 4,
    "descripcion": "Niños humanos transformados en vampiros cuya creación está estrictamente prohibida por los Vulturi bajo pena de muerte, pues son incapaces de controlar su sed y exponen la existencia de los vampiros."
+  },
+  {
+   "nombre": "Dones",
+   "libro": 1,
+   "descripcion": "Habilidades especiales que algunos vampiros conservan o desarrollan al transformarse, como el don de Edward de leer mentes, el de Alice de ver el futuro o el de Jasper de sentir y manejar emociones."
+  },
+  {
+   "nombre": "Veneno de vampiro",
+   "libro": 1,
+   "descripcion": "Sustancia de los vampiros que, al entrar en la sangre de un humano, lo transforma en vampiro tras un proceso muy doloroso. Por eso James muerde a Bella y Edward debe extraerlo para salvarla."
+  },
+  {
+   "nombre": "La transformación",
+   "libro": 1,
+   "descripcion": "Proceso por el que un humano se convierte en vampiro: el veneno se extiende por el cuerpo con un dolor intenso durante varios días. Bella quiere pasar por ella y Edward se resiste."
+  },
+  {
+   "nombre": "Guardia Vulturi",
+   "libro": 2,
+   "descripcion": "Vampiros con dones especiales que sirven a Aro, Cayo y Marco y hacen cumplir la ley en Volterra, como Jane, Alec, Demetri y Félix."
+  },
+  {
+   "nombre": "Manada",
+   "libro": 2,
+   "descripcion": "Grupo de licántropos quileute que patrullan juntos y comparten sus pensamientos cuando están en forma de lobo."
+  },
+  {
+   "nombre": "Híbrido",
+   "libro": 4,
+   "descripcion": "Hijo de un vampiro y una humana, como Renesmee y Nahuel. Crece muy rápido, tiene corazón y sangre caliente y no representa un peligro para el secreto de los vampiros."
+  }
+ ],
+ "eventos": [
+  {
+   "libro": 3,
+   "texto": "Una ola de desapariciones y asesinatos en Seattle hace sospechar a los Cullen que alguien está creando un ejército de vampiros neófitos."
+  },
+  {
+   "libro": 3,
+   "texto": "Edward le propone matrimonio a Bella y le entrega el anillo de su familia; ella duda, pero al final acepta casarse con él."
+  },
+  {
+   "libro": 3,
+   "texto": "Jacob besa a Bella sin su permiso y ella se rompe la mano al golpearlo."
+  },
+  {
+   "libro": 3,
+   "texto": "Rosalie le cuenta a Bella su historia humana y por qué valora tanto la vida mortal."
+  },
+  {
+   "libro": 3,
+   "texto": "Jasper revela su pasado en los ejércitos de neófitos del sur y entrena a los Cullen y a la manada quileute para enfrentar a los neófitos."
+  },
+  {
+   "libro": 3,
+   "texto": "Bella se gradúa del instituto y los Cullen organizan una fiesta de graduación."
+  },
+  {
+   "libro": 3,
+   "texto": "Los Cullen y los licántropos quileute forman una tregua temporal para combatir juntos al ejército de Victoria."
+  },
+  {
+   "libro": 3,
+   "texto": "En el claro de la montaña, Edward destruye a Victoria y, con ayuda de Seth, a Riley Biers; los neófitos son derrotados."
+  },
+  {
+   "libro": 3,
+   "texto": "Bree Tanner se rinde ante Carlisle, pero Jane ordena su ejecución cuando llega la guardia Vulturi."
+  },
+  {
+   "libro": 3,
+   "texto": "Jacob, herido tras la batalla, huye al recibir la invitación de boda de Bella."
+  },
+  {
+   "libro": 4,
+   "texto": "Bella y Edward se casan en Forks y pasan su luna de miel en Isla Esme."
+  },
+  {
+   "libro": 4,
+   "texto": "Bella descubre que está embarazada de una niña de crecimiento extremadamente rápido que pone en riesgo su vida."
+  },
+  {
+   "libro": 4,
+   "texto": "Sam ordena eliminar al bebé; Jacob rompe con su manada y se queda junto a Bella con Seth y Leah."
+  },
+  {
+   "libro": 4,
+   "texto": "Nace Renesmee; Edward transforma a Bella en vampiro para salvarla."
+  },
+  {
+   "libro": 4,
+   "texto": "Jacob se imprima de Renesmee y la hostilidad entre los licántropos y los Cullen termina."
+  },
+  {
+   "libro": 4,
+   "texto": "Irina cree que Renesmee es una niña inmortal y la denuncia ante los Vulturi."
+  },
+  {
+   "libro": 4,
+   "texto": "Alice y Jasper se van en secreto, y los Cullen reúnen testigos de todo el mundo para defender a Renesmee."
+  },
+  {
+   "libro": 4,
+   "texto": "Alice y Jasper encuentran en Sudamérica a Nahuel, un híbrido adulto que no representa peligro."
+  },
+  {
+   "libro": 4,
+   "texto": "En el claro de Forks, los Vulturi ejecutan a Irina; con el testimonio de Nahuel y el escudo de Bella, Aro se retira sin pelear."
   }
  ]
 }
