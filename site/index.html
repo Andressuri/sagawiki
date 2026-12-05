@@ -519,7 +519,7 @@ function dialogHtml() {
     <p style="margin:0">En cada ficha, escribe en «Agregar una nota rápida» y toca Agregar. Tus notas nunca se mezclan con lo oficial.</p>
     <h3>Si algo se ve raro</h3>
     <p style="margin:0">Cierra la app y ábrela de nuevo. Tus datos no se pierden. Si algo sale mal, en Ajustes hay copias automáticas para restaurar.</p>
-    <p class="muted" style="margin:0">SagaWiki versión 0.6.11</p>
+    <p class="muted" style="margin:0">SagaWiki versión 0.7.2</p>
     <div class="actions"><button class="btn primary" data-a="closedialog">Cerrar</button></div>
   </div></div>`;
   if (d.kind === "link") {
@@ -662,6 +662,7 @@ function speciesOf(s, e) {
   if (e.speciesUser) return e.speciesUser;
   let r = "";
   (e.species || []).slice().sort((a, b) => a.book - b.book).forEach(h => { if (unlocked(s, h.book) || (h.sp === "Licántropo" && h.book <= s.readUpTo)) r = h.sp; });
+  if (!r && e.type === "PERSONAJE" && /(^|\n)\s*hombres? lobo/i.test(e.description || "")) r = "Licántropo";
   return r;
 }
 function renderEntries() {
@@ -698,7 +699,15 @@ function renderEntries() {
   }).join("");
   const rec = (!q && !ui.filter ? (db.settings.recent || []) : []).map(id => entryById(id)).filter(e => e && e.sagaId === s.id && entryVisible(s, e));
   const recHtml = rec.length ? `<div><span class="lbl">Vistas hace poco</span><div class="chips">${rec.map(e => `<button class="chip" data-a="view" data-id="${e.id}">${esc(e.name)}</button>`).join("")}</div></div>` : "";
-  box.innerHTML = `${recHtml}${note}<div class="list" style="${note || recHtml ? "margin-top:12px" : ""}">${rows || '<p class="empty">No hay fichas que coincidan.</p>'}</div>`;
+  let spHtml = "";
+  const facts = ui.species ? ((s.speciesFacts || {})[ui.species] || []).filter(f => unlocked(s, f.book) || (ui.species === "Licántropo" && f.book <= s.readUpTo)).map(f => `<li>${esc(f.text)}</li>`).join("") : "";
+  if (ui.species) {
+    const txt = ((s.speciesNotes || {})[ui.species] || "").trim();
+    spHtml = ui.editSpecies
+      ? `<div style="margin-bottom:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px"><label class="lbl" for="sp-text">Características: ${esc(ui.species)}</label><textarea class="field" id="sp-text" placeholder="Ej.: temperatura corporal alta, se transforman si se enojan mucho...">${esc(txt)}</textarea><div class="chips" style="margin-top:8px"><button class="btn" data-a="spsave">Guardar</button><button class="btn text" data-a="spcancel">Cancelar</button></div></div>`
+      : `<div style="margin-bottom:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px"><b>Características: ${esc(ui.species)}</b>${facts ? `<ul style="margin:6px 0 10px;padding-left:20px">${facts}</ul>` : ""}${txt || facts ? '<span class="lbl">Mis notas</span>' : ""}<p style="white-space:pre-wrap;margin:6px 0">${txt ? esc(txt) : '<span class="muted">Aún no has escrito nada. Toca el botón para añadir tus propias características.</span>'}</p><button class="btn text sm" data-a="spedit">${txt ? "Editar" : "Añadir características"}</button></div>`;
+  }
+  box.innerHTML = `${spHtml}${recHtml}${note}<div class="list" style="${note || recHtml ? "margin-top:12px" : ""}">${rows || '<p class="empty">No hay fichas que coincidan.</p>'}</div>`;
 }
 
 function renderEvents() {
@@ -1372,6 +1381,7 @@ async function importPack(pack) {
     db.relations.push({ id: uid(), sagaId: s.id, a: a.id, b: b.id, label, kind: guessKind(label), directed: false, firstBook: Math.min(Math.max(+r.libro || a.firstBook || 1, 1), s.books.length), firstChapter: 0, origin: origen });
     rels++;
   })));
+  if (pack.caracteristicas) { s.speciesFacts = s.speciesFacts || {}; Object.entries(pack.caracteristicas).forEach(([sp, l]) => { s.speciesFacts[sp] = l.map(x => ({ book: +x.libro || 1, text: String(x.texto || "") })).filter(x => x.text); }); }
   (pack.especies || []).forEach(o => {
     const e = find(o.nombre); if (!e) return;
     e.species = (o.hitos || []).map(h => ({ book: +h.libro || 1, sp: String(h.especie || "") })).filter(h => h.sp);
@@ -1412,7 +1422,7 @@ async function loadBundledPack(names) {
   }
   return msg;
 }
-const BUNDLED = ["crepusculo", "crepusculo-extra", "crepusculo-especies", "crepusculo-mama", "crepusculo-resumenes"];
+const BUNDLED = ["crepusculo", "crepusculo-extra", "crepusculo-mama", "crepusculo-especies", "crepusculo-resumenes"];
 
 /* ---------- Eventos de la interfaz ---------- */
 function setDirection(r, dir) {
@@ -1493,7 +1503,10 @@ document.addEventListener("click", async ev => {
     save(); renderSaga();
   }
   else if (a === "filter") { ui.filter = el.dataset.t || null; if (ui.filter && ui.filter !== "PERSONAJE") ui.species = ""; renderSaga(); }
-  else if (a === "species") { ui.species = el.dataset.t || ""; renderSaga(); }
+  else if (a === "species") { ui.species = el.dataset.t || ""; ui.editSpecies = false; renderSaga(); }
+  else if (a === "spedit") { ui.editSpecies = true; renderEntries(); }
+  else if (a === "spcancel") { ui.editSpecies = false; renderEntries(); }
+  else if (a === "spsave") { const s = sagaById(view.id); s.speciesNotes = s.speciesNotes || {}; s.speciesNotes[ui.species] = document.getElementById("sp-text").value; ui.editSpecies = false; save(); toast("✓ Guardado en el teléfono"); renderEntries(); }
   else if (a === "dspecies") { syncDraft(); draft.speciesUser = el.dataset.v || ""; renderEditor(); }
   else if (a === "tab") { ui.mapFull = false; ui.tab = el.dataset.t; map.sel = null; map.selEdge = null; map.linking = null; map.vb = null; renderSaga(); }
   else if (a === "sagaopts") { ui.dialog = { kind: "sagaopts" }; render(); }

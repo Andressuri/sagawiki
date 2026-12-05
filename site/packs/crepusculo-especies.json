@@ -289,7 +289,7 @@
    "nombre": "Irina",
    "hitos": [
     {
-     "libro": 4,
+     "libro": 1,
      "especie": "Vampiro"
     }
    ]
@@ -298,7 +298,7 @@
    "nombre": "Tanya",
    "hitos": [
     {
-     "libro": 4,
+     "libro": 1,
      "especie": "Vampiro"
     }
    ]
@@ -491,6 +491,280 @@
      "especie": "Humano"
     }
    ]
+  },
+  {
+   "nombre": "Jared",
+   "hitos": [
+    {
+     "libro": 2,
+     "especie": "Licántropo"
+    }
+   ]
+  },
+  {
+   "nombre": "Paul",
+   "hitos": [
+    {
+     "libro": 2,
+     "especie": "Licántropo"
+    }
+   ]
+  },
+  {
+   "nombre": "Leah",
+   "hitos": [
+    {
+     "libro": 3,
+     "especie": "Licántropo"
+    }
+   ]
+  },
+  {
+   "nombre": "Seth",
+   "hitos": [
+    {
+     "libro": 3,
+     "especie": "Licántropo"
+    }
+   ]
+  },
+  {
+   "nombre": "Quil",
+   "hitos": [
+    {
+     "libro": 3,
+     "especie": "Licántropo"
+    }
+   ]
+  },
+  {
+   "nombre": "Emily",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Sue",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Elizabeth Masen",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Edward Masen (papá)",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Sr. Berty",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Sr. Varner",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Dr. Gerandy",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Sr. Newton",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Sr. Weber",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Billy (policía)",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Sra. Stanley",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Jonathan Dowling",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Steve",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Katie Webber",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Austin Marks",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Dr. Snow",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
+  },
+  {
+   "nombre": "Ephraim Black",
+   "hitos": [
+    {
+     "libro": 1,
+     "especie": "Humano"
+    }
+   ]
   }
- ]
+ ],
+ "caracteristicas": {
+  "Humano": [
+   {
+    "libro": 1,
+    "texto": "Son mortales: envejecen, necesitan comer y dormir, y las heridas tardan en sanar."
+   },
+   {
+    "libro": 1,
+    "texto": "Su sangre atrae a los vampiros; el olor de Bella es especialmente tentador para Edward."
+   },
+   {
+    "libro": 1,
+    "texto": "La gente del pueblo no sabe que los vampiros existen."
+   }
+  ],
+  "Vampiro": [
+   {
+    "libro": 1,
+    "texto": "Piel pálida, fría y dura como el mármol; bajo el sol directo brilla como si tuviera diamantes."
+   },
+   {
+    "libro": 1,
+    "texto": "Fuerza, velocidad y sentidos muy superiores a los de un humano."
+   },
+   {
+    "libro": 1,
+    "texto": "Son inmortales: no envejecen, no duermen y no necesitan comer comida humana."
+   },
+   {
+    "libro": 1,
+    "texto": "Se alimentan de sangre. Los Cullen solo beben sangre de animales y por eso tienen los ojos dorados; con sed, los ojos se oscurecen."
+   },
+   {
+    "libro": 1,
+    "texto": "Su mordisco tiene veneno: si no se extrae a tiempo, convierte a la persona en vampiro."
+   },
+   {
+    "libro": 1,
+    "texto": "Algunos tienen un don especial: Edward lee los pensamientos, Alice ve el futuro y Jasper influye en las emociones."
+   },
+   {
+    "libro": 1,
+    "texto": "Para destruirlos hay que despedazarlos y quemar los restos."
+   },
+   {
+    "libro": 2,
+    "texto": "Deben mantener su existencia en secreto; los Vulturi castigan a quien lo rompe."
+   }
+  ],
+  "Licántropo": [
+   {
+    "libro": 2,
+    "texto": "Jóvenes quileute que se transforman en lobos enormes."
+   },
+   {
+    "libro": 2,
+    "texto": "Tienen la temperatura corporal muy alta."
+   },
+   {
+    "libro": 2,
+    "texto": "Se transforman cuando se enojan mucho y pierden el control."
+   },
+   {
+    "libro": 2,
+    "texto": "Son enemigos naturales de los vampiros."
+   },
+   {
+    "libro": 2,
+    "texto": "En forma de lobo, los de una misma manada comparten sus pensamientos."
+   },
+   {
+    "libro": 2,
+    "texto": "Tras transformarse por primera vez crecen y se vuelven muy fuertes y musculosos; se curan rápido."
+   }
+  ]
+ }
 }
